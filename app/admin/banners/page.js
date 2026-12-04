@@ -151,7 +151,7 @@ export default function AdminBannersPage() {
           banners.map((b) => (
             <div
               key={b._id}
-              className="rounded-3xl border border-gold/10 bg-white p-4 md:p-5 shadow-card hover:shadow-lg transition"
+              className="rounded-3xl border border-[#E9E5DB] bg-white p-4 md:p-5 shadow-card hover:shadow-lg transition"
             >
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex items-center gap-3 flex-1 min-w-0 sm:gap-4">
@@ -183,14 +183,14 @@ export default function AdminBannersPage() {
                       <p className="mt-1 line-clamp-2 text-xs text-muted sm:text-sm">{b.subtitle}</p>
                     )}
                     {(b.ctaText || b.ctaLink) && (
-                      <p className="mt-1 truncate text-xs text-gold-dark font-medium">
+                      <p className="mt-1 truncate text-xs text-[#168B20] font-medium">
                         CTA: {b.ctaText || "(no text)"} → {b.ctaLink || "(no link)"}
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 border-t border-gold/10 pt-3 md:justify-end md:border-t-0 md:pt-0">
+                <div className="flex items-center justify-between gap-4 border-t border-[#E9E5DB] pt-3 md:justify-end md:border-t-0 md:pt-0">
                   <button
                     onClick={() => toggleActive(b)}
                     className={`rounded-full px-3 py-1 text-xs font-medium ${
@@ -245,7 +245,7 @@ export default function AdminBannersPage() {
             <input
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              className="w-full rounded-xl border border-gold/30 px-4 py-2.5 text-sm outline-none focus:border-forest"
+              className="w-full rounded-xl border border-[#E9E5DB] px-4 py-2.5 text-sm outline-none focus:border-forest"
             />
           </label>
 
@@ -255,7 +255,7 @@ export default function AdminBannersPage() {
               rows={2}
               value={form.subtitle}
               onChange={(e) => setForm({ ...form, subtitle: e.target.value })}
-              className="w-full rounded-xl border border-gold/30 px-4 py-2.5 text-sm outline-none focus:border-forest"
+              className="w-full rounded-xl border border-[#E9E5DB] px-4 py-2.5 text-sm outline-none focus:border-forest"
             />
           </label>
 
@@ -268,7 +268,7 @@ export default function AdminBannersPage() {
                 value={form.ctaText}
                 onChange={(e) => setForm({ ...form, ctaText: e.target.value })}
                 placeholder="e.g. Shop Now"
-                className="w-full rounded-xl border border-gold/30 px-4 py-2.5 text-sm outline-none focus:border-forest"
+                className="w-full rounded-xl border border-[#E9E5DB] px-4 py-2.5 text-sm outline-none focus:border-forest"
               />
             </label>
 
@@ -278,7 +278,7 @@ export default function AdminBannersPage() {
                 value={form.ctaLink}
                 onChange={(e) => setForm({ ...form, ctaLink: e.target.value })}
                 placeholder="/products or https://..."
-                className="w-full rounded-xl border border-gold/30 px-4 py-2.5 text-sm outline-none focus:border-forest"
+                className="w-full rounded-xl border border-[#E9E5DB] px-4 py-2.5 text-sm outline-none focus:border-forest"
               />
             </label>
           </div>
@@ -289,7 +289,7 @@ export default function AdminBannersPage() {
               type="number"
               value={form.sortOrder}
               onChange={(e) => setForm({ ...form, sortOrder: e.target.value })}
-              className="w-full rounded-xl border border-gold/30 px-4 py-2.5 text-sm outline-none focus:border-forest"
+              className="w-full rounded-xl border border-[#E9E5DB] px-4 py-2.5 text-sm outline-none focus:border-forest"
             />
           </label>
 
@@ -302,7 +302,7 @@ export default function AdminBannersPage() {
             Active (visible on site)
           </label>
 
-          {error && <p className="text-sm text-terracotta">{error}</p>}
+          {error && <p className="text-sm text-[#EC168C]">{error}</p>}
 
           <button
             type="submit"

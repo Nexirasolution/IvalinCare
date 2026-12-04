@@ -118,17 +118,17 @@ export default function SettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8F7F2] p-5 md:p-8">
+      <div className="min-h-screen bg-[#FBF8EF] p-5 md:p-8">
         <p className="text-muted">Loading settings...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F7F2] p-5 md:p-8">
+    <div className="min-h-screen bg-[#FBF8EF] p-5 md:p-8">
       <div className="max-w-6xl mx-auto">
 
-        <h1 className="text-3xl md:text-4xl font-bold text-green-700 mb-8">
+        <h1 className="text-3xl md:text-4xl font-bold text-[#168B20] mb-8">
           Store Settings
         </h1>
 
@@ -237,7 +237,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={addStateRate}
-                  className="rounded-xl border border-green-700 px-4 py-1.5 text-sm font-semibold text-green-700 hover:bg-green-50"
+                  className="rounded-xl border border-green-700 px-4 py-1.5 text-sm font-semibold text-[#168B20] hover:bg-green-50"
                 >
                   + Add State Rate
                 </button>

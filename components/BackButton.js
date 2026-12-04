@@ -16,11 +16,12 @@ export default function BackButton({ fallbackHref = "/products" }) {
 
   return (
     <button
+      type="button"
       onClick={handleBack}
-      className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-ink/70 transition hover:text-forest"
+      aria-label="Go back"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#EEEEEE] bg-white text-[#171717] shadow-[0_6px_18px_rgba(0,0,0,0.06)] transition duration-200 hover:-translate-x-0.5 hover:border-[#EC168C] hover:text-[#EC168C]"
     >
-      <ArrowLeft className="h-4 w-4" />
-      Back
+      <ArrowLeft className="h-5 w-5" strokeWidth={2} />
     </button>
   );
 }

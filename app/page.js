@@ -5,11 +5,14 @@ import Category from "@/models/Category";
 import Product from "@/models/Product";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ProductCard from "@/components/ProductCard";
+import ShopByCategorySection from "@/components/ShopByCategorySection";
+import BestsellerSection from "@/components/BestsellerSection";
+import FeaturedProductsSection from "@/components/FeaturedProductsSection";
+import ScrollReveal from "@/components/ScrollReveal";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { CATEGORY_ICONS, LeafIcon } from "@/components/Icons";
+import { LeafIcon } from "@/components/Icons";
 import HeroSlider from "@/components/HeroSlider";
-import { ArrowRight, Sparkles, Leaf, ShieldCheck, Truck as TruckIcon, Award } from "lucide-react";
+import { ArrowRight, Leaf, FlaskConical, Award, HeartHandshake } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 export const dynamic = "force-dynamic";
 
@@ -27,19 +30,27 @@ async function getData() {
 }
 
 const WHY_CHOOSE = [
-  { title: "100% Handmade", desc: "Crafted by skilled artisans", icon: Leaf },
-  { title: "Eco-Friendly", desc: "Natural & sustainable materials", icon: ShieldCheck },
-  { title: "Premium Quality", desc: "Carefully crafted with perfection", icon: Award },
-  { title: "Pan India Delivery", desc: "Safe & timely, everywhere", icon: TruckIcon },
+  {
+    title: "100% Handmade",
+    desc: "Crafted carefully in small batches",
+    icon: Leaf,
+  },
+  {
+    title: "Botanical Ingredients",
+    desc: "Clean and gentle plant extracts",
+    icon: FlaskConical,
+  },
+  {
+    title: "Premium Quality",
+    desc: "Thoughtfully tested formulations",
+    icon: Award,
+  },
+  {
+    title: "Everyday Skincare",
+    desc: "Simple rituals made for daily care",
+    icon: HeartHandshake,
+  },
 ];
-const CATEGORY_IMAGES = {
-  "Handmade Wire Bags": "/categroy/wire-bags.png",
-  "Organic Fertilizers & Soil Enhancers": "/categroy/organic-fertilizers.png",
-  "Clay Products": "/categroy/clay-products.png",
-  "Wooden Products": "/categroy/wooden-products.png",
-  "Handmade Wooden Toys & Miniatures": "/categroy/wooden-toys.png",
-  "Herbal Products": "/categroy/herbal-products.png",
-};
 
 export default async function HomePage() {
   const { categories, bestSelling } = await getData();
@@ -52,160 +63,235 @@ export default async function HomePage() {
       <HeroSlider />
 
       {/* Categories */}
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-        <div className="mb-12 flex flex-col items-center text-center">
-          <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-champagne/40 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-dark">
-            <Sparkles className="h-3 w-3" />
-            Curated Collections
-          </span>
-          <h2 className="font-display text-3xl font-bold text-ink md:text-5xl">
-            Shop by Category
-          </h2>
-          <p className="mt-3 max-w-md text-sm text-muted md:text-base">
-            Every category, thoughtfully sourced and rooted in tradition.
-          </p>
-        </div>
-
-        {categories.length === 0 ? (
-          <p className="text-center text-muted">
-            Categories will appear here once added from the admin panel.
-          </p>
-        ) : (
-          <div className="grid grid-cols-3 justify-items-center gap-x-4 gap-y-10 sm:grid-cols-4 md:grid-cols-6 md:gap-x-6">
-            {categories.map((cat) => (
-              <Link
-                key={cat._id}
-                href={`/products?category=${cat._id}`}
-                className="group flex flex-col items-center"
-              >
-                <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-b from-gold/25 via-gold/10 to-transparent p-[3px] transition duration-300 group-hover:from-forest/40 group-hover:via-gold/30 md:h-28 md:w-28">
-                  <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-white bg-white shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition duration-300 group-hover:shadow-[0_8px_24px_rgba(0,0,0,0.14)]">
-                    <Image
-                      src={cat.image?.url || CATEGORY_IMAGES[cat.name] || "/categroy/default.png"}
-                      alt={cat.name}
-                      fill
-                      sizes="(max-width:768px) 80px, 112px"
-                      className="object-cover transition duration-500 group-hover:scale-110"
-                    />
-                  </div>
-                </div>
-
-                <h3 className="mt-3 w-20 text-center text-xs font-medium text-ink/80 transition group-hover:text-forest md:w-28 md:text-sm">
-                  {cat.name}
-                </h3>
-              </Link>
-            ))}
-          </div>
-        )}
-      </section>
+      <ScrollReveal variant="fade-up">
+        <ShopByCategorySection categories={categories} />
+      </ScrollReveal>
 
       {/* Best Selling products */}
-      {bestSelling.length > 0 && (
-        <section className="relative overflow-hidden bg-gradient-to-b from-champagne/50 via-champagne/30 to-ivory py-16 md:py-24">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/10 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-forest/10 blur-3xl"
-          />
+      <ScrollReveal variant="zoom-soft">
+        <BestsellerSection products={bestSelling} categories={categories} />
+      </ScrollReveal>
 
-          <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-            <div className="mb-12 flex flex-col items-center gap-4 text-center md:flex-row md:items-end md:justify-between md:text-left">
-              <div>
-                <p className="flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-gold-dark md:justify-start">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Customer Favorites
-                </p>
-                <h2 className="mt-2 font-display text-3xl font-bold text-ink md:text-5xl">
-                  Best Selling Products
-                </h2>
-                <div className="mx-auto mt-4 h-px w-16 bg-gold/50 md:mx-0" />
+      {/* Featured Products */}
+      <ScrollReveal variant="slide-right">
+        <FeaturedProductsSection initialProducts={bestSelling} categories={categories} />
+      </ScrollReveal>
+
+      {/* Why Choose Us */}
+      <ScrollReveal variant="slide-left">
+        <section className="relative w-full overflow-hidden bg-white px-[5%] py-12 sm:py-[60px]">
+          {/* Animated Light Pink, Light Green & White Flowing Waves + Botanical Leaves */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          >
+            <svg
+              viewBox="0 0 1440 240"
+              preserveAspectRatio="none"
+              className="animate-wave-slow absolute left-0 top-0 h-28 w-full sm:h-40"
+            >
+              <path
+                d="M0,0 L1440,0 L1440,95 C1180,155 920,45 640,95 C380,140 180,55 0,110 Z"
+                fill="#EAF8DD"
+                fillOpacity="0.65"
+              />
+            </svg>
+            <svg
+              viewBox="0 0 1440 240"
+              preserveAspectRatio="none"
+              className="animate-wave-reverse absolute bottom-0 left-0 h-32 w-full sm:h-44"
+            >
+              <path
+                d="M0,145 C290,75 590,195 920,120 C1160,65 1310,90 1440,125 L1440,240 L0,240 Z"
+                fill="#FCE8F1"
+                fillOpacity="0.72"
+              />
+              <path
+                d="M0,185 C340,140 660,220 1020,165 C1210,136 1350,160 1440,180 L1440,240 L0,240 Z"
+                fill="#FFFFFF"
+                fillOpacity="0.75"
+              />
+            </svg>
+
+            {/* Top-right & bottom-left animated botanical leaves */}
+            <svg
+              viewBox="0 0 140 120"
+              fill="none"
+              className="animate-leaf-sway absolute right-3 top-3 hidden w-24 sm:block lg:right-8 lg:w-32"
+            >
+              <path
+                d="M132,20 C90,12 52,32 28,68 C74,76 112,58 132,20 Z"
+                fill="#A7F3D0"
+                fillOpacity="0.55"
+              />
+              <path
+                d="M126,24 C92,40 64,54 34,66"
+                stroke="#168B20"
+                strokeOpacity="0.35"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            <svg
+              viewBox="0 0 140 120"
+              fill="none"
+              className="animate-leaf-float absolute bottom-3 left-3 hidden w-24 sm:block lg:left-8 lg:w-32"
+            >
+              <path
+                d="M12,96 C20,52 58,24 108,24 C94,72 56,96 12,96 Z"
+                fill="#86EFAC"
+                fillOpacity="0.48"
+              />
+              <path
+                d="M18,92 C48,68 74,48 102,28"
+                stroke="#168B20"
+                strokeOpacity="0.35"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-[1280px]">
+            <div className="mb-9 flex flex-col items-center text-center sm:mb-10">
+              <div className="flex w-full max-w-md items-center justify-center gap-3">
+                <span className="h-[1px] flex-1 bg-[#EC168C]/35" />
+                <span className="text-[12px] font-semibold uppercase tracking-[3px] text-[#EC168C]">
+                  OUR PROMISE
+                </span>
+                <span className="h-[1px] flex-1 bg-[#EC168C]/35" />
               </div>
-              <Link
-                href="/products"
-                className="group hidden items-center gap-1.5 text-sm font-semibold text-forest md:flex"
-              >
-                View all
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-              </Link>
+
+              <h2 className="mt-2.5 font-display text-3xl font-bold italic leading-[1.14] tracking-tight sm:text-4xl lg:text-[44px]">
+                <span className="text-[#168B20]">Why Choose</span>{" "}
+                <span className="text-[#EC168C]">Us?</span>
+              </h2>
+
+              <p className="mt-2 max-w-xl text-[15px] text-[#666666] sm:text-[16px]">
+                Thoughtful skincare for your everyday beauty rituals.
+              </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
-              {bestSelling.map((p) => (
-                <ProductCard key={p._id} product={p} />
-              ))}
-            </div>
-
-            {/* Shop Now CTA */}
-            <div className="mt-14 flex justify-center">
-              <Link
-                href="/products"
-                className="group inline-flex items-center gap-2 rounded-full bg-forest px-9 py-3.5 text-sm font-semibold tracking-wide text-ivory shadow-[0_8px_24px_rgba(27,67,50,0.25)] transition duration-300 hover:bg-ink hover:shadow-[0_10px_30px_rgba(27,67,50,0.35)]"
-              >
-                Explore Full Collection
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-              </Link>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {WHY_CHOOSE.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="group flex flex-col items-center rounded-[20px] border border-[#E9E5DB] bg-white/95 p-6 text-center shadow-[0_6px_22px_rgba(32,32,32,0.04)] backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-[#4CAF50]/45 hover:shadow-[0_12px_28px_rgba(22,139,32,0.09)] sm:p-[28px]"
+                  >
+                    <span className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#4CAF50] text-white shadow-[0_6px_16px_rgba(76,175,80,0.24)] transition duration-300 group-hover:scale-105 group-hover:bg-[#168B20]">
+                      <Icon className="h-6 w-6" strokeWidth={1.85} />
+                    </span>
+                    <h3 className="mt-4 font-body text-[17px] font-semibold text-[#202020]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-[#666666]">
+                      {item.desc}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
-      )}
+      </ScrollReveal>
 
-      {/* Why choose us */}
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-        <div className="mb-12 flex flex-col items-center text-center">
-          <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-champagne/40 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-dark">
-            Our Promise
-          </span>
-          <h2 className="font-display text-3xl font-bold text-ink md:text-5xl">
-            Why Choose Us?
-          </h2>
-        </div>
+      {/* Rooted in Tradition, Made for Today Split Editorial Banner */}
+      <ScrollReveal variant="zoom-soft">
+        <section className="w-full bg-white px-[5%] py-10 sm:py-14">
+          <div className="relative mx-auto max-w-[1320px] overflow-hidden rounded-[24px] border border-[#D8ECD4] bg-gradient-to-br from-[#F2F9EF] via-[#EAF6E8] to-[#E4F2E1] px-6 py-9 sm:px-10 sm:py-10 lg:flex lg:min-h-[320px] lg:items-center lg:justify-between lg:gap-10 lg:px-14 lg:py-8">
+            {/* Subtle Animated Light Pink, White & Light Green Organic Wave + Swaying Leaves */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1200 320"
+              preserveAspectRatio="none"
+              className="animate-wave-slow pointer-events-none absolute inset-0 h-full w-full"
+            >
+              <path
+                d="M740,0 C820,90 950,150 1200,120 L1200,0 Z"
+                fill="#FFFFFF"
+                fillOpacity="0.45"
+              />
+              <path
+                d="M540,320 C720,235 940,295 1200,190 L1200,320 Z"
+                fill="#FCE8F1"
+                fillOpacity="0.6"
+              />
+            </svg>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-          {WHY_CHOOSE.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="group flex flex-col items-center rounded-2xl border border-gold/15 bg-white/60 px-4 py-8 text-center shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-[0_12px_28px_rgba(0,0,0,0.08)]"
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 180 180"
+              fill="none"
+              className="animate-leaf-sway pointer-events-none absolute -right-4 -top-4 h-40 w-40 opacity-40"
+            >
+              <path
+                d="M165,15 C110,25 68,62 48,132 C108,118 148,76 165,15 Z"
+                stroke="#4CAF50"
+                strokeWidth="1.4"
+              />
+              <path
+                d="M158,22 C118,58 84,92 54,126"
+                stroke="#4CAF50"
+                strokeWidth="1.1"
+                strokeLinecap="round"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 140 140"
+              fill="none"
+              className="animate-leaf-float pointer-events-none absolute -bottom-4 left-4 hidden h-28 w-28 opacity-30 sm:block"
+            >
+              <path
+                d="M12,124 C22,68 58,34 114,22 C100,74 64,108 12,124 Z"
+                stroke="#168B20"
+                strokeWidth="1.3"
+              />
+            </svg>
+
+            {/* Left Content (~56%): preserved typography, hierarchy, and CTA */}
+            <div className="relative z-10 text-center lg:w-[56%] lg:text-left">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#168B20] shadow-sm">
+                <LeafIcon className="h-5 w-5" />
+              </span>
+
+              <h2 className="mt-4 font-display text-2xl font-bold italic leading-[1.16] text-[#176B2B] sm:text-3xl lg:text-[40px]">
+                Rooted in Tradition, Made for Today
+              </h2>
+
+              <p className="mx-auto mt-3 max-w-xl text-[15px] leading-[1.6] text-[#555555] sm:text-[16px] lg:mx-0">
+                Every product is a promise — of purity, of craftsmanship, and of centuries-old
+                wellness wisdom brought into your everyday life.
+              </p>
+
+              <Link
+                href="/products"
+                className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#4CAF50]/35 bg-white px-7 py-3 text-[15px] font-semibold text-[#168B20] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#168B20] hover:bg-[#168B20] hover:text-white"
               >
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-forest text-ivory shadow-[0_6px_16px_rgba(27,67,50,0.3)] transition duration-300 group-hover:scale-110 group-hover:bg-ink">
-                  <Icon className="h-6 w-6" strokeWidth={1.75} />
-                </span>
-                <p className="mt-5 font-display text-sm font-bold text-ink md:text-base">
-                  {item.title}
-                </p>
-                <p className="mt-1.5 text-xs text-muted md:text-sm">{item.desc}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+                <span>Discover the Collection</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
 
-      {/* Ayurvedic promise banner */}
-      <section className="relative mx-5 mb-16 overflow-hidden rounded-3xl bg-forest px-6 py-14 text-center md:mx-8 md:mb-24 md:px-12 md:py-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.15),transparent_60%)]"
-        />
-        <LeafIcon className="relative mx-auto h-9 w-9 text-gold" />
-        <h3 className="relative mt-4 font-display text-2xl font-bold text-ivory md:text-4xl">
-          Rooted in Tradition, Made for Today
-        </h3>
-        <p className="relative mx-auto mt-4 max-w-xl text-sm text-ivory/75 md:text-base">
-          Every product is a promise — of purity, of craftsmanship, and of centuries-old
-          wellness wisdom brought into your everyday life.
-        </p>
-        <Link
-          href="/products"
-          className="relative mt-8 inline-flex items-center gap-2 rounded-full border border-gold bg-ivory px-8 py-3 text-sm font-semibold text-forest transition hover:bg-gold hover:text-ivory hover:border-gold"
-        >
-          Discover the Collection
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </section>
+            {/* Right Brand Logo Composition (~44%): sized proportionally to fit banner height */}
+            <div className="relative z-10 mt-6 flex items-center justify-center lg:mt-0 lg:w-[44%]">
+              <div className="flex items-center justify-center bg-transparent">
+                <Image
+                  src="/images/logo.png"
+                  alt="Ivalincare"
+                  width={340}
+                  height={340}
+                  style={{ objectFit: "contain", objectPosition: "center" }}
+                  className="-my-6 h-[220px] w-[220px] bg-transparent object-contain object-center sm:-my-8 sm:h-[260px] sm:w-[260px] lg:-my-10 lg:h-[310px] lg:w-[310px]"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
 
       {/* Floating WhatsApp button: sits above the mobile bottom nav, never over it */}
       <WhatsAppButton />

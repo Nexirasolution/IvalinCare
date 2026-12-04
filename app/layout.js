@@ -1,4 +1,4 @@
-import { Playfair_Display, Inter } from "next/font/google";
+import { Playfair_Display, Outfit } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -11,7 +11,7 @@ const playfair = Playfair_Display({
   weight: ["500", "600", "700", "800"],
 });
 
-const inter = Inter({
+const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-body",
   weight: ["400", "500", "600", "700"],
@@ -49,8 +49,8 @@ export default async function RootLayout({ children }) {
   }
 
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <body className="font-body antialiased pb-16 md:pb-0">
+    <html lang="en" className={`${playfair.variable} ${outfit.variable}`}>
+      <body className="font-body text-[#202020] bg-[#FFFFFF] antialiased pb-16 md:pb-0">
         <CartProvider>
           {children}
           <FloatingWhatsApp whatsapp={settings.whatsapp} />

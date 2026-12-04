@@ -1,44 +1,57 @@
-// components/ProductAccordion.jsx
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
 
-export default function ProductAccordion({ items }) {
-  const [openIndex, setOpenIndex] = useState(0);
+export default function ProductAccordion({ items = [] }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  if (!items || items.length === 0) return null;
+
+  const activeItem = items[activeIndex] || items[0];
 
   return (
-    <div className="mt-8 divide-y divide-gold/20 border-y border-gold/20">
-      {items.map((item, idx) => {
-        const isOpen = openIndex === idx;
-        return (
-          <div key={item.title}>
+    <section aria-label="Product details tabs" className="mt-10 bg-white">
+      {/* Clean Modern Horizontal Underline Tabs */}
+      <div
+        role="tablist"
+        aria-label="Product information sections"
+        className="scrollbar-hide flex flex-row items-center gap-6 overflow-x-auto border-b border-[#E9E5DB] pb-3 sm:gap-8"
+      >
+        {items.map((item, idx) => {
+          const isActive = idx === activeIndex;
+          return (
             <button
-              onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-              className="flex w-full items-center justify-between py-4 text-left"
-            >
-              <span className="font-display text-sm font-semibold text-forest md:text-base">
-                {item.title}
-              </span>
-              <ChevronDown
-                className={`h-4 w-4 shrink-0 text-forest transition-transform duration-300 ${
-                  isOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-
-            <div
-              className={`grid overflow-hidden transition-all duration-300 ${
-                isOpen ? "grid-rows-[1fr] pb-4 opacity-100" : "grid-rows-[0fr] opacity-0"
+              key={item.title}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveIndex(idx)}
+              className={`relative shrink-0 whitespace-nowrap bg-transparent px-0.5 py-0.5 text-[15px] transition-colors duration-200 focus-visible:outline-none sm:text-[16px] ${
+                isActive
+                  ? "font-semibold text-[#EC168C]"
+                  : "font-medium text-[#666666] hover:text-[#202020]"
               }`}
             >
-              <div className="min-h-0">
-                <div className="leading-relaxed text-ink/80">{item.content}</div>
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
+              <span>{item.title}</span>
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-[13px] left-0 right-0 h-[2px] bg-[#EC168C]"
+                />
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Tab Content Panel */}
+      <div
+        key={activeItem?.title}
+        role="tabpanel"
+        className="bg-white py-6 text-[15px] leading-relaxed text-[#666666] transition-opacity duration-300 sm:text-[16px]"
+      >
+        {activeItem?.content}
+      </div>
+    </section>
   );
 }

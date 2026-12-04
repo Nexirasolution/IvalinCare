@@ -64,7 +64,7 @@ export default function AdminInventoryPage() {
           placeholder={String(p.stock)}
           value={editValues[p._id] ?? ""}
           onChange={(e) => setEditValues((prev) => ({ ...prev, [p._id]: e.target.value }))}
-          className="w-20 rounded-lg border border-gold/30 px-2 py-1.5 text-sm outline-none focus:border-forest"
+          className="w-20 rounded-lg border border-[#E9E5DB] px-2 py-1.5 text-sm outline-none focus:border-forest"
         />
         <button
           onClick={() => saveStock(p._id)}
@@ -89,22 +89,22 @@ export default function AdminInventoryPage() {
           placeholder="Search products..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-full border border-gold/30 bg-white px-4 py-2 text-sm outline-none focus:border-forest sm:w-64"
+          className="w-full rounded-full border border-[#E9E5DB] bg-white px-4 py-2 text-sm outline-none focus:border-forest sm:w-64"
         />
       </div>
 
       <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
-        <div className="rounded-xl2 border border-gold/15 bg-white p-3 shadow-card sm:p-5">
+        <div className="rounded-xl2 border border-[#E9E5DB] bg-white p-3 shadow-card sm:p-5">
           <p className="text-[11px] font-medium text-muted sm:text-xs">Total Products</p>
           <p className="mt-1 font-display text-lg font-bold text-forest sm:mt-2 sm:text-2xl">{products.length}</p>
         </div>
-        <div className="rounded-xl2 border border-gold/15 bg-white p-3 shadow-card sm:p-5">
+        <div className="rounded-xl2 border border-[#E9E5DB] bg-white p-3 shadow-card sm:p-5">
           <p className="text-[11px] font-medium text-muted sm:text-xs">Low Stock</p>
-          <p className="mt-1 font-display text-lg font-bold text-gold-dark sm:mt-2 sm:text-2xl">{lowCount}</p>
+          <p className="mt-1 font-display text-lg font-bold text-[#168B20] sm:mt-2 sm:text-2xl">{lowCount}</p>
         </div>
-        <div className="rounded-xl2 border border-gold/15 bg-white p-3 shadow-card sm:p-5">
+        <div className="rounded-xl2 border border-[#E9E5DB] bg-white p-3 shadow-card sm:p-5">
           <p className="text-[11px] font-medium text-muted sm:text-xs">Out of Stock</p>
-          <p className="mt-1 font-display text-lg font-bold text-terracotta sm:mt-2 sm:text-2xl">{outCount}</p>
+          <p className="mt-1 font-display text-lg font-bold text-[#EC168C] sm:mt-2 sm:text-2xl">{outCount}</p>
         </div>
       </div>
 
@@ -117,7 +117,7 @@ export default function AdminInventoryPage() {
           <button
             key={key}
             onClick={() => setFilter(key)}
-            className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold ${filter === key ? "border-forest bg-forest text-ivory" : "border-gold/30 text-ink/70"}`}
+            className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold ${filter === key ? "border-forest bg-forest text-ivory" : "border-[#E9E5DB] text-ink/70"}`}
           >
             {label}
           </button>
@@ -134,7 +134,7 @@ export default function AdminInventoryPage() {
           filtered.map((p) => {
             const image = p.media?.find((m) => m.type === "image")?.url || p.images?.[0]?.url;
             return (
-              <div key={p._id} className="rounded-xl2 border border-gold/15 bg-white p-4 shadow-card">
+              <div key={p._id} className="rounded-xl2 border border-[#E9E5DB] bg-white p-4 shadow-card">
                 <div className="flex items-start justify-between gap-3">
                   <Link href={`/products/${p.slug}`} className="flex min-w-0 items-center gap-3">
                     <div className="h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-champagne">
@@ -154,9 +154,9 @@ export default function AdminInventoryPage() {
                   <span
                     className={`shrink-0 text-sm font-semibold ${
                       p.stock <= 0
-                        ? "text-terracotta"
+                        ? "text-[#EC168C]"
                         : p.stock <= p.lowStockThreshold
-                        ? "text-gold-dark"
+                        ? "text-[#168B20]"
                         : "text-ink/70"
                     }`}
                   >
@@ -164,7 +164,7 @@ export default function AdminInventoryPage() {
                   </span>
                 </div>
                 <p className="mt-2 text-xs text-ink/50">Low stock alert at {p.lowStockThreshold}</p>
-                <div className="mt-3 border-t border-gold/10 pt-3">
+                <div className="mt-3 border-t border-[#E9E5DB] pt-3">
                   <StockEditor p={p} />
                 </div>
               </div>
@@ -174,9 +174,9 @@ export default function AdminInventoryPage() {
       </div>
 
       {/* Tablet & desktop: table */}
-      <div className="mt-4 hidden overflow-x-auto rounded-xl2 border border-gold/15 bg-white shadow-card md:block">
+      <div className="mt-4 hidden overflow-x-auto rounded-xl2 border border-[#E9E5DB] bg-white shadow-card md:block">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-gold/15 bg-champagne/50 text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b border-[#E9E5DB] bg-champagne/50 text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3">Product</th>
               <th className="px-4 py-3">Category</th>
@@ -194,7 +194,7 @@ export default function AdminInventoryPage() {
               filtered.map((p) => {
                 const image = p.media?.find((m) => m.type === "image")?.url || p.images?.[0]?.url;
                 return (
-                  <tr key={p._id} className="border-b border-gold/10 last:border-0">
+                  <tr key={p._id} className="border-b border-[#E9E5DB] last:border-0">
                     <td className="px-4 py-3">
                       <Link href={`/products/${p.slug}`} className="flex items-center gap-3 group w-fit">
                         <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-champagne">
@@ -216,9 +216,9 @@ export default function AdminInventoryPage() {
                       <span
                         className={
                           p.stock <= 0
-                            ? "font-semibold text-terracotta"
+                            ? "font-semibold text-[#EC168C]"
                             : p.stock <= p.lowStockThreshold
-                            ? "font-semibold text-gold-dark"
+                            ? "font-semibold text-[#168B20]"
                             : "text-ink/70"
                         }
                       >

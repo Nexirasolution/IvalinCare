@@ -297,20 +297,20 @@ export default function AdminProductsPage() {
             placeholder="Search by name or SKU..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-full border border-gold/30 bg-white px-4 py-2 text-sm outline-none focus:border-forest sm:w-56"
+            className="w-full rounded-full border border-[#E9E5DB] bg-white px-4 py-2 text-sm outline-none focus:border-forest sm:w-56"
           />
           <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             <button
               onClick={exportExcel}
               disabled={exporting}
-              className="shrink-0 rounded-full border border-gold/40 px-5 py-2 text-sm font-semibold text-gold-dark hover:bg-gold/5 disabled:opacity-50"
+              className="shrink-0 rounded-full border border-[#E9E5DB] px-5 py-2 text-sm font-semibold text-[#168B20] hover:bg-[#FBF8EF] disabled:opacity-50"
             >
               {exporting ? "Exporting..." : "Export Excel"}
             </button>
             <button
               onClick={exportPDF}
               disabled={exporting}
-              className="shrink-0 rounded-full border border-gold/40 px-5 py-2 text-sm font-semibold text-gold-dark hover:bg-gold/5 disabled:opacity-50"
+              className="shrink-0 rounded-full border border-[#E9E5DB] px-5 py-2 text-sm font-semibold text-[#168B20] hover:bg-[#FBF8EF] disabled:opacity-50"
             >
               {exporting ? "Exporting..." : "Export PDF"}
             </button>
@@ -344,7 +344,7 @@ export default function AdminProductsPage() {
           </p>
         ) : (
           products.map((p) => (
-            <div key={p._id} className="rounded-xl2 border border-gold/15 bg-white p-4 shadow-card">
+            <div key={p._id} className="rounded-xl2 border border-[#E9E5DB] bg-white p-4 shadow-card">
               <div className="flex items-start gap-3">
                 <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-champagne">
                   {p.media?.[0] &&
@@ -364,14 +364,14 @@ export default function AdminProductsPage() {
                 </span>
               </div>
 
-              <div className="mt-3 flex items-center justify-between border-t border-gold/10 pt-3 text-sm">
+              <div className="mt-3 flex items-center justify-between border-t border-[#E9E5DB] pt-3 text-sm">
                 <span className="font-semibold text-ink">₹{p.price}</span>
-                <span className={p.stock <= p.lowStockThreshold ? "font-semibold text-terracotta" : "text-ink/70"}>
+                <span className={p.stock <= p.lowStockThreshold ? "font-semibold text-[#EC168C]" : "text-ink/70"}>
                   Stock: {p.stock}
                 </span>
                 <div className="flex gap-3">
                   <button onClick={() => openEdit(p)} className="text-xs font-semibold text-forest hover:underline">Edit</button>
-                  <button onClick={() => handleDelete(p._id)} className="text-xs font-semibold text-terracotta hover:underline">Delete</button>
+                  <button onClick={() => handleDelete(p._id)} className="text-xs font-semibold text-[#EC168C] hover:underline">Delete</button>
                 </div>
               </div>
             </div>
@@ -380,9 +380,9 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Tablet & desktop: table */}
-      <div className="mt-6 hidden overflow-x-auto rounded-xl2 border border-gold/15 bg-white shadow-card md:block">
+      <div className="mt-6 hidden overflow-x-auto rounded-xl2 border border-[#E9E5DB] bg-white shadow-card md:block">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-gold/15 bg-champagne/50 text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b border-[#E9E5DB] bg-champagne/50 text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3">SKU</th>
               <th className="px-4 py-3">Product</th>
@@ -402,7 +402,7 @@ export default function AdminProductsPage() {
               </td></tr>
             ) : (
               products.map((p) => (
-                <tr key={p._id} className="border-b border-gold/10 last:border-0">
+                <tr key={p._id} className="border-b border-[#E9E5DB] last:border-0">
                   <td className="px-4 py-3 font-mono text-xs text-ink/70">{p.sku}</td>
                   <td className="flex items-center gap-3 px-4 py-3">
                     <div className="h-10 w-10 overflow-hidden rounded-lg bg-champagne">
@@ -428,7 +428,7 @@ export default function AdminProductsPage() {
                   <td className="px-4 py-3 text-ink/70">{p.category?.name}</td>
                   <td className="px-4 py-3 text-ink/70">₹{p.price}</td>
                   <td className="px-4 py-3">
-                    <span className={p.stock <= p.lowStockThreshold ? "font-semibold text-terracotta" : "text-ink/70"}>
+                    <span className={p.stock <= p.lowStockThreshold ? "font-semibold text-[#EC168C]" : "text-ink/70"}>
                       {p.stock}
                     </span>
                   </td>
@@ -439,7 +439,7 @@ export default function AdminProductsPage() {
                   </td>
                   <td className="px-4 py-3 text-right">
                     <button onClick={() => openEdit(p)} className="mr-3 text-xs font-semibold text-forest hover:underline">Edit</button>
-                    <button onClick={() => handleDelete(p._id)} className="text-xs font-semibold text-terracotta hover:underline">Delete</button>
+                    <button onClick={() => handleDelete(p._id)} className="text-xs font-semibold text-[#EC168C] hover:underline">Delete</button>
                   </td>
                 </tr>
               ))
@@ -458,7 +458,7 @@ export default function AdminProductsPage() {
             <button
               onClick={() => goToPage(page - 1)}
               disabled={page === 1}
-              className="rounded-full border border-gold/30 px-3 py-1.5 text-xs font-semibold text-ink/70 hover:bg-champagne disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-full border border-[#E9E5DB] px-3 py-1.5 text-xs font-semibold text-ink/70 hover:bg-champagne disabled:cursor-not-allowed disabled:opacity-40"
             >
               &larr; Prev
             </button>
@@ -475,7 +475,7 @@ export default function AdminProductsPage() {
                   className={`h-8 w-8 rounded-full text-xs font-semibold transition ${
                     p === page
                       ? "bg-forest text-ivory"
-                      : "border border-gold/30 text-ink/70 hover:bg-champagne"
+                      : "border border-[#E9E5DB] text-ink/70 hover:bg-champagne"
                   }`}
                 >
                   {p}
@@ -486,7 +486,7 @@ export default function AdminProductsPage() {
             <button
               onClick={() => goToPage(page + 1)}
               disabled={page === totalPages}
-              className="rounded-full border border-gold/30 px-3 py-1.5 text-xs font-semibold text-ink/70 hover:bg-champagne disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-full border border-[#E9E5DB] px-3 py-1.5 text-xs font-semibold text-ink/70 hover:bg-champagne disabled:cursor-not-allowed disabled:opacity-40"
             >
               Next &rarr;
             </button>
@@ -514,7 +514,7 @@ export default function AdminProductsPage() {
               required
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
-              className="w-full rounded-xl border border-gold/30 px-4 py-2.5 text-sm outline-none focus:border-forest"
+              className="w-full rounded-xl border border-[#E9E5DB] px-4 py-2.5 text-sm outline-none focus:border-forest"
             >
               <option value="">Select category</option>
               {categories.map((c) => (
@@ -536,7 +536,7 @@ export default function AdminProductsPage() {
               rows={3}
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
-              className="w-full rounded-xl border border-gold/30 px-4 py-2.5 text-sm outline-none focus:border-forest"
+              className="w-full rounded-xl border border-[#E9E5DB] px-4 py-2.5 text-sm outline-none focus:border-forest"
             />
           </label>
 
@@ -564,7 +564,7 @@ export default function AdminProductsPage() {
             </label>
           </div>
 
-          {error && <p className="text-sm text-terracotta">{error}</p>}
+          {error && <p className="text-sm text-[#EC168C]">{error}</p>}
 
           <button
             type="submit"
@@ -589,7 +589,7 @@ function FormField({ label, value, onChange, required, type = "text", placeholde
   return (
     <label className="block">
       <span className="mb-1 block text-xs font-semibold text-ink/70">
-        {label} {required && <span className="text-terracotta">*</span>}
+        {label} {required && <span className="text-[#EC168C]">*</span>}
       </span>
       <input
         type={type}
@@ -598,7 +598,7 @@ function FormField({ label, value, onChange, required, type = "text", placeholde
         placeholder={placeholder}
         readOnly={readOnly}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full rounded-xl border border-gold/30 px-4 py-2.5 text-sm outline-none focus:border-forest ${
+        className={`w-full rounded-xl border border-[#E9E5DB] px-4 py-2.5 text-sm outline-none focus:border-forest ${
           readOnly ? "bg-champagne/40 text-ink/60 cursor-not-allowed" : ""
         }`}
       />

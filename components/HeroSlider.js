@@ -68,7 +68,6 @@ export default function HeroSlider() {
                   width={1920}
                   height={1080}
                   priority={index === 0}
-                  quality={90}
                   sizes="100vw"
                   onLoad={() => swiper?.updateAutoHeight?.(0)}
                   className="block h-auto w-full"
@@ -135,12 +134,12 @@ export default function HeroSlider() {
           height: 7px;
         }
         .hero-slider .swiper-pagination-bullet-active {
-          background: #c9a227; /* gold */
+          background: #EC168C;
           opacity: 1;
         }
         .hero-slider .swiper-button-next,
         .hero-slider .swiper-button-prev {
-          color: #c9a227; /* gold */
+          color: #168B20;
         }
         .hero-slider .swiper-button-next::after,
         .hero-slider .swiper-button-prev::after {

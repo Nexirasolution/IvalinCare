@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { connectDB } from "@/lib/mongodb";
 import Product from "@/models/Product";
@@ -12,12 +11,15 @@ import ProductAccordion from "@/components/ProductAccordion";
 import RelatedProducts from "@/components/RelatedProducts";
 import BackButton from "@/components/BackButton";
 import { getSettings } from "@/lib/settings";
+import { Star } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
 async function getProduct(slug) {
   await connectDB();
-  const product = await Product.findOne({ slug, isActive: true }).populate("category", "name slug").lean();
+  const product = await Product.findOne({ slug, isActive: true })
+    .populate("category", "name slug")
+    .lean();
   return product ? JSON.parse(JSON.stringify(product)) : null;
 }
 
@@ -43,80 +45,242 @@ export default async function ProductDetailPage({ params }) {
   const settings = await getSettings();
   const media = product.media || [];
 
-  const accordionItems = [
+  const inStock = Number(product.stock) > 0;
+  const rating = Number(product.rating ?? product.averageRating ?? 0);
+  const reviewsList = Array.isArray(product.reviews) ? product.reviews : [];
+  const reviewCount = Number(
+    product.reviewCount ?? product.numReviews ?? reviewsList.length ?? 0
+  );
+  const hasRating = rating > 0 || reviewCount > 0;
+
+  const shortDesc =
+    product.shortDescription ||
+    product.description ||
+    "Crafted with natural, gentle botanical ingredients for healthy, radiant skin.";
+
+  const tabItems = [
     {
-      title: "Description",
-      content:
-        product.description ||
-        product.shortDescription ||
-        "A premium handcrafted product from Queen Care Organics, made with natural, eco-friendly materials.",
-    },
-    {
-      title: "Product Details",
+      title: "Product Description",
       content: (
-        <div className="flex flex-wrap gap-2">
-          {product.attributes?.handmade && <Tag label="Handmade with Care" />}
-          {product.attributes?.natural && <Tag label="100% Natural" />}
-          {product.attributes?.ecoFriendly && <Tag label="Eco-Friendly" />}
+        <div className="space-y-3">
+          <p className="whitespace-pre-line">
+            {product.description || product.shortDescription || shortDesc}
+          </p>
+          <p className="text-sm text-[#777777]">
+            Availability:{" "}
+            <span className="font-semibold text-[#171717]">
+              {inStock ? `${product.stock} in stock` : "Currently unavailable"}
+            </span>
+          </p>
         </div>
       ),
     },
+    ...(product.ingredients || product.keyIngredients
+      ? [
+          {
+            title: "Key Ingredients",
+            content: (
+              <p className="whitespace-pre-line">
+                {product.ingredients || product.keyIngredients}
+              </p>
+            ),
+          },
+        ]
+      : []),
     {
-      title: "Availability",
-      content: product.stock > 0 ? `${product.stock} in stock` : "Currently unavailable",
+      title: "Benefits",
+      content: (
+        <div className="space-y-4">
+          {product.benefits && (
+            <p className="whitespace-pre-line">{product.benefits}</p>
+          )}
+          <div className="flex flex-wrap gap-2.5">
+            {product.attributes?.handmade && <Tag label="Handmade with Care" />}
+            {product.attributes?.natural && <Tag label="100% Natural" />}
+            {product.attributes?.ecoFriendly && <Tag label="Eco-Friendly" />}
+            {!product.benefits &&
+              !product.attributes?.handmade &&
+              !product.attributes?.natural &&
+              !product.attributes?.ecoFriendly && (
+                <p>Formulated for gentle everyday care with carefully selected ingredients.</p>
+              )}
+          </div>
+        </div>
+      ),
+    },
+    ...(product.howToUse || product.usage
+      ? [
+          {
+            title: "How to Use",
+            content: (
+              <p className="whitespace-pre-line">
+                {product.howToUse || product.usage}
+              </p>
+            ),
+          },
+        ]
+      : []),
+    {
+      title: `Customer Reviews${reviewCount > 0 ? ` (${reviewCount})` : ""}`,
+      content:
+        reviewsList.length > 0 ? (
+          <div className="space-y-4">
+            {reviewsList.map((rev, idx) => (
+              <div
+                key={rev._id || idx}
+                className="rounded-2xl border border-[#F2E9EE] bg-[#FFFCFD] p-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-[#171717]">
+                    {rev.name || rev.author || "Verified Customer"}
+                  </span>
+                  {Number(rev.rating) > 0 && (
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#F4B400]">
+                      <Star className="h-3.5 w-3.5 fill-current" />
+                      <span>{Number(rev.rating).toFixed(1)}</span>
+                    </span>
+                  )}
+                </div>
+                {rev.comment && (
+                  <p className="mt-1.5 text-sm text-[#555555]">{rev.comment}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-sm text-[#777777]">
+            {hasRating
+              ? `Rated ${rating.toFixed(1)} out of 5 across ${reviewCount.toLocaleString("en-IN")} customer reviews.`
+              : "No customer reviews yet for this product."}
+          </p>
+        ),
     },
   ];
 
   return (
-    <>
+    <div className="min-h-screen bg-[#FFFCFD] text-[#171717]">
       <Navbar settings={settings} />
-      <section className="mx-auto max-w-6xl px-5 py-12 md:px-8">
-        <BackButton fallbackHref="/products" />
 
-        {/* Image + core info side by side */}
-        <div className="grid gap-12 md:grid-cols-2">
-          {media.length > 0 ? (
-            <ProductGallery media={media} productName={product.name} />
-          ) : (
-            <div className="aspect-square overflow-hidden rounded-xl2 bg-champagne shadow-card flex items-center justify-center text-forest/30">
-              <LeafIcon className="h-16 w-16" />
-            </div>
-          )}
+      {/* Main Product Showcase Section */}
+      <section className="relative overflow-hidden">
+        {/* Subtle Organic Pink & Green Gradient Decorations */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 top-8 h-96 w-96 rounded-full bg-[#FCE5F0]/55 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#EAF8DD]/65 blur-3xl"
+        />
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-dark">
-              {product.category?.name}
-            </p>
-            <h1 className="mt-2 font-display text-3xl font-bold text-forest md:text-4xl">{product.name}</h1>
-
-            <div className="mt-4 flex items-baseline gap-3">
-              <span className="font-sans text-3xl font-semibold tabular-nums tracking-tight text-forest">
-                ₹ {product.price}
-              </span>
-              {product.compareAtPrice > product.price && (
-                <span className="text-base tabular-nums text-muted line-through">₹{product.compareAtPrice}</span>
-              )}
-              <span className="text-sm text-muted">/ {product.unit}</span>
-            </div>
-
-            <ProductDetailActions product={product} />
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:min-h-[85vh] lg:px-[4%] lg:py-10">
+          {/* Top-Left Back Button */}
+          <div className="mb-4 lg:mb-6">
+            <BackButton fallbackHref="/products" />
           </div>
-        </div>
 
-        {/* Full-width description / details / availability */}
-        <ProductAccordion items={accordionItems} />
+          {/* Two-Column Layout: 50% Left Gallery | 50% Right Product Information */}
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-[50px]">
+            {/* Left Column: Product Gallery */}
+            <div>
+              {media.length > 0 ? (
+                <ProductGallery media={media} productName={product.name} />
+              ) : (
+                <div className="mx-auto flex aspect-square w-full max-w-[540px] items-center justify-center rounded-full border-[6px] border-white bg-[radial-gradient(circle_at_28%_35%,#FCE5F0_0%,#FFF7FB_46%,#EAF8DD_100%)] text-[#249E18]/30 shadow-[0_20px_55px_rgba(236,22,140,0.14)]">
+                  <LeafIcon className="h-20 w-20" />
+                </div>
+              )}
+            </div>
+
+            {/* Right Column: Product Information & Purchase Actions */}
+            <div className="flex flex-col gap-4">
+              {/* Category & Availability Badges */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                {product.category?.name && (
+                  <span className="inline-flex items-center rounded-full bg-[#EAF8DD] px-4 py-1.5 text-xs font-bold text-[#249E18] sm:text-sm">
+                    {product.category.name}
+                  </span>
+                )}
+
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold sm:text-sm ${
+                    inStock
+                      ? "bg-[#EAF8DD] text-[#249E18]"
+                      : "bg-[#FCE5F0] text-[#EC168C]"
+                  }`}
+                >
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      inStock ? "bg-[#249E18]" : "bg-[#EC168C]"
+                    }`}
+                  />
+                  <span>{inStock ? "In Stock" : "Out of Stock"}</span>
+                </span>
+              </div>
+
+              {/* Title */}
+              <h1 className="text-[28px] font-extrabold leading-[1.2] tracking-tight text-[#171717] sm:text-[34px] lg:text-[38px]">
+                {product.name}
+              </h1>
+
+              {/* Description */}
+              <p className="max-w-[550px] text-base leading-[1.6] text-[#666666] lg:text-[18px]">
+                {shortDesc}
+              </p>
+
+              {/* Rating Section */}
+              <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`h-5 w-5 sm:h-[22px] sm:w-[22px] ${
+                        hasRating && i < Math.round(rating)
+                          ? "fill-[#F4B400] text-[#F4B400]"
+                          : "fill-transparent text-[#D6D6D6]"
+                      }`}
+                      strokeWidth={1.8}
+                    />
+                  ))}
+                </div>
+                {hasRating ? (
+                  <span className="text-sm font-bold text-[#171717] sm:text-base">
+                    {rating > 0 ? rating.toFixed(1) : ""}{" "}
+                    {reviewCount > 0 && (
+                      <span className="font-medium text-[#777777]">
+                        ({reviewCount.toLocaleString("en-IN")} Reviews)
+                      </span>
+                    )}
+                  </span>
+                ) : (
+                  <span className="text-sm font-medium text-[#777777]">
+                    No reviews yet
+                  </span>
+                )}
+              </div>
+
+              {/* Price, Variant/Size, Quantity, Wishlist/Cart/Buy Now, Service Badges */}
+              <ProductDetailActions product={product} />
+            </div>
+          </div>
+
+          {/* Product Details Tabbed Section */}
+          <ProductAccordion items={tabItems} />
+        </div>
       </section>
 
-     <RelatedProducts products={related} categoryId={product.category?._id} />
+      {/* Related Products Carousel */}
+      <RelatedProducts products={related} categoryId={product.category?._id} />
 
-      <Footer />
-    </>
+      <Footer settings={settings} />
+    </div>
   );
 }
 
+
 function Tag({ label }) {
   return (
-    <span className="rounded-full border border-gold/30 bg-champagne px-3 py-1 text-xs font-medium text-forest">
+    <span className="inline-flex items-center rounded-full border border-[#B8E59D] bg-[#EAF8DD] px-4 py-1.5 text-xs font-bold text-[#249E18] sm:text-sm">
       {label}
     </span>
   );

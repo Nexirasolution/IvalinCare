@@ -4,7 +4,7 @@
 
 :root {
   --font-display: "Playfair Display", serif;
-  --font-body: "Inter", sans-serif;
+  --font-body: "Outfit", sans-serif;
 }
 
 html {
@@ -13,8 +13,8 @@ html {
 }
 
 body {
-  background-color: #FBF7EF;
-  color: #2A2620;
+  background-color: #FFFFFF;
+  color: #202020;
   overflow-x: hidden;
   max-width: 100vw;
 }
@@ -74,4 +74,73 @@ select:focus-visible {
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes waveDrift {
+  0% {
+    transform: translate3d(-12px, 0px, 0) scaleX(1.03);
+  }
+  50% {
+    transform: translate3d(8px, -6px, 0) scaleX(1.05);
+  }
+  100% {
+    transform: translate3d(14px, 3px, 0) scaleX(1.02);
+  }
+}
+
+@keyframes waveDriftReverse {
+  0% {
+    transform: translate3d(12px, 0px, 0) scaleX(1.03);
+  }
+  50% {
+    transform: translate3d(-8px, 6px, 0) scaleX(1.05);
+  }
+  100% {
+    transform: translate3d(-14px, -4px, 0) scaleX(1.02);
+  }
+}
+
+@keyframes leafSway {
+  0% {
+    transform: rotate(-3deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(3.5deg) translateY(-6px);
+  }
+  100% {
+    transform: rotate(-2deg) translateY(2px);
+  }
+}
+
+@keyframes leafFloat {
+  0% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(5px, -8px, 0) rotate(4deg);
+  }
+  100% {
+    transform: translate3d(-4px, -2px, 0) rotate(-3deg);
+  }
+}
+
+.animate-wave-slow {
+  animation: waveDrift 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-wave-reverse {
+  animation: waveDriftReverse 11s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-leaf-sway {
+  animation: leafSway 6.5s ease-in-out infinite alternate;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.animate-leaf-float {
+  animation: leafFloat 7.5s ease-in-out infinite alternate;
+  will-change: transform;
 }

@@ -7,12 +7,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ivory: "#FDFBF9",
-        champagne: "#FDF0F5",
+        ivory: "#FBF8EF",
+        champagne: "#FCE8F1",
         forest: {
           DEFAULT: "#4CAF50",
-          light: "#8BC34A",
-          dark: "#1B5E20",
+          light: "#EAF8DD",
+          dark: "#168B20",
+          deep: "#176B2B",
         },
         gold: {
           DEFAULT: "#D4A017",
@@ -20,16 +21,18 @@ module.exports = {
           dark: "#A87A0E",
         },
         rose: {
-          DEFAULT: "#EC1E96",
-          light: "#F45CB3",
+          DEFAULT: "#EC168C",
+          light: "#FFF4F9",
+          soft: "#FCE8F1",
           dark: "#B8106F",
         },
         terracotta: {
-          DEFAULT: "#EC1E96",
-          light: "#F45CB3",
+          DEFAULT: "#EC168C",
+          light: "#FFF4F9",
         },
-        ink: "#2A2620",
-        muted: "#75695F",
+        ink: "#202020",
+        muted: "#666666",
+        border: "#E9E5DB",
       },
       fontFamily: {
         display: ["var(--font-display)", "serif"],

@@ -125,7 +125,7 @@ export default function AdminCategoriesPage() {
             return (
               <div
                 key={c._id}
-                className="rounded-3xl border border-gold/10 bg-white p-4 md:p-5 shadow-card hover:shadow-lg transition"
+                className="rounded-3xl border border-[#E9E5DB] bg-white p-4 md:p-5 shadow-card hover:shadow-lg transition"
               >
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 
@@ -201,7 +201,7 @@ export default function AdminCategoriesPage() {
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full rounded-xl border border-gold/30 px-4 py-2.5 text-sm outline-none focus:border-forest"
+              className="w-full rounded-xl border border-[#E9E5DB] px-4 py-2.5 text-sm outline-none focus:border-forest"
             />
           </label>
 
@@ -211,7 +211,7 @@ export default function AdminCategoriesPage() {
               rows={2}
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
-              className="w-full rounded-xl border border-gold/30 px-4 py-2.5 text-sm outline-none focus:border-forest"
+              className="w-full rounded-xl border border-[#E9E5DB] px-4 py-2.5 text-sm outline-none focus:border-forest"
             />
           </label>
 
@@ -236,7 +236,7 @@ export default function AdminCategoriesPage() {
                     key={key}
                     onClick={() => setForm({ ...form, icon: key })}
                     className={`flex h-10 w-10 items-center justify-center rounded-full border ${
-                      form.icon === key ? "border-forest bg-forest text-ivory" : "border-gold/30 text-forest"
+                      form.icon === key ? "border-forest bg-forest text-ivory" : "border-[#E9E5DB] text-forest"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -251,7 +251,7 @@ export default function AdminCategoriesPage() {
             Active (visible in store)
           </label>
 
-          {error && <p className="text-sm text-terracotta">{error}</p>}
+          {error && <p className="text-sm text-[#EC168C]">{error}</p>}
 
           <button
             type="submit"

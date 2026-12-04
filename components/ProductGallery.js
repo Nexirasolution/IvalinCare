@@ -2,48 +2,48 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
-const AUTO_SCROLL_MS = 4000;
-const SWIPE_THRESHOLD = 50; // px
+const SWIPE_THRESHOLD = 45;
+const MAIN_SIZES = "(max-width: 768px) 90vw, 50vw";
 
-// Main image: sharp. Thumbnails: tiny, so low quality is invisible and loads fast.
-const MAIN_QUALITY = 90;
-const MAIN_SIZES = "(max-width: 1024px) 100vw, 50vw";
-
-export default function ProductGallery({ media, productName }) {
+export default function ProductGallery({ media = [], productName }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [fading, setFading] = useState(false);
   const touchStartX = useRef(null);
+  const thumbListRef = useRef(null);
   const thumbRefs = useRef([]);
 
-  const active = media[activeIndex];
+  const safeMedia = Array.isArray(media) ? media : [];
+  const active = safeMedia[activeIndex];
   const isVideo = (active?.type || active?.mediaType) === "video";
-  const hasMultiple = media.length > 1;
+  const hasMultiple = safeMedia.length > 1;
 
-  // The upcoming image is rendered invisibly so it is already loaded when shown
-  const nextItem = hasMultiple ? media[(activeIndex + 1) % media.length] : null;
+  const nextItem = hasMultiple
+    ? safeMedia[(activeIndex + 1) % safeMedia.length]
+    : null;
   const nextIsVideo = (nextItem?.type || nextItem?.mediaType) === "video";
 
   const goTo = useCallback(
     (index) => {
-      const next = ((index % media.length) + media.length) % media.length;
+      if (safeMedia.length === 0) return;
+      const next = ((index % safeMedia.length) + safeMedia.length) % safeMedia.length;
+      if (next === activeIndex) return;
+      setFading(true);
       setActiveIndex(next);
     },
-    [media.length]
+    [safeMedia.length, activeIndex]
   );
+
+  useEffect(() => {
+    if (!fading) return;
+    const t = setTimeout(() => setFading(false), 180);
+    return () => clearTimeout(t);
+  }, [fading]);
 
   const goNext = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
   const goPrev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
 
-  // Auto-advance
-  useEffect(() => {
-    if (!hasMultiple || isPaused || isVideo) return;
-    const timer = setInterval(goNext, AUTO_SCROLL_MS);
-    return () => clearInterval(timer);
-  }, [hasMultiple, isPaused, isVideo, goNext]);
-
-  // Keep active thumbnail in view
   useEffect(() => {
     thumbRefs.current[activeIndex]?.scrollIntoView({
       behavior: "smooth",
@@ -54,7 +54,6 @@ export default function ProductGallery({ media, productName }) {
 
   function handleTouchStart(e) {
     touchStartX.current = e.touches[0].clientX;
-    setIsPaused(true);
   }
 
   function handleTouchEnd(e) {
@@ -63,129 +62,232 @@ export default function ProductGallery({ media, productName }) {
     if (deltaX > SWIPE_THRESHOLD) goPrev();
     else if (deltaX < -SWIPE_THRESHOLD) goNext();
     touchStartX.current = null;
-    setIsPaused(false);
+  }
+
+  function scrollThumbs(direction) {
+    const el = thumbListRef.current;
+    if (el && el.scrollHeight > el.clientHeight + 8) {
+      el.scrollBy({ top: direction * 96, behavior: "smooth" });
+    }
+    if (direction < 0) goPrev();
+    else goNext();
   }
 
   return (
-    <div>
-      <div
-        className="group relative aspect-square touch-pan-y select-none overflow-hidden bg-champagne"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
-        {isVideo ? (
-          <video
-            key={active.url}
-            src={active.url}
-            className="h-full w-full object-cover"
-            controls
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          />
-        ) : (
-          <Image
-            key={active.url}
-            src={active.url}
-            alt={productName}
-            fill
-            sizes={MAIN_SIZES}
-            quality={MAIN_QUALITY}
-            priority={activeIndex === 0}
-            className="object-cover"
-          />
-        )}
-
-        {/* Invisible preload of the next image for instant switching */}
-        {nextItem && !nextIsVideo && (
-          <div className="pointer-events-none absolute inset-0 opacity-0" aria-hidden="true">
-            <Image
-              src={nextItem.url}
-              alt=""
-              fill
-              sizes={MAIN_SIZES}
-              quality={MAIN_QUALITY}
-              loading="eager"
-              className="object-cover"
-            />
-          </div>
-        )}
-
-        {hasMultiple && (
-          <>
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label="Previous image"
-              className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center bg-white/80 text-forest opacity-0 backdrop-blur transition hover:bg-white group-hover:opacity-100 md:opacity-0"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label="Next image"
-              className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center bg-white/80 text-forest opacity-0 backdrop-blur transition hover:bg-white group-hover:opacity-100 md:opacity-0"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-
-            {/* Dots (visible on mobile where hover arrows don't apply) */}
-            <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 md:hidden">
-              {media.map((_, index) => (
-                <span
-                  key={index}
-                  className={`h-1.5 w-1.5 transition ${
-                    index === activeIndex ? "bg-forest" : "bg-white/70"
-                  }`}
-                />
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-
+    <div className="flex flex-col-reverse items-center gap-5 md:flex-row md:items-center md:gap-5 lg:gap-7">
+      {/* Thumbnail Rail: Horizontal on Mobile, Far-Left Vertical Column on Tablet/Desktop */}
       {hasMultiple && (
-        <div className="mt-4 flex flex-wrap gap-3">
-          {media.map((item, index) => {
-            const itemIsVideo = (item.type || item.mediaType) === "video";
-            return (
-              <button
-                key={item.publicId || index}
-                ref={(el) => (thumbRefs.current[index] = el)}
-                onClick={() => goTo(index)}
-                aria-label={`Show image ${index + 1}`}
-                className={`relative h-16 w-16 shrink-0 overflow-hidden border-2 transition ${
-                  index === activeIndex ? "border-forest" : "border-transparent"
-                }`}
+        <div className="relative flex w-full flex-col items-center md:w-[82px] md:shrink-0">
+          {/* Desktop Up Arrow */}
+          <button
+            type="button"
+            onClick={() => scrollThumbs(-1)}
+            aria-label="Previous product image"
+            className="mb-3 hidden h-9 w-9 items-center justify-center rounded-full border border-[#F0F0F0] bg-white text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition hover:border-[#249E18] hover:text-[#249E18] md:flex"
+          >
+            <ChevronUp className="h-4 w-4" strokeWidth={2.2} />
+          </button>
+
+          {/* Subtle vertical connecting line behind desktop thumbnails */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-12 top-12 left-1/2 hidden w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[#F18ABC]/60 to-transparent md:block"
+          />
+
+          {/* Thumbnails List */}
+          <div
+            ref={thumbListRef}
+            className="scrollbar-hide relative z-10 flex max-w-full items-center gap-3 overflow-x-auto px-2 py-1 md:max-h-[390px] md:flex-col md:gap-[18px] md:overflow-y-auto md:overflow-x-visible md:px-1 md:py-1"
+          >
+            {safeMedia.map((item, index) => {
+              const itemIsVideo = (item.type || item.mediaType) === "video";
+              const isActive = index === activeIndex;
+              return (
+                <button
+                  key={item.publicId || index}
+                  ref={(el) => {
+                    thumbRefs.current[index] = el;
+                  }}
+                  type="button"
+                  onClick={() => goTo(index)}
+                  aria-label={`Show image ${index + 1}`}
+                  aria-pressed={isActive}
+                  className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-white transition duration-200 hover:scale-105 md:h-[76px] md:w-[76px] ${isActive
+                    ? "border-2 border-[#249E18] shadow-[0_6px_16px_rgba(36,158,24,0.2)] ring-4 ring-[#EAF8DD]"
+                    : "border border-[#EEEEEE] shadow-sm hover:border-[#EC168C]/50"
+                    }`}
+                >
+                  {itemIsVideo ? (
+                    <video
+                      src={item.url}
+                      className="h-full w-full rounded-full object-cover object-center"
+                      muted
+                      playsInline
+                      preload="metadata"
+                    />
+                  ) : (
+                    <div className="relative h-full w-full">
+                      <Image
+                        src={item.url}
+                        alt={`${productName} thumbnail ${index + 1}`}
+                        fill
+                        sizes="76px"
+                        className="object-cover object-center"
+                      />
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Desktop Down Arrow */}
+          <button
+            type="button"
+            onClick={() => scrollThumbs(1)}
+            aria-label="Next product image"
+            className="mt-3 hidden h-9 w-9 items-center justify-center rounded-full border border-[#F0F0F0] bg-white text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition hover:border-[#249E18] hover:text-[#249E18] md:flex"
+          >
+            <ChevronDown className="h-4 w-4" strokeWidth={2.2} />
+          </button>
+        </div>
+      )}
+
+      {/* Large Circular Main Image Showcase */}
+      <div className="relative flex min-w-0 flex-1 items-center justify-center py-3">
+
+        {/* Minimal botanical leaf accent behind bottom-left of circle */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 120 120"
+          fill="none"
+          className="pointer-events-none absolute -bottom-2 left-2 z-0 hidden h-28 w-28 opacity-85 sm:block"
+        >
+          <defs>
+            <linearGradient id="galleryLeafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#249E18" />
+              <stop offset="100%" stopColor="#A3E635" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M12,108 C22,52 62,18 112,24 C86,74 52,102 12,108 Z"
+            fill="url(#galleryLeafGrad)"
+            fillOpacity="0.24"
+          />
+        </svg>
+
+        {/* Soft, widely diffused radial studio glow */}
+        <div
+          aria-hidden="true"
+          style={{
+            background:
+              "radial-gradient(circle at 30% 35%, rgba(76, 175, 80, 0.08) 0%, transparent 58%), radial-gradient(circle at 72% 65%, rgba(236, 22, 140, 0.07) 0%, transparent 60%)",
+            filter: "blur(85px)",
+          }}
+          className="pointer-events-none absolute -inset-16 rounded-full transition-opacity duration-500 sm:-inset-24"
+        />
+
+        {/* Outer Rotating Ring (soft pastel green, white, soft pink) */}
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="group relative z-10 flex aspect-square w-full max-w-[340px] touch-pan-y select-none items-center justify-center rounded-full p-[6px] sm:max-w-[420px] md:max-w-[390px] lg:h-[490px] lg:w-[490px] lg:max-w-[490px] xl:h-[550px] xl:w-[550px] xl:max-w-[550px]"
+        >
+          {/* Diffused low-opacity ambient halo around ring */}
+          <div
+            aria-hidden="true"
+            style={{
+              background:
+                "conic-gradient(from 0deg, rgba(140,235,120,0.45) 0% 30%, rgba(255,255,255,0.2) 30% 50%, rgba(249,149,203,0.4) 50% 80%, rgba(255,255,255,0.2) 80% 100%)",
+              filter: "blur(45px)",
+            }}
+            className="pointer-events-none absolute -inset-6 animate-spin rounded-full opacity-55 transition-opacity duration-500 [animation-duration:14s]"
+          />
+
+          {/* Subtle rotating conic-gradient ring border */}
+          <div
+            aria-hidden="true"
+            style={{
+              background:
+                "conic-gradient(from 0deg, #8ceb78 0% 30%, #ffffff 30% 50%, #f995cb 50% 80%, #ffffff 80% 100%)",
+            }}
+            className="pointer-events-none absolute inset-0 animate-spin rounded-full opacity-80 shadow-[0_10px_28px_rgba(236,22,140,0.06)] [animation-duration:14s]"
+          />
+
+          {/* Circular clipped full-bleed centered product image container */}
+          <div className="relative z-10 flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white">
+            {active && (
+              <div
+                className={`relative flex h-full w-full items-center justify-center transition-opacity duration-300 ${fading ? "opacity-40" : "opacity-100"
+                  }`}
               >
-                {itemIsVideo ? (
+                {isVideo ? (
                   <video
-                    src={item.url}
-                    className="h-full w-full object-cover"
+                    key={active.url}
+                    src={active.url}
+                    className="h-full w-full object-cover object-center"
+                    controls
+                    autoPlay
                     muted
+                    loop
                     playsInline
                     preload="metadata"
                   />
                 ) : (
                   <Image
-                    src={item.url}
-                    alt={`${productName} ${index + 1}`}
+                    key={active.url}
+                    src={active.url}
+                    alt={productName}
                     fill
-                    sizes="64px"
-                    quality={60}
-                    className="object-cover"
+                    sizes={MAIN_SIZES}
+                    priority={activeIndex === 0}
+                    className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                   />
                 )}
+              </div>
+            )}
+
+            {/* Preload next image invisibly */}
+            {nextItem && !nextIsVideo && (
+              <div
+                className="pointer-events-none absolute inset-0 opacity-0"
+                aria-hidden="true"
+              >
+                <Image
+                  src={nextItem.url}
+                  alt=""
+                  fill
+                  sizes={MAIN_SIZES}
+                  loading="eager"
+                  className="object-cover object-center"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Mobile left/right quick arrows */}
+          {hasMultiple && (
+            <>
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous image"
+                className="absolute left-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#171717] shadow-md transition hover:text-[#EC168C] md:hidden"
+              >
+                <ChevronLeft className="h-5 w-5" />
               </button>
-            );
-          })}
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next image"
+                className="absolute right-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#171717] shadow-md transition hover:text-[#EC168C] md:hidden"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

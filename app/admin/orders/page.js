@@ -7,10 +7,10 @@ import Modal from "@/components/Modal";
 const STATUSES = ["pending", "confirmed", "packed", "shipped", "delivered", "cancelled"];
 
 const STATUS_COLORS = {
-  pending: "bg-gold/20 text-gold-dark",
+  pending: "bg-[#FCE8F1] text-[#EC168C]",
   confirmed: "bg-forest/10 text-forest",
   packed: "bg-forest/10 text-forest",
-  shipped: "bg-terracotta/10 text-terracotta",
+  shipped: "bg-[#EC168C]/10 text-[#EC168C]",
   delivered: "bg-forest text-ivory",
   cancelled: "bg-muted/10 text-muted",
 };
@@ -43,7 +43,7 @@ function Toast({ toast, onClose }) {
         role="status"
         aria-live="polite"
         className={`pointer-events-auto flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium shadow-lg transition-all ${
-          isError ? "bg-terracotta text-ivory" : "bg-forest text-ivory"
+          isError ? "bg-[#EC168C] text-ivory" : "bg-forest text-ivory"
         }`}
       >
         <span className="text-base leading-none">{isError ? "⚠" : "✓"}</span>
@@ -227,14 +227,14 @@ export default function AdminOrdersPage() {
           placeholder="Search by name, phone, order #..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-full border border-gold/30 bg-white px-4 py-2 text-sm outline-none focus:border-forest sm:w-72"
+          className="w-full rounded-full border border-[#E9E5DB] bg-white px-4 py-2 text-sm outline-none focus:border-forest sm:w-72"
         />
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           onClick={() => setFilter("")}
-          className={`rounded-full border px-4 py-1.5 text-xs font-semibold ${filter === "" ? "border-forest bg-forest text-ivory" : "border-gold/30 text-ink/70"}`}
+          className={`rounded-full border px-4 py-1.5 text-xs font-semibold ${filter === "" ? "border-forest bg-forest text-ivory" : "border-[#E9E5DB] text-ink/70"}`}
         >
           All
         </button>
@@ -242,7 +242,7 @@ export default function AdminOrdersPage() {
           <button
             key={s}
             onClick={() => setFilter(s)}
-            className={`rounded-full border px-4 py-1.5 text-xs font-semibold capitalize ${filter === s ? "border-forest bg-forest text-ivory" : "border-gold/30 text-ink/70"}`}
+            className={`rounded-full border px-4 py-1.5 text-xs font-semibold capitalize ${filter === s ? "border-forest bg-forest text-ivory" : "border-[#E9E5DB] text-ink/70"}`}
           >
             {s}
           </button>
@@ -250,9 +250,9 @@ export default function AdminOrdersPage() {
       </div>
 
       {/* Desktop table */}
-      <div className="mt-6 hidden overflow-x-auto rounded-xl2 border border-gold/15 bg-white shadow-card md:block">
+      <div className="mt-6 hidden overflow-x-auto rounded-xl2 border border-[#E9E5DB] bg-white shadow-card md:block">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-gold/15 bg-champagne/50 text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b border-[#E9E5DB] bg-champagne/50 text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3">Order #</th>
               <th className="px-4 py-3">Customer</th>
@@ -270,7 +270,7 @@ export default function AdminOrdersPage() {
               <tr><td colSpan={7} className="px-4 py-8 text-center text-muted">No orders found.</td></tr>
             ) : (
               filtered.map((o) => (
-                <tr key={o._id} className="border-b border-gold/10 last:border-0">
+                <tr key={o._id} className="border-b border-[#E9E5DB] last:border-0">
                   <td className="px-4 py-3 font-semibold text-ink">{o.orderNumber}</td>
                   <td className="px-4 py-3 text-ink/70">{o.customer.name}</td>
                   <td className="px-4 py-3 text-ink/70">
@@ -297,7 +297,7 @@ export default function AdminOrdersPage() {
                     <div className="flex justify-end gap-3">
                       <Link
                         href={`/admin/orders/${o._id}/label`}
-                        className="text-xs font-semibold text-terracotta hover:underline"
+                        className="text-xs font-semibold text-[#EC168C] hover:underline"
                       >
                         Print label
                       </Link>
@@ -321,7 +321,7 @@ export default function AdminOrdersPage() {
           <p className="py-8 text-center text-sm text-muted">No orders found.</p>
         ) : (
           filtered.map((o) => (
-            <div key={o._id} className="rounded-2xl border border-gold/15 bg-white p-4 shadow-card">
+            <div key={o._id} className="rounded-2xl border border-[#E9E5DB] bg-white p-4 shadow-card">
               <div
                 onClick={() => setSelected(o)}
                 role="button"
@@ -352,7 +352,7 @@ export default function AdminOrdersPage() {
                   </span>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-gold/10 pt-3 text-sm">
+                <div className="mt-3 flex items-center justify-between border-t border-[#E9E5DB] pt-3 text-sm">
                   <span className="text-muted">
                     {new Date(o.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
                   </span>
@@ -362,7 +362,7 @@ export default function AdminOrdersPage() {
 
               <Link
                 href={`/admin/orders/${o._id}/label`}
-                className="mt-3 block w-full rounded-full border border-terracotta/40 py-2 text-center text-xs font-semibold text-terracotta"
+                className="mt-3 block w-full rounded-full border border-[#EC168C]/40 py-2 text-center text-xs font-semibold text-[#EC168C]"
               >
                 Print shipping label
               </Link>
@@ -406,7 +406,7 @@ export default function AdminOrdersPage() {
                     <button
                       type="button"
                       onClick={() => setZoomImage({ src: item.image, alt: item.name })}
-                      className="shrink-0 rounded-lg border border-gold/15 focus:outline-none focus:ring-2 focus:ring-forest/50"
+                      className="shrink-0 rounded-lg border border-[#E9E5DB] focus:outline-none focus:ring-2 focus:ring-forest/50"
                       aria-label={`Zoom image of ${item.name}`}
                     >
                       <img
@@ -416,7 +416,7 @@ export default function AdminOrdersPage() {
                       />
                     </button>
                   ) : (
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-gold/15 bg-champagne text-[10px] text-muted">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#E9E5DB] bg-champagne text-[10px] text-muted">
                       No image
                     </div>
                   )}
@@ -432,7 +432,7 @@ export default function AdminOrdersPage() {
                 </div>
               ))}
             </div>
-            <div className="mt-3 flex justify-between gap-3 border-t border-gold/15 pt-3 font-display text-sm font-bold text-forest">
+            <div className="mt-3 flex justify-between gap-3 border-t border-[#E9E5DB] pt-3 font-display text-sm font-bold text-forest">
               <span>Total ({selected.paymentMethod})</span>
               <span>₹{selected.total}</span>
             </div>
@@ -443,7 +443,7 @@ export default function AdminOrdersPage() {
               <p className="text-xs font-semibold uppercase text-muted">Update Status</p>
               <Link
                 href={`/admin/orders/${selected._id}/label`}
-                className="rounded-full border border-terracotta/40 px-4 py-1.5 text-xs font-semibold text-terracotta"
+                className="rounded-full border border-[#EC168C]/40 px-4 py-1.5 text-xs font-semibold text-[#EC168C]"
               >
                 Print shipping label
               </Link>
@@ -455,7 +455,7 @@ export default function AdminOrdersPage() {
                   disabled={updating || selected.status === s}
                   onClick={() => handleStatusClick(s)}
                   className={`rounded-full border px-4 py-2 text-xs font-semibold capitalize transition disabled:cursor-default sm:py-1.5 ${
-                    selected.status === s ? "border-forest bg-forest text-ivory" : "border-gold/30 text-ink/70 hover:bg-champagne"
+                    selected.status === s ? "border-forest bg-forest text-ivory" : "border-[#E9E5DB] text-ink/70 hover:bg-champagne"
                   }`}
                 >
                   {s}
@@ -464,8 +464,8 @@ export default function AdminOrdersPage() {
             </div>
 
             {showCancelForm && (
-              <div className="mt-3 rounded-xl2 border border-terracotta/30 bg-terracotta/5 p-4">
-                <label className="text-xs font-semibold text-terracotta">
+              <div className="mt-3 rounded-xl2 border border-[#EC168C]/30 bg-[#EC168C]/5 p-4">
+                <label className="text-xs font-semibold text-[#EC168C]">
                   Reason for cancellation (shown to customer)
                 </label>
                 <textarea
@@ -473,13 +473,13 @@ export default function AdminOrdersPage() {
                   value={cancelReason}
                   onChange={(e) => setCancelReason(e.target.value)}
                   placeholder="e.g. Item out of stock, customer requested cancellation..."
-                  className="mt-2 w-full rounded-xl2 border border-gold/30 bg-white px-4 py-2 text-sm outline-none focus:border-terracotta"
+                  className="mt-2 w-full rounded-xl2 border border-[#E9E5DB] bg-white px-4 py-2 text-sm outline-none focus:border-[#EC168C]"
                 />
                 <div className="mt-3 flex gap-2">
                   <button
                     onClick={confirmCancel}
                     disabled={updating}
-                    className="rounded-full bg-terracotta px-5 py-2 text-xs font-semibold text-ivory disabled:opacity-60"
+                    className="rounded-full bg-[#EC168C] px-5 py-2 text-xs font-semibold text-ivory disabled:opacity-60"
                   >
                     {updating ? "Cancelling..." : "Confirm cancellation"}
                   </button>
@@ -488,7 +488,7 @@ export default function AdminOrdersPage() {
                       setShowCancelForm(false);
                       setCancelReason("");
                     }}
-                    className="rounded-full border border-gold/30 px-5 py-2 text-xs font-semibold text-ink/70"
+                    className="rounded-full border border-[#E9E5DB] px-5 py-2 text-xs font-semibold text-ink/70"
                   >
                     Back
                   </button>
@@ -497,8 +497,8 @@ export default function AdminOrdersPage() {
             )}
 
             {selected.status === "cancelled" && selected.cancellation?.reason && (
-              <div className="mt-3 rounded-xl2 border border-terracotta/20 bg-terracotta/5 p-4">
-                <p className="text-xs font-semibold uppercase text-terracotta">Cancellation Reason</p>
+              <div className="mt-3 rounded-xl2 border border-[#EC168C]/20 bg-[#EC168C]/5 p-4">
+                <p className="text-xs font-semibold uppercase text-[#EC168C]">Cancellation Reason</p>
                 <p className="mt-1 text-sm text-ink/80">{selected.cancellation.reason}</p>
                 {selected.cancellation.cancelledAt && (
                   <p className="mt-1 text-xs text-muted">
@@ -548,15 +548,15 @@ export default function AdminOrdersPage() {
                 ) : (
                   <div className="mt-2">
                     {selected.refund?.status === "failed" && (
-                      <div className="mb-3 rounded-xl2 border border-terracotta/30 bg-terracotta/5 p-4">
-                        <p className="text-sm font-semibold text-terracotta">Previous refund attempt failed</p>
+                      <div className="mb-3 rounded-xl2 border border-[#EC168C]/30 bg-[#EC168C]/5 p-4">
+                        <p className="text-sm font-semibold text-[#EC168C]">Previous refund attempt failed</p>
                         <p className="mt-1 text-xs text-ink/70">{selected.refund.note}</p>
                         <p className="mt-2 text-xs text-muted">Check your Razorpay dashboard, then try again below.</p>
                       </div>
                     )}
 
                     {isOnlinePaid && (
-                      <p className="mb-2 text-xs text-gold-dark">
+                      <p className="mb-2 text-xs text-[#168B20]">
                         This order was paid online — clicking below will trigger a real refund through Razorpay.
                       </p>
                     )}
@@ -570,7 +570,7 @@ export default function AdminOrdersPage() {
                           max={selected.total}
                           value={refundAmount}
                           onChange={(e) => setRefundAmount(e.target.value)}
-                          className="mt-1 w-full rounded-full border border-gold/30 bg-white px-4 py-2 text-sm outline-none focus:border-forest"
+                          className="mt-1 w-full rounded-full border border-[#E9E5DB] bg-white px-4 py-2 text-sm outline-none focus:border-forest"
                         />
                       </div>
 
@@ -582,7 +582,7 @@ export default function AdminOrdersPage() {
                             placeholder="e.g. UPI, Bank transfer"
                             value={refundMethod}
                             onChange={(e) => setRefundMethod(e.target.value)}
-                            className="mt-1 w-full rounded-full border border-gold/30 bg-white px-4 py-2 text-sm outline-none focus:border-forest"
+                            className="mt-1 w-full rounded-full border border-[#E9E5DB] bg-white px-4 py-2 text-sm outline-none focus:border-forest"
                           />
                         </div>
                       )}
@@ -594,7 +594,7 @@ export default function AdminOrdersPage() {
                           placeholder="Internal note, not shown to customer"
                           value={refundNote}
                           onChange={(e) => setRefundNote(e.target.value)}
-                          className="mt-1 w-full rounded-full border border-gold/30 bg-white px-4 py-2 text-sm outline-none focus:border-forest"
+                          className="mt-1 w-full rounded-full border border-[#E9E5DB] bg-white px-4 py-2 text-sm outline-none focus:border-forest"
                         />
                       </div>
 
@@ -627,7 +627,7 @@ export default function AdminOrdersPage() {
                   placeholder="e.g. Delhivery, India Post"
                   value={tracking.courier}
                   onChange={(e) => setTracking((t) => ({ ...t, courier: e.target.value }))}
-                  className="mt-1 w-full rounded-full border border-gold/30 bg-white px-4 py-2 text-sm outline-none focus:border-forest"
+                  className="mt-1 w-full rounded-full border border-[#E9E5DB] bg-white px-4 py-2 text-sm outline-none focus:border-forest"
                 />
               </div>
               <div>
@@ -637,7 +637,7 @@ export default function AdminOrdersPage() {
                   placeholder="e.g. 1234567890"
                   value={tracking.trackingNumber}
                   onChange={(e) => setTracking((t) => ({ ...t, trackingNumber: e.target.value }))}
-                  className="mt-1 w-full rounded-full border border-gold/30 bg-white px-4 py-2 text-sm outline-none focus:border-forest"
+                  className="mt-1 w-full rounded-full border border-[#E9E5DB] bg-white px-4 py-2 text-sm outline-none focus:border-forest"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -647,7 +647,7 @@ export default function AdminOrdersPage() {
                   placeholder="https://courier-site.com/track/..."
                   value={tracking.trackingUrl}
                   onChange={(e) => setTracking((t) => ({ ...t, trackingUrl: e.target.value }))}
-                  className="mt-1 w-full rounded-full border border-gold/30 bg-white px-4 py-2 text-sm outline-none focus:border-forest"
+                  className="mt-1 w-full rounded-full border border-[#E9E5DB] bg-white px-4 py-2 text-sm outline-none focus:border-forest"
                 />
               </div>
             </div>

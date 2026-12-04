@@ -123,63 +123,63 @@ export default function SalesReportGenerator() {
   };
 
   return (
-    <div className="rounded-xl2 border border-gold/15 bg-white p-6 shadow-card">
-      <h2 className="font-display text-base font-bold text-forest">Sales Report</h2>
-      <p className="mt-1 text-xs text-muted">Select a date range to generate and export a sales report.</p>
+    <div className="rounded-xl2 border border-[#E9E5DB] bg-white p-6 shadow-card">
+      <h2 className="font-body text-base font-semibold text-[#168B20]">Sales Report</h2>
+      <p className="mt-1 text-xs text-[#666666]">Select a date range to generate and export a sales report.</p>
 
       <div className="mt-4 flex flex-wrap items-end gap-3">
         <div>
-          <label className="block text-xs font-medium text-muted">From</label>
+          <label className="block text-xs font-medium text-[#666666]">From</label>
           <input
             type="date"
             value={from}
             max={to || undefined}
             onChange={(e) => setFrom(e.target.value)}
-            className="mt-1 rounded-lg border border-gold/20 px-3 py-2 text-sm"
+            className="mt-1 rounded-lg border border-[#E9E5DB] px-3 py-2 text-sm text-[#202020] outline-none focus:border-[#4CAF50]"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-muted">To</label>
+          <label className="block text-xs font-medium text-[#666666]">To</label>
           <input
             type="date"
             value={to}
             min={from || undefined}
             onChange={(e) => setTo(e.target.value)}
-            className="mt-1 rounded-lg border border-gold/20 px-3 py-2 text-sm"
+            className="mt-1 rounded-lg border border-[#E9E5DB] px-3 py-2 text-sm text-[#202020] outline-none focus:border-[#4CAF50]"
           />
         </div>
         <button
           onClick={generateReport}
           disabled={loading}
-          className="rounded-lg bg-forest px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="rounded-lg bg-[#4CAF50] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#168B20] disabled:opacity-50"
         >
           {loading ? "Generating..." : "Generate Report"}
         </button>
         {report && (
           <button
             onClick={exportPDF}
-            className="rounded-lg border border-gold/30 px-4 py-2 text-sm font-medium text-gold-dark"
+            className="rounded-lg border border-[#4CAF50] px-4 py-2 text-sm font-medium text-[#168B20] transition hover:bg-[#EAF8DD]"
           >
             Export as PDF
           </button>
         )}
       </div>
 
-      {error && <p className="mt-3 text-sm text-terracotta">{error}</p>}
+      {error && <p className="mt-3 text-sm text-[#EC168C]">{error}</p>}
 
       {report && (
         <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-3">
-          <div className="rounded-lg bg-cream/60 p-3">
-            <p className="text-xs text-muted">Total Sales</p>
-            <p className="text-lg font-bold text-forest">₹{report.totalSales.toFixed(2)}</p>
+          <div className="rounded-lg bg-[#FBF8EF] p-3">
+            <p className="text-xs text-[#666666]">Total Sales</p>
+            <p className="text-lg font-bold text-[#168B20]">₹{report.totalSales.toFixed(2)}</p>
           </div>
-          <div className="rounded-lg bg-cream/60 p-3">
-            <p className="text-xs text-muted">Total Orders</p>
-            <p className="text-lg font-bold text-forest">{report.totalOrders}</p>
+          <div className="rounded-lg bg-[#FBF8EF] p-3">
+            <p className="text-xs text-[#666666]">Total Orders</p>
+            <p className="text-lg font-bold text-[#168B20]">{report.totalOrders}</p>
           </div>
-          <div className="rounded-lg bg-cream/60 p-3">
-            <p className="text-xs text-muted">Avg. Order Value</p>
-            <p className="text-lg font-bold text-forest">₹{report.averageOrderValue.toFixed(2)}</p>
+          <div className="rounded-lg bg-[#FBF8EF] p-3">
+            <p className="text-xs text-[#666666]">Avg. Order Value</p>
+            <p className="text-lg font-bold text-[#168B20]">₹{report.averageOrderValue.toFixed(2)}</p>
           </div>
         </div>
       )}

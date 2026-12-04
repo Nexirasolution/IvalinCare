@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { LeafIcon } from "./Icons";
 
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: "▤" },
@@ -42,8 +42,8 @@ export default function AdminSidebar({ open, setOpen }) {
         className={`
           fixed left-0 top-0 z-50
           h-screen w-64
-          bg-forest text-ivory
-          border-r border-gold/15
+          bg-[#176B2B] text-white
+          border-r border-[#E9E5DB]/20
           flex flex-col
           transform transition-transform duration-300
           ${open ? "translate-x-0" : "-translate-x-full"}
@@ -64,17 +64,24 @@ export default function AdminSidebar({ open, setOpen }) {
 
         {/* Logo */}
         <div className="flex items-center gap-3 px-6 py-6">
-          <span className="badge-stamp h-10 w-10 border-gold/40 bg-ivory/10">
-            <LeafIcon className="h-5 w-5" />
-          </span>
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-sm">
+            <Image
+              src="/images/logo.png"
+              alt="Ivalincare Logo"
+              width={40}
+              height={40}
+              style={{ objectFit: "contain" }}
+              className="h-full w-full object-contain"
+            />
+          </div>
 
           <div>
-            <p className="font-display text-lg font-bold">
-              Ivalin Care Admin
+            <p className="font-display text-lg font-bold text-white">
+              Ivalincare Admin
             </p>
 
-            <p className="text-[10px] uppercase tracking-widest text-ivory/60">
-              Organic Farm
+            <p className="text-[10px] uppercase tracking-widest text-white/70">
+              Skincare Store
             </p>
           </div>
         </div>
@@ -94,8 +101,8 @@ export default function AdminSidebar({ open, setOpen }) {
                 className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
                   ${
                     active
-                      ? "bg-gold text-forest-dark"
-                      : "text-ivory/80 hover:bg-white/10"
+                      ? "bg-[#EC168C] text-white shadow-sm"
+                      : "text-white/85 hover:bg-white/10"
                   }`}
               >
                 <span className="w-5 text-center">
@@ -112,7 +119,7 @@ export default function AdminSidebar({ open, setOpen }) {
         <div className="border-t border-white/10 p-3">
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-ivory/80 transition hover:bg-white/10"
+            className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white/85 transition hover:bg-white/10"
           >
             <span>⏻</span>
             Logout
