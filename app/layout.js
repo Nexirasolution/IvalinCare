@@ -25,9 +25,9 @@ export async function generateMetadata() {
       settings.seoDescription ||
       "Ivalin Naturals: natural skin care, hair care and beauty products from Singanallur, Coimbatore. Natural Beauty, Naturally You.",
     icons: {
-      icon: "/images/logos.jpeg",
-      shortcut: "/images/logos.jpeg",
-      apple: "/images/logos.jpeg",
+      icon: "/images/favicon.ico",
+      shortcut: "/images/favicon.ico",
+      apple: "/images/favicon.ico",
     },
   };
 }
