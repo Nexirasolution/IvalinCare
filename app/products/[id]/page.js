@@ -8,9 +8,11 @@ import ProductDetailActions from "@/components/ProductDetailActions";
 import { LeafIcon } from "@/components/Icons";
 import ProductGallery from "@/components/ProductGallery";
 import ProductAccordion from "@/components/ProductAccordion";
+import CustomerReviewsSection from "@/components/CustomerReviewsSection";
 import RelatedProducts from "@/components/RelatedProducts";
 import BackButton from "@/components/BackButton";
 import { getSettings } from "@/lib/settings";
+import { getProductReviewsSummary } from "@/lib/reviews";
 import { Star } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -41,15 +43,18 @@ export default async function ProductDetailPage({ params }) {
   const product = await getProduct(id);
   if (!product) notFound();
 
-  const related = await getRelatedProducts(product);
-  const settings = await getSettings();
-  const media = product.media || [];
+  const [related, settings, reviewSummary] = await Promise.all([
+    getRelatedProducts(product),
+    getSettings(),
+    getProductReviewsSummary(product._id),
+  ]);
+  const media = (product.media?.length ? product.media : product.images) || [];
 
   const inStock = Number(product.stock) > 0;
-  const rating = Number(product.rating ?? product.averageRating ?? 0);
-  const reviewsList = Array.isArray(product.reviews) ? product.reviews : [];
-  const reviewCount = Number(
-    product.reviewCount ?? product.numReviews ?? reviewsList.length ?? 0
+  const reviewsList = reviewSummary.reviews || [];
+  const reviewCount = Number(reviewSummary.totalReviews || product.reviewCount || 0);
+  const rating = Number(
+    reviewCount > 0 ? reviewSummary.averageRating : product.rating ?? 0
   );
   const hasRating = rating > 0 || reviewCount > 0;
 
@@ -90,11 +95,11 @@ export default async function ProductDetailPage({ params }) {
     {
       title: "Benefits",
       content: (
-        <div className="space-y-4">
+        <div className="space-y-5">
           {product.benefits && (
-            <p className="whitespace-pre-line">{product.benefits}</p>
+            <p className="whitespace-pre-line leading-[1.75]">{product.benefits}</p>
           )}
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-3 pt-1">
             {product.attributes?.handmade && <Tag label="Handmade with Care" />}
             {product.attributes?.natural && <Tag label="100% Natural" />}
             {product.attributes?.ecoFriendly && <Tag label="Eco-Friendly" />}
@@ -132,7 +137,7 @@ export default async function ProductDetailPage({ params }) {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold text-[#171717]">
-                    {rev.name || rev.author || "Verified Customer"}
+                    {rev.customerName || rev.name || rev.author || "Verified Customer"}
                   </span>
                   {Number(rev.rating) > 0 && (
                     <span className="inline-flex items-center gap-1 text-xs font-bold text-[#F4B400]">
@@ -141,8 +146,10 @@ export default async function ProductDetailPage({ params }) {
                     </span>
                   )}
                 </div>
-                {rev.comment && (
-                  <p className="mt-1.5 text-sm text-[#555555]">{rev.comment}</p>
+                {(rev.message || rev.comment) && (
+                  <p className="mt-1.5 text-sm text-[#555555]">
+                    {rev.message || rev.comment}
+                  </p>
                 )}
               </div>
             ))}
@@ -158,7 +165,7 @@ export default async function ProductDetailPage({ params }) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FFFCFD] text-[#171717]">
+    <div className="min-h-screen overflow-x-hidden bg-[#FFFCFD] text-[#171717]">
       <Navbar settings={settings} />
 
       {/* Main Product Showcase Section */}
@@ -271,6 +278,15 @@ export default async function ProductDetailPage({ params }) {
 
       {/* Related Products Carousel */}
       <RelatedProducts products={related} categoryId={product.category?._id} />
+
+      {/* Customer Reviews Section (dynamic product-specific backend data) */}
+      <CustomerReviewsSection
+        productSlug={product.slug}
+        reviews={reviewSummary.reviews}
+        averageRating={reviewSummary.averageRating}
+        totalReviews={reviewSummary.totalReviews}
+        distribution={reviewSummary.distribution}
+      />
 
       <Footer settings={settings} />
     </div>

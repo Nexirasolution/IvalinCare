@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -92,6 +93,8 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
   const [viewMode, setViewMode] = useState("grid"); // 'grid' | 'list' | 'compact'
 
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [drawerTop, setDrawerTop] = useState(75);
   const [expandedSections, setExpandedSections] = useState({
     category: true,
     price: true,
@@ -177,7 +180,30 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
     loadCatalog();
   }, [loadCatalog]);
 
-  // Close sort dropdown on outside click or Escape
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Lock background page scroll and align drawer directly beneath visible sticky navbar
+  useEffect(() => {
+    if (!mobileFiltersOpen) return;
+    const headerEl = document.querySelector("header");
+    if (headerEl) {
+      const rect = headerEl.getBoundingClientRect();
+      const topOffset = rect.bottom > 0 ? Math.round(rect.bottom) : Math.round(rect.height || 75);
+      setDrawerTop(Math.max(68, topOffset));
+    }
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
+  }, [mobileFiltersOpen]);
+
+  // Close sort dropdown on outside click/touch or Escape
   const sortRef = useRef(null);
   useEffect(() => {
     function handleClickOutside(e) {
@@ -192,9 +218,11 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside, { passive: true });
     document.addEventListener("keydown", handleEscape);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
       document.removeEventListener("keydown", handleEscape);
     };
   }, []);
@@ -487,23 +515,8 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
 
   const visibleBrands = showAllBrands ? brandOptions : brandOptions.slice(0, 5);
 
-  const sidebarContent = (
+  const filterSectionsContent = (
     <div className="space-y-5">
-      {/* Sidebar Header */}
-      <div className="flex items-center justify-between border-b border-[#F2E9EE] pb-3.5">
-        <div className="flex items-center gap-2.5">
-          <SlidersHorizontal className="h-5 w-5 text-[#171717]" strokeWidth={2} />
-          <h2 className="text-lg font-bold text-[#171717]">Filters</h2>
-        </div>
-
-        <button
-          type="button"
-          onClick={clearAllFilters}
-          className="text-sm font-semibold text-[#EC168C] transition hover:underline"
-        >
-          Clear All
-        </button>
-      </div>
 
       {/* Category Filter */}
       <div className="border-b border-[#F2E9EE] pb-4">
@@ -927,68 +940,111 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
         aria-label="Product filters"
         className="hidden w-[320px] shrink-0 rounded-[22px] border border-[#F2ECF0] bg-white p-[25px] shadow-[0_8px_25px_rgba(0,0,0,0.06)] lg:block xl:w-[340px]"
       >
-        {sidebarContent}
+        <div className="mb-5 flex items-center justify-between border-b border-[#F2E9EE] pb-3.5">
+          <div className="flex items-center gap-2.5">
+            <SlidersHorizontal className="h-5 w-5 text-[#171717]" strokeWidth={2} />
+            <h2 className="text-lg font-bold text-[#171717]">Filters</h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={clearAllFilters}
+            className="text-sm font-semibold text-[#EC168C] transition hover:underline"
+          >
+            Clear All
+          </button>
+        </div>
+        {filterSectionsContent}
       </aside>
 
-      {/* Mobile / Tablet Slide-Over Filter Drawer */}
-      {mobileFiltersOpen && (
-        <div
-          className="fixed inset-0 z-50 flex lg:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Filter products"
-        >
+      {/* Mobile / Tablet Slide-Over Filter Drawer (Portal avoids footer z-index trap & stays between Navbar and BottomNav) */}
+      {mounted &&
+        mobileFiltersOpen &&
+        createPortal(
           <div
-            className="fixed inset-0 bg-black/40 backdrop-blur-[1px]"
-            onClick={() => setMobileFiltersOpen(false)}
-          />
-          <div className="relative z-10 flex h-full w-full max-w-[330px] flex-col overflow-y-auto bg-white p-6 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between">
-              <span className="text-sm font-bold uppercase tracking-wider text-[#EC168C]">
-                Filter Products
-              </span>
-              <button
-                type="button"
-                onClick={() => setMobileFiltersOpen(false)}
-                aria-label="Close filters"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FCE5F0] text-[#EC168C]"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            {sidebarContent}
-            <button
-              type="button"
+            style={{ top: `${drawerTop}px` }}
+            className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] z-[45] flex md:bottom-0 lg:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Filter products"
+          >
+            {/* Semi-transparent dark backdrop between Navbar and BottomNav */}
+            <div
+              style={{ top: `${drawerTop}px` }}
+              className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] touch-none overscroll-none bg-black/45 backdrop-blur-[1px] md:bottom-0"
               onClick={() => setMobileFiltersOpen(false)}
-              className="mt-6 w-full rounded-full bg-[#EC168C] py-3 text-sm font-bold text-white shadow-sm"
-            >
-              Show {filteredProducts.length} Results
-            </button>
-          </div>
-        </div>
-      )}
+            />
+
+            {/* Drawer Panel: fixed header + scrollable filter sections + fixed bottom Show Results */}
+            <div className="relative z-10 flex h-full w-[88vw] max-w-[340px] flex-col bg-white shadow-2xl">
+              {/* Fixed Header */}
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#F2E9EE] bg-white px-5 py-3.5">
+                <div className="flex items-center gap-2">
+                  <SlidersHorizontal className="h-5 w-5 shrink-0 text-[#171717]" strokeWidth={2} />
+                  <h2 className="text-base font-bold text-[#171717]">Filters</h2>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={clearAllFilters}
+                    className="text-sm font-semibold text-[#EC168C] transition hover:underline"
+                  >
+                    Clear All
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMobileFiltersOpen(false)}
+                    aria-label="Close filters"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FCE5F0] text-[#EC168C] transition hover:bg-[#fad2e6]"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Scrollable Filter Sections */}
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
+                {filterSectionsContent}
+              </div>
+
+              {/* Fixed Bottom CTA */}
+              <div className="shrink-0 border-t border-[#F2E9EE] bg-white px-5 py-3">
+                <button
+                  type="button"
+                  onClick={() => setMobileFiltersOpen(false)}
+                  className="w-full rounded-full bg-[#EC168C] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#d8127f]"
+                >
+                  Show {filteredProducts.length} Results
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* Right Product Section */}
       <div className="min-w-0 flex-1 rounded-[22px] border border-[#F2ECF0] bg-white p-4 shadow-[0_8px_25px_rgba(0,0,0,0.06)] sm:p-5">
-        {/* Product Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F4EEF2] pb-4">
-          {/* Left: Mobile Filter Toggle + Dynamic Count */}
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileFiltersOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#EC168C] bg-[#FFF5FA] px-4 py-2 text-sm font-bold text-[#EC168C] transition hover:bg-[#FCE5F0] lg:hidden"
-            >
-              <SlidersHorizontal className="h-4 w-4" />
-              <span>Filters</span>
-              {activeFilterCount > 0 && (
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#EC168C] px-1 text-[11px] font-bold text-white">
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
+        {/* Product Toolbar (Mobile Row 1: Filters left + Sort right; Tablet/Desktop untouched) */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#F4EEF2] pb-3.5 sm:gap-3 sm:pb-4">
+          {/* Mobile Filter Trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen(true)}
+            className="order-1 inline-flex items-center gap-2 rounded-full border border-[#EC168C] bg-[#FFF5FA] px-4 py-2 text-sm font-bold text-[#EC168C] transition hover:bg-[#FCE5F0] lg:hidden"
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+            <span>Filters</span>
+            {activeFilterCount > 0 && (
+              <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#EC168C] px-1 text-[11px] font-bold text-white">
+                {activeFilterCount}
+              </span>
+            )}
+          </button>
 
-            <p className="text-base font-bold text-[#171717] sm:text-[19px]">
+          {/* Dynamic Count + Search Tag (Row 2 on mobile, beside Filters / Left on Tablet & Desktop) */}
+          <div className="order-3 flex w-full flex-wrap items-center gap-2.5 pt-0.5 sm:order-1 sm:w-auto sm:gap-3 sm:pt-0">
+            <p className="text-sm font-bold text-[#171717] sm:text-[19px]">
               {loading
                 ? "Loading Products..."
                 : `${filteredProducts.length} ${
@@ -1008,8 +1064,8 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
             )}
           </div>
 
-          {/* Right: Sort Dropdown + Items Per Page + View Switcher */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          {/* Right: Sort Dropdown (Right on Mobile Row 1) + Tablet/Desktop Per Page + View Switcher */}
+          <div className="order-2 flex items-center gap-2.5 sm:order-2 sm:gap-3">
             {/* Sort Dropdown */}
             <div className="relative flex items-center gap-2" ref={sortRef}>
               <span className="hidden text-sm font-medium text-[#555555] sm:inline">
@@ -1020,12 +1076,12 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                 onClick={() => setSortOpen((v) => !v)}
                 aria-haspopup="listbox"
                 aria-expanded={sortOpen}
-                className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#EC168C] bg-white px-4 py-2 text-xs font-bold text-[#EC168C] transition hover:bg-[#FFF5FA] sm:px-[18px] sm:py-2.5 sm:text-sm"
+                className="inline-flex max-w-[52vw] items-center gap-1.5 rounded-full border-[1.5px] border-[#EC168C] bg-white px-3.5 py-2 text-xs font-bold text-[#EC168C] transition hover:bg-[#FFF5FA] sm:max-w-none sm:gap-2 sm:px-[18px] sm:py-2.5 sm:text-sm"
               >
-                <activeSortOption.icon className="h-4 w-4 shrink-0" />
-                <span className="whitespace-nowrap">{activeSortOption.label}</span>
+                <activeSortOption.icon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                <span className="truncate whitespace-nowrap">{activeSortOption.label}</span>
                 <ChevronDown
-                  className={`h-4 w-4 shrink-0 transition-transform ${
+                  className={`h-3.5 w-3.5 shrink-0 transition-transform sm:h-4 sm:w-4 ${
                     sortOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -1035,7 +1091,7 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                 <div
                   role="listbox"
                   aria-label="Sort products"
-                  className="absolute right-0 top-full z-30 mt-2 w-60 rounded-[16px] border border-[#EEEEEE] bg-white p-1.5 shadow-[0_8px_25px_rgba(0,0,0,0.12)]"
+                  className="absolute right-0 top-full z-40 mt-2 w-60 max-w-[calc(100vw-2rem)] rounded-[16px] border border-[#EEEEEE] bg-white p-1.5 shadow-[0_8px_25px_rgba(0,0,0,0.12)]"
                 >
                   {SORT_OPTIONS.map((opt) => {
                     const Icon = opt.icon;
@@ -1056,16 +1112,16 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                             : "text-[#171717] hover:bg-[#FCE5F0]/60"
                         }`}
                       >
-                        <span className="flex items-center gap-2.5">
+                        <span className="flex min-w-0 items-center gap-2.5">
                           <Icon
-                            className={`h-4 w-4 ${
+                            className={`h-4 w-4 shrink-0 ${
                               selected ? "text-[#EC168C]" : "text-[#555555]"
                             }`}
                           />
-                          <span>{opt.label}</span>
+                          <span className="truncate">{opt.label}</span>
                         </span>
                         {selected && (
-                          <Check className="h-4 w-4 text-[#EC168C]" strokeWidth={2.5} />
+                          <Check className="h-4 w-4 shrink-0 text-[#EC168C]" strokeWidth={2.5} />
                         )}
                       </button>
                     );
@@ -1074,9 +1130,9 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
               )}
             </div>
 
-            {/* Show Items Per Page Dropdown */}
-            <div className="flex items-center gap-2">
-              <span className="hidden text-sm font-medium text-[#555555] sm:inline">
+            {/* Show Items Per Page Dropdown (hidden on mobile, preserved on tablet/desktop) */}
+            <div className="hidden items-center gap-2 sm:flex">
+              <span className="text-sm font-medium text-[#555555]">
                 Show:
               </span>
               <div className="relative">
@@ -1096,9 +1152,9 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
               </div>
             </div>
 
-            {/* View Switcher (Grid, List, Compact List) */}
+            {/* View Switcher (Grid only on mobile; Grid/List/Compact preserved on tablet & desktop) */}
             <div
-              className="flex items-center gap-1.5"
+              className="hidden items-center gap-1.5 sm:flex"
               role="group"
               aria-label="Product layout view"
             >
@@ -1251,26 +1307,28 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
           </div>
         ) : (
           <>
-            {/* VIEW 1: GRID VIEW */}
-            {viewMode === "grid" && (
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-                {paginatedProducts.map((product, index) => (
-                  <AllProductsCard
-                    key={product._id}
-                    product={product}
-                    index={index}
-                    isWishlisted={wishlist.includes(product._id)}
-                    onToggleWishlist={toggleWishlist}
-                    onAddToCart={(p) => addItem(p, 1)}
-                    onBuyNow={handleBuyNow}
-                  />
-                ))}
-              </div>
-            )}
+            {/* VIEW 1: GRID VIEW (Always visible on mobile; active on sm+ when viewMode === 'grid') */}
+            <div
+              className={`mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 ${
+                viewMode === "grid" ? "" : "sm:hidden"
+              }`}
+            >
+              {paginatedProducts.map((product, index) => (
+                <AllProductsCard
+                  key={product._id}
+                  product={product}
+                  index={index}
+                  isWishlisted={wishlist.includes(product._id)}
+                  onToggleWishlist={toggleWishlist}
+                  onAddToCart={(p) => addItem(p, 1)}
+                  onBuyNow={handleBuyNow}
+                />
+              ))}
+            </div>
 
-            {/* VIEW 2: LIST VIEW */}
+            {/* VIEW 2: LIST VIEW (Tablet & Desktop only) */}
             {viewMode === "list" && (
-              <div className="mt-5 flex flex-col gap-4">
+              <div className="mt-5 hidden flex-col gap-4 sm:flex">
                 {paginatedProducts.map((product, index) => {
                   const isGreen = index % 2 === 0;
                   const media = product.media?.[0] || product.images?.[0];
@@ -1399,9 +1457,9 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
               </div>
             )}
 
-            {/* VIEW 3: COMPACT LIST VIEW */}
+            {/* VIEW 3: COMPACT LIST VIEW (Tablet & Desktop only) */}
             {viewMode === "compact" && (
-              <div className="mt-5 divide-y divide-[#F2ECF0] rounded-[18px] border border-[#EEEEEE] bg-white">
+              <div className="mt-5 hidden divide-y divide-[#F2ECF0] rounded-[18px] border border-[#EEEEEE] bg-white sm:block">
                 {paginatedProducts.map((product) => {
                   const media = product.media?.[0] || product.images?.[0];
                   const imageUrl = media?.url;

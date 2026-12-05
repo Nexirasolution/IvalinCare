@@ -143,8 +143,8 @@ export default function Footer({ settings: initialSettings }) {
         </svg>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1320px] px-[5%] pt-12 sm:pt-14">
-        <div className="grid grid-cols-1 gap-10 pb-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-[5%] pt-8 sm:pt-14">
+        <div className="grid grid-cols-1 gap-6 pb-6 sm:grid-cols-2 sm:gap-10 sm:pb-10 lg:grid-cols-12 lg:gap-8">
           {/* Brand Column (larger logo matched cleanly to square PNG padding) */}
           <div className="flex flex-col items-center text-center sm:items-start sm:text-left lg:col-span-4">
             <Link href="/" aria-label={storeName} className="inline-flex items-center">
@@ -183,10 +183,10 @@ export default function Footer({ settings: initialSettings }) {
             )}
           </div>
 
-          {/* Shop Categories Column (from live backend categories) */}
-          <div className="text-center sm:text-left lg:col-span-2 lg:border-l lg:border-[#F4C9DF]/65 lg:pl-7">
-            <h3 className="text-[17px] font-semibold text-[#202020]">Shop</h3>
-            <ul className="mt-4 space-y-2.5 text-[14px] text-[#666666]">
+          {/* Shop Categories Column (mobile: compact 2-column grid, desktop/tablet untouched) */}
+          <div className="text-left lg:col-span-2 lg:border-l lg:border-[#F4C9DF]/65 lg:pl-7">
+            <h3 className="text-[16px] font-semibold text-[#202020] sm:text-[17px]">Shop</h3>
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-left text-[14px] text-[#666666] sm:mt-4 sm:block sm:space-y-2.5">
               <li>
                 <Link href="/products" className="transition hover:text-[#168B20]">
                   All Products
@@ -205,10 +205,10 @@ export default function Footer({ settings: initialSettings }) {
             </ul>
           </div>
 
-          {/* Store Navigation Column (verified application routes only) */}
-          <div className="text-center sm:text-left lg:col-span-2 lg:border-l lg:border-[#F4C9DF]/65 lg:pl-7">
-            <h3 className="text-[17px] font-semibold text-[#202020]">Explore</h3>
-            <ul className="mt-4 space-y-2.5 text-[14px] text-[#666666]">
+          {/* Store Navigation Column (mobile: compact 2-column grid, desktop/tablet untouched) */}
+          <div className="text-left lg:col-span-2 lg:border-l lg:border-[#F4C9DF]/65 lg:pl-7">
+            <h3 className="text-[16px] font-semibold text-[#202020] sm:text-[17px]">Explore</h3>
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-left text-[14px] text-[#666666] sm:mt-4 sm:block sm:space-y-2.5">
               <li>
                 <Link href="/categories" className="transition hover:text-[#168B20]">
                   Categories
@@ -234,18 +234,18 @@ export default function Footer({ settings: initialSettings }) {
 
           {/* Backend-Driven Contact Column */}
           {hasContactInfo && (
-            <div className="text-center sm:text-left lg:col-span-4 lg:border-l lg:border-[#F4C9DF]/65 lg:pl-7">
-              <h3 className="text-[17px] font-semibold text-[#202020]">Contact Us</h3>
-              <ul className="mt-4 space-y-3 text-[14px] text-[#666666]">
+            <div className="text-left lg:col-span-4 lg:border-l lg:border-[#F4C9DF]/65 lg:pl-7">
+              <h3 className="text-[16px] font-semibold text-[#202020] sm:text-[17px]">Contact Us</h3>
+              <ul className="mt-3 space-y-2 text-[14px] text-[#666666] sm:mt-4 sm:space-y-3">
                 {settings?.address && (
-                  <li className="flex items-start justify-center gap-2.5 sm:justify-start">
+                  <li className="flex items-start justify-start gap-2.5">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#168B20]" />
                     <span className="leading-relaxed">{settings.address}</span>
                   </li>
                 )}
 
                 {settings?.phone && (
-                  <li className="flex items-center justify-center gap-2.5 sm:justify-start">
+                  <li className="flex items-center justify-start gap-2.5">
                     <Phone className="h-4 w-4 shrink-0 text-[#168B20]" />
                     <a
                       href={`tel:${settings.phone}`}
@@ -257,7 +257,7 @@ export default function Footer({ settings: initialSettings }) {
                 )}
 
                 {settings?.email && (
-                  <li className="flex items-center justify-center gap-2.5 sm:justify-start">
+                  <li className="flex items-center justify-start gap-2.5">
                     <Mail className="h-4 w-4 shrink-0 text-[#168B20]" />
                     <a
                       href={`mailto:${settings.email}`}
@@ -269,7 +269,7 @@ export default function Footer({ settings: initialSettings }) {
                 )}
 
                 {whatsappDigits && (
-                  <li className="flex items-center justify-center gap-2.5 sm:justify-start">
+                  <li className="flex items-center justify-start gap-2.5">
                     <MessageCircle className="h-4 w-4 shrink-0 text-[#168B20]" />
                     <a
                       href={`https://wa.me/${whatsappDigits}`}
@@ -283,7 +283,7 @@ export default function Footer({ settings: initialSettings }) {
                 )}
 
                 {settings?.deliveryTime && (
-                  <li className="flex items-center justify-center gap-2.5 sm:justify-start">
+                  <li className="flex items-center justify-start gap-2.5">
                     <Clock className="h-4 w-4 shrink-0 text-[#168B20]" />
                     <span>Delivery: {settings.deliveryTime}</span>
                   </li>
@@ -294,7 +294,7 @@ export default function Footer({ settings: initialSettings }) {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#F4C9DF]/70 py-6 text-center text-[14px] text-[#666666] sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-2.5 border-t border-[#F4C9DF]/70 py-4 text-center text-[14px] text-[#666666] sm:flex-row sm:gap-3 sm:py-6 sm:text-left">
           <p>
             © {new Date().getFullYear()} {storeName}. All Rights Reserved.
           </p>

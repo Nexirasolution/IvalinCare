@@ -53,6 +53,8 @@ const ProductSchema = new mongoose.Schema(
 
     isFeatured: { type: Boolean, default: false },
     isActive: { type: Boolean, default: true },
+    rating: { type: Number, default: 0 },
+    reviewCount: { type: Number, default: 0 },
 
     attributes: {
       handmade: { type: Boolean, default: true },

@@ -13,9 +13,12 @@ export default function ProductGallery({ media = [], productName }) {
   const touchStartX = useRef(null);
   const thumbListRef = useRef(null);
   const thumbRefs = useRef([]);
+  const hasInteractedRef = useRef(false);
 
-  const safeMedia = Array.isArray(media) ? media : [];
-  const active = safeMedia[activeIndex];
+  const safeMedia = (Array.isArray(media) ? media : []).filter(
+    (item) => item && item.url
+  );
+  const active = safeMedia[activeIndex] || safeMedia[0] || null;
   const isVideo = (active?.type || active?.mediaType) === "video";
   const hasMultiple = safeMedia.length > 1;
 
@@ -29,6 +32,7 @@ export default function ProductGallery({ media = [], productName }) {
       if (safeMedia.length === 0) return;
       const next = ((index % safeMedia.length) + safeMedia.length) % safeMedia.length;
       if (next === activeIndex) return;
+      hasInteractedRef.current = true;
       setFading(true);
       setActiveIndex(next);
     },
@@ -45,11 +49,21 @@ export default function ProductGallery({ media = [], productName }) {
   const goPrev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
 
   useEffect(() => {
-    thumbRefs.current[activeIndex]?.scrollIntoView({
-      behavior: "smooth",
-      inline: "center",
-      block: "nearest",
-    });
+    if (!hasInteractedRef.current) return;
+    const container = thumbListRef.current;
+    const el = thumbRefs.current[activeIndex];
+    if (!container || !el) return;
+
+    if (container.scrollWidth > container.clientWidth + 4) {
+      const targetLeft =
+        el.offsetLeft - container.clientWidth / 2 + el.clientWidth / 2;
+      container.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    }
+    if (container.scrollHeight > container.clientHeight + 4) {
+      const targetTop =
+        el.offsetTop - container.clientHeight / 2 + el.clientHeight / 2;
+      container.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+    }
   }, [activeIndex]);
 
   function handleTouchStart(e) {
@@ -74,7 +88,7 @@ export default function ProductGallery({ media = [], productName }) {
   }
 
   return (
-    <div className="flex flex-col-reverse items-center gap-5 md:flex-row md:items-center md:gap-5 lg:gap-7">
+    <div className="flex w-full max-w-full flex-col-reverse items-center gap-5 overflow-x-clip md:flex-row md:items-center md:gap-5 md:overflow-visible lg:gap-7">
       {/* Thumbnail Rail: Horizontal on Mobile, Far-Left Vertical Column on Tablet/Desktop */}
       {hasMultiple && (
         <div className="relative flex w-full flex-col items-center md:w-[82px] md:shrink-0">
@@ -154,7 +168,7 @@ export default function ProductGallery({ media = [], productName }) {
       )}
 
       {/* Large Circular Main Image Showcase */}
-      <div className="relative flex min-w-0 flex-1 items-center justify-center py-3">
+      <div className="relative flex w-full min-w-0 items-center justify-center py-3 md:flex-1 md:p-3 lg:p-4">
 
         {/* Minimal botanical leaf accent behind bottom-left of circle */}
         <svg
@@ -191,7 +205,7 @@ export default function ProductGallery({ media = [], productName }) {
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="group relative z-10 flex aspect-square w-full max-w-[340px] touch-pan-y select-none items-center justify-center rounded-full p-[6px] sm:max-w-[420px] md:max-w-[390px] lg:h-[490px] lg:w-[490px] lg:max-w-[490px] xl:h-[550px] xl:w-[550px] xl:max-w-[550px]"
+          className="group relative z-10 flex h-[280px] w-[280px] shrink-0 touch-pan-y select-none items-center justify-center rounded-full p-[6px] min-[375px]:h-[320px] min-[375px]:w-[320px] sm:h-[380px] sm:w-[380px] md:aspect-square md:h-auto md:w-full md:max-w-[min(100%,440px)] md:shrink xl:max-w-[min(100%,500px)]"
         >
           {/* Diffused low-opacity ambient halo around ring */}
           <div

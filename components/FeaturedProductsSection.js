@@ -188,9 +188,7 @@ export default function FeaturedProductsSection({
       typeof window !== "undefined"
         ? window.innerWidth >= 1024
           ? 4
-          : window.innerWidth >= 640
-          ? 2
-          : 1.3
+          : 2
         : 4;
 
     const pages = Math.max(1, Math.ceil(products.length / perView));
@@ -373,24 +371,24 @@ export default function FeaturedProductsSection({
         </div>
 
         {/* Category Filter Pills */}
-        <div className="mt-5 sm:mt-6">
+        <div className="mt-4 sm:mt-6">
           <div
             role="tablist"
             aria-label="Filter featured products by category"
-            className="scrollbar-hide flex items-center justify-start gap-2.5 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible"
+            className="scrollbar-hide flex items-center justify-start gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible"
           >
             <button
               type="button"
               role="tab"
               aria-selected={selectedCategory === "all"}
               onClick={() => handleSelectCategory("all")}
-              className={`inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 text-[14px] font-semibold transition-all duration-300 ease-out sm:h-11 sm:px-6 sm:text-[15px] ${
+              className={`inline-flex h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-3 text-[13px] font-semibold transition-all duration-300 ease-out sm:h-11 sm:px-6 sm:py-0 sm:text-[15px] ${
                 selectedCategory === "all"
                   ? "border-[1.5px] border-[#4CAF50] bg-[#4CAF50] text-white shadow-[0_6px_18px_rgba(76,175,80,0.22)]"
                   : "border-[1.5px] border-[#E9E5DB] bg-white text-[#202020] hover:border-[#4CAF50] hover:text-[#168B20]"
               }`}
             >
-              <Grid2X2 className="h-4 w-4 shrink-0" strokeWidth={2} />
+              <Grid2X2 className="h-[15px] w-[15px] shrink-0 sm:h-4 sm:w-4" strokeWidth={2} />
               <span>All Products</span>
             </button>
 
@@ -404,13 +402,13 @@ export default function FeaturedProductsSection({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleSelectCategory(cat._id)}
-                  className={`inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 text-[14px] font-semibold transition-all duration-300 ease-out sm:h-11 sm:px-6 sm:text-[15px] ${
+                  className={`inline-flex h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-3 text-[13px] font-semibold transition-all duration-300 ease-out sm:h-11 sm:px-6 sm:py-0 sm:text-[15px] ${
                     isActive
                       ? "border-[1.5px] border-[#4CAF50] bg-[#4CAF50] text-white shadow-[0_6px_18px_rgba(76,175,80,0.22)]"
                       : "border-[1.5px] border-[#E9E5DB] bg-white text-[#202020] hover:border-[#4CAF50] hover:text-[#168B20]"
                   }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" strokeWidth={2} />
+                  <Icon className="h-[15px] w-[15px] shrink-0 sm:h-4 sm:w-4" strokeWidth={2} />
                   <span>{cat.name}</span>
                 </button>
               );
@@ -419,7 +417,7 @@ export default function FeaturedProductsSection({
         </div>
 
         {/* Product Carousel Area */}
-        <div className="relative mt-6 sm:mt-7 md:px-14 lg:px-16">
+        <div className="relative mt-4 sm:mt-7 md:px-14 lg:px-16">
           {loading ? (
             <div className="grid grid-cols-1 gap-6 py-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[35px]">
               {Array.from({ length: 4 }).map((_, idx) => (
@@ -472,7 +470,7 @@ export default function FeaturedProductsSection({
               <div
                 ref={trackRef}
                 onScroll={updateScrollMetrics}
-                className="scrollbar-hide flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pb-6 pt-4 sm:gap-6 lg:gap-[35px]"
+                className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto px-0.5 pb-4 pt-3 sm:gap-6 sm:px-1 sm:pb-6 sm:pt-4 lg:gap-[35px]"
               >
                 {products.map((product, index) => {
                   const isPink = index % 2 === 0;
@@ -495,19 +493,19 @@ export default function FeaturedProductsSection({
                   return (
                     <article
                       key={product._id}
-                      className="group flex w-[78vw] max-w-[310px] shrink-0 snap-start flex-col items-center sm:w-[calc((100%-24px)/2)] sm:max-w-none lg:w-[calc((100%-105px)/4)]"
+                      className="group flex w-[calc((100%-12px)/2)] max-w-none shrink-0 snap-start flex-col items-center sm:w-[calc((100%-24px)/2)] sm:max-w-none lg:w-[calc((100%-105px)/4)]"
                     >
                       {/* Hexagonal Product Image Frame */}
-                      <div className="relative h-[290px] w-full transition-transform duration-300 group-hover:-translate-y-1.5 sm:h-[320px] lg:h-[355px]">
+                      <div className="relative h-[168px] w-full transition-transform duration-300 group-hover:-translate-y-1.5 min-[375px]:h-[195px] min-[414px]:h-[214px] sm:h-[320px] lg:h-[355px]">
                         {/* Top-left Tilted Pill Badge */}
                         {badge && (
                           <span
-                            className={`absolute left-2 top-5 z-20 inline-flex -rotate-[18deg] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_6px_14px_rgba(236,22,140,0.3)] sm:left-3 sm:top-6 sm:text-[13px] ${
+                            className={`absolute left-1 top-2 z-20 inline-flex -rotate-[18deg] items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-white shadow-[0_6px_14px_rgba(236,22,140,0.3)] sm:left-3 sm:top-6 sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-[13px] ${
                               badge.outOfStock ? "bg-[#111111]" : "bg-[#EC168C]"
                             }`}
                           >
                             {badge.Icon && (
-                              <badge.Icon className="h-3.5 w-3.5 fill-current" />
+                              <badge.Icon className="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5" />
                             )}
                             <span>{badge.label}</span>
                           </span>
@@ -575,35 +573,35 @@ export default function FeaturedProductsSection({
                       </div>
 
                       {/* Product Information Underneath Hexagon */}
-                      <div className="mt-3 flex w-full flex-col items-center text-center">
+                      <div className="mt-2.5 flex w-full flex-col items-center text-center sm:mt-3">
                         <Link href={`/products/${product.slug}`} className="max-w-full">
-                          <h3 className="line-clamp-1 text-[16px] font-semibold leading-snug text-[#202020] transition-colors hover:text-[#EC168C] sm:text-[17px]">
+                          <h3 className="line-clamp-1 text-[13px] font-semibold leading-snug text-[#202020] transition-colors hover:text-[#EC168C] min-[375px]:text-[14px] sm:text-[17px]">
                             {product.name}
                           </h3>
                         </Link>
 
                         {/* Price + Discount + Circular Actions Row */}
-                        <div className="mt-2 flex items-start justify-center gap-3.5">
-                          <div className="flex flex-col items-start">
-                            <div className="flex items-baseline gap-1.5">
-                              <span className="text-[19px] font-semibold leading-none tabular-nums text-[#168B20] sm:text-[20px]">
+                        <div className="mt-1.5 flex flex-wrap items-center justify-center gap-2 sm:mt-2 sm:flex-nowrap sm:items-start sm:gap-3.5">
+                          <div className="flex flex-col items-center sm:items-start">
+                            <div className="flex items-baseline gap-1 sm:gap-1.5">
+                              <span className="text-[16px] font-semibold leading-none tabular-nums text-[#168B20] sm:text-[20px]">
                                 ₹{product.price}
                               </span>
                               {hasDiscount && (
-                                <span className="text-[13px] font-medium tabular-nums text-[#666666] line-through sm:text-[14px]">
+                                <span className="text-[11px] font-medium tabular-nums text-[#666666] line-through sm:text-[14px]">
                                   ₹{product.compareAtPrice}
                                 </span>
                               )}
                             </div>
 
                             {hasDiscount && discountPercent > 0 && (
-                              <span className="mt-1.5 inline-flex items-center rounded-full bg-[#FCE8F1] px-2.5 py-0.5 text-[12px] font-semibold leading-tight text-[#EC168C] sm:text-[13px]">
+                              <span className="mt-1 inline-flex items-center rounded-full bg-[#FCE8F1] px-2 py-0.5 text-[10px] font-semibold leading-tight text-[#EC168C] sm:mt-1.5 sm:px-2.5 sm:text-[13px]">
                                 {discountPercent}% OFF
                               </span>
                             )}
                           </div>
 
-                          <div className="flex shrink-0 items-center gap-2 pt-0.5">
+                          <div className="flex shrink-0 items-center gap-1.5 pt-0.5 sm:gap-2">
                             <button
                               type="button"
                               onClick={() => toggleWishlist(product._id)}
@@ -613,10 +611,10 @@ export default function FeaturedProductsSection({
                                   : `Add ${product.name} to wishlist`
                               }
                               aria-pressed={isFav}
-                              className="flex h-10 w-10 items-center justify-center rounded-full border border-black/5 bg-white text-[#111111] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition duration-200 hover:scale-105 hover:border-[#EC168C]/40"
+                              className="flex h-8 w-8 items-center justify-center rounded-full border border-black/5 bg-white text-[#111111] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition duration-200 hover:scale-105 hover:border-[#EC168C]/40 sm:h-10 sm:w-10"
                             >
                               <Heart
-                                className={`h-5 w-5 transition-colors ${
+                                className={`h-4 w-4 transition-colors sm:h-5 sm:w-5 ${
                                   isFav
                                     ? "fill-[#EC168C] text-[#EC168C]"
                                     : "text-[#111111]"
@@ -634,9 +632,9 @@ export default function FeaturedProductsSection({
                                   ? `${product.name} is out of stock`
                                   : `Add ${product.name} to cart`
                               }
-                              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#4CAF50] text-white shadow-[0_6px_14px_rgba(76,175,80,0.28)] transition duration-200 hover:scale-105 hover:bg-[#168B20] disabled:cursor-not-allowed disabled:bg-gray-400 disabled:shadow-none"
+                              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#4CAF50] text-white shadow-[0_6px_14px_rgba(76,175,80,0.28)] transition duration-200 hover:scale-105 hover:bg-[#168B20] disabled:cursor-not-allowed disabled:bg-gray-400 disabled:shadow-none sm:h-10 sm:w-10"
                             >
-                              <ShoppingCart className="h-5 w-5" strokeWidth={2} />
+                              <ShoppingCart className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2} />
                             </button>
                           </div>
                         </div>

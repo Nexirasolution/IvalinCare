@@ -1,20 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import {
   Minus,
   Plus,
-  Heart,
   ShoppingCart,
   Zap,
   Truck,
   ShieldCheck,
   RefreshCw,
 } from "lucide-react";
-
-const WISHLIST_STORAGE_KEY = "ival_wishlist_v1";
 
 export default function ProductDetailActions({ product }) {
   const { addItem } = useCart();
@@ -30,7 +27,6 @@ export default function ProductDetailActions({ product }) {
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const [isFav, setIsFav] = useState(false);
 
   const activeVariant = variants[selectedVariantIdx] || null;
 
@@ -56,40 +52,12 @@ export default function ProductDetailActions({ product }) {
     ? Math.round(((activeCompareAt - activePrice) / activeCompareAt) * 100)
     : 0;
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(WISHLIST_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          setIsFav(parsed.includes(product._id));
-        }
-      }
-    } catch {}
-  }, [product._id]);
-
   // Clamp quantity if variant stock changes
   useEffect(() => {
     if (activeStock > 0 && qty > activeStock) {
       setQty(activeStock);
     }
   }, [activeStock, qty]);
-
-  const toggleWishlist = useCallback(() => {
-    try {
-      const saved = localStorage.getItem(WISHLIST_STORAGE_KEY);
-      const parsed = saved ? JSON.parse(saved) : [];
-      const list = Array.isArray(parsed) ? parsed : [];
-      const exists = list.includes(product._id);
-      const next = exists
-        ? list.filter((id) => id !== product._id)
-        : [...list, product._id];
-      localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(next));
-      setIsFav(!exists);
-    } catch {
-      setIsFav((v) => !v);
-    }
-  }, [product._id]);
 
   const cartPayload = useMemo(
     () => ({
@@ -136,13 +104,13 @@ export default function ProductDetailActions({ product }) {
         )}
       </div>
 
-      {/* Size / Variant Selector (from actual product data) */}
+      {/* Size / Variant Selector (compact on mobile, preserved on tablet/desktop) */}
       {(variants.length > 0 || activeUnit) && (
         <div>
-          <p className="mb-2.5 text-sm font-bold text-[#171717] sm:text-base">
+          <p className="mb-1.5 text-sm font-bold text-[#171717] sm:mb-2.5 sm:text-base">
             Size:
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2 sm:gap-3">
             {variants.length > 0 ? (
               variants.map((variant, idx) => {
                 const label =
@@ -154,7 +122,7 @@ export default function ProductDetailActions({ product }) {
                     type="button"
                     onClick={() => setSelectedVariantIdx(idx)}
                     aria-pressed={isActive}
-                    className={`h-12 min-w-[110px] rounded-full px-5 text-base transition sm:min-w-[120px] sm:text-[17px] ${
+                    className={`h-9 min-w-[74px] rounded-full px-3.5 text-sm transition sm:h-12 sm:min-w-[120px] sm:px-5 sm:text-[17px] ${
                       isActive
                         ? "border-2 border-[#249E18] bg-[#EAF8DD] font-extrabold text-[#249E18]"
                         : "border border-[#E5E5E5] bg-white font-semibold text-[#171717] hover:border-[#249E18]/60"
@@ -165,7 +133,7 @@ export default function ProductDetailActions({ product }) {
                 );
               })
             ) : (
-              <span className="inline-flex h-12 min-w-[120px] items-center justify-center rounded-full border-2 border-[#249E18] bg-[#EAF8DD] px-6 text-base font-extrabold text-[#249E18] sm:text-[17px]">
+              <span className="inline-flex h-9 min-w-[74px] items-center justify-center rounded-full border-2 border-[#249E18] bg-[#EAF8DD] px-4 text-sm font-extrabold text-[#249E18] sm:h-12 sm:min-w-[120px] sm:px-6 sm:text-[17px]">
                 {activeUnit}
               </span>
             )}
@@ -209,30 +177,15 @@ export default function ProductDetailActions({ product }) {
         </div>
       </div>
 
-      {/* Purchase Actions Row: Wishlist + Add to Cart + Buy Now */}
-      <div className="flex flex-wrap items-center gap-3 pt-1 sm:gap-[14px]">
-        <button
-          type="button"
-          onClick={toggleWishlist}
-          aria-label={isFav ? "Remove from wishlist" : "Add to wishlist"}
-          aria-pressed={isFav}
-          className={`flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#EC168C] transition hover:scale-105 sm:h-[58px] sm:w-[58px] ${
-            isFav ? "bg-[#FCE5F0] text-[#EC168C]" : "bg-white text-[#EC168C]"
-          }`}
-        >
-          <Heart
-            className={`h-6 w-6 ${isFav ? "fill-[#EC168C]" : ""}`}
-            strokeWidth={2}
-          />
-        </button>
-
+      {/* Purchase Actions Row: Add to Cart + Buy Now */}
+      <div className="flex items-center gap-3 pt-1 sm:gap-[14px]">
         <button
           type="button"
           onClick={handleAdd}
           disabled={outOfStock}
-          className="inline-flex h-[54px] flex-1 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#249E18] bg-white px-5 text-base font-extrabold text-[#249E18] transition hover:bg-[#EAF8DD] disabled:cursor-not-allowed disabled:border-[#CCCCCC] disabled:text-[#999999] sm:h-[58px] sm:min-w-[195px] sm:flex-none sm:px-7 sm:text-[19px] lg:w-[220px]"
+          className="inline-flex h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-[#249E18] bg-white px-4 text-sm font-extrabold text-[#249E18] transition hover:bg-[#EAF8DD] disabled:cursor-not-allowed disabled:border-[#CCCCCC] disabled:text-[#999999] sm:h-[58px] sm:min-w-[195px] sm:flex-none sm:px-7 sm:text-[19px] lg:w-[220px]"
         >
-          <ShoppingCart className="h-5 w-5 shrink-0" strokeWidth={2.2} />
+          <ShoppingCart className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" strokeWidth={2.2} />
           <span>{outOfStock ? "Out of Stock" : added ? "Added ✓" : "Add to Cart"}</span>
         </button>
 
@@ -240,9 +193,9 @@ export default function ProductDetailActions({ product }) {
           type="button"
           onClick={handleBuyNow}
           disabled={outOfStock}
-          className="inline-flex h-[54px] flex-1 items-center justify-center gap-2 rounded-full bg-[#249E18] px-5 text-base font-extrabold text-white shadow-[0_10px_24px_rgba(36,158,24,0.26)] transition hover:-translate-y-0.5 hover:bg-[#1e8614] disabled:cursor-not-allowed disabled:bg-[#CCCCCC] disabled:shadow-none sm:h-[58px] sm:min-w-[195px] sm:flex-none sm:px-7 sm:text-[19px] lg:w-[220px]"
+          className="inline-flex h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#249E18] px-4 text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(36,158,24,0.26)] transition hover:-translate-y-0.5 hover:bg-[#1e8614] disabled:cursor-not-allowed disabled:bg-[#CCCCCC] disabled:shadow-none sm:h-[58px] sm:min-w-[195px] sm:flex-none sm:px-7 sm:text-[19px] lg:w-[220px]"
         >
-          <Zap className="h-5 w-5 shrink-0 fill-current" />
+          <Zap className="h-4 w-4 shrink-0 fill-current sm:h-5 sm:w-5" />
           <span>Buy Now</span>
         </button>
       </div>

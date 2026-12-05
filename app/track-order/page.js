@@ -20,6 +20,9 @@ import {
   Calendar,
   ExternalLink,
   AlertCircle,
+  Star,
+  Camera,
+  X,
 } from "lucide-react";
 
 const STATUS_STEPS = ["pending", "confirmed", "packed", "shipped", "delivered"];
@@ -213,6 +216,14 @@ export default function TrackOrderPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [settings, setSettings] = useState(null);
+  const [reviewedMap, setReviewedMap] = useState({});
+  const [activeReviewTarget, setActiveReviewTarget] = useState(null); // { orderId, productId, productName }
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewMessage, setReviewMessage] = useState("");
+  const [reviewImage, setReviewImage] = useState(null);
+  const [reviewUploading, setReviewUploading] = useState(false);
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const [reviewFeedback, setReviewFeedback] = useState({ type: "", text: "" });
 
   useEffect(() => {
     async function loadSettings() {
@@ -250,7 +261,37 @@ export default function TrackOrderPage() {
             "No orders found. Please check your phone number or order number."
         );
       }
-      setOrders(data.orders || []);
+      const loadedOrders = data.orders || [];
+      setOrders(loadedOrders);
+
+      // Load existing review status for delivered orders
+      const delivered = loadedOrders.filter((o) => o.status === "delivered");
+      if (delivered.length > 0) {
+        const statusEntries = await Promise.all(
+          delivered.map(async (ord) => {
+            try {
+              const r = await fetch(
+                `/api/reviews?orderId=${encodeURIComponent(ord._id)}&phone=${encodeURIComponent(
+                  normalizedDigits
+                )}`
+              );
+              const d = r.ok ? await r.json() : null;
+              return [ord._id, d?.reviewedProductIds || []];
+            } catch {
+              return [ord._id, []];
+            }
+          })
+        );
+        const nextMap = {};
+        for (const [oid, ids] of statusEntries) {
+          for (const pid of ids) {
+            nextMap[`${oid}:${pid}`] = true;
+          }
+        }
+        setReviewedMap(nextMap);
+      } else {
+        setReviewedMap({});
+      }
     } catch (err) {
       setError(
         err.message ||
@@ -258,6 +299,70 @@ export default function TrackOrderPage() {
       );
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleReviewImageUpload(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setReviewUploading(true);
+    setReviewFeedback({ type: "", text: "" });
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("folder", "ivalin-reviews");
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok || !data.url) {
+        throw new Error(data.error || "Failed to upload photo.");
+      }
+      setReviewImage({ url: data.url, publicId: data.publicId || "" });
+    } catch (err) {
+      setReviewFeedback({ type: "error", text: err.message || "Photo upload failed." });
+    } finally {
+      setReviewUploading(false);
+    }
+  }
+
+  async function handleSubmitOrderReview(e) {
+    e.preventDefault();
+    if (!activeReviewTarget) return;
+    setReviewSubmitting(true);
+    setReviewFeedback({ type: "", text: "" });
+    try {
+      const normalizedDigits = phone.replace(/\D/g, "").slice(-10);
+      const res = await fetch("/api/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderId: activeReviewTarget.orderId,
+          productId: activeReviewTarget.productId,
+          phone: normalizedDigits,
+          rating: reviewRating,
+          message: reviewMessage,
+          images: reviewImage ? [reviewImage] : [],
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Unable to submit review.");
+      }
+      setReviewedMap((prev) => ({
+        ...prev,
+        [`${activeReviewTarget.orderId}:${activeReviewTarget.productId}`]: true,
+      }));
+      setReviewFeedback({
+        type: "success",
+        text: "Review submitted! It will appear on the product page after approval.",
+      });
+      setActiveReviewTarget(null);
+      setReviewRating(5);
+      setReviewMessage("");
+      setReviewImage(null);
+    } catch (err) {
+      setReviewFeedback({ type: "error", text: err.message || "Review failed." });
+    } finally {
+      setReviewSubmitting(false);
     }
   }
 
@@ -372,7 +477,7 @@ export default function TrackOrderPage() {
             className="track-fade-2 mx-auto mt-8 flex w-full max-w-[1130px] flex-col items-stretch gap-3.5 sm:mt-[50px] md:flex-row md:items-center lg:gap-[18px]"
           >
             {/* 10-Digit Phone Input */}
-            <div className="flex h-[54px] flex-1 items-center gap-3 rounded-full border border-[#F0A5CA] bg-white px-5 shadow-[0_6px_18px_rgba(236,22,140,0.05)] transition focus-within:border-[#EC168C] focus-within:shadow-[0_0_0_4px_rgba(236,22,140,0.08)] lg:h-[58px] lg:px-6">
+            <div className="flex h-[54px] w-full shrink-0 items-center gap-3 rounded-full border border-[#F0A5CA] bg-white px-5 shadow-[0_6px_18px_rgba(236,22,140,0.05)] transition focus-within:border-[#EC168C] focus-within:shadow-[0_0_0_4px_rgba(236,22,140,0.08)] md:w-auto md:flex-1 lg:h-[58px] lg:px-6">
               <Phone
                 className="h-5 w-5 shrink-0 text-[#EC168C]"
                 strokeWidth={2}
@@ -393,7 +498,7 @@ export default function TrackOrderPage() {
             </div>
 
             {/* Order Number Input (optional) */}
-            <div className="flex h-[54px] flex-1 items-center gap-3 rounded-full border border-[#F0A5CA] bg-white px-5 shadow-[0_6px_18px_rgba(236,22,140,0.05)] transition focus-within:border-[#EC168C] focus-within:shadow-[0_0_0_4px_rgba(236,22,140,0.08)] lg:h-[58px] lg:px-6">
+            <div className="flex h-[54px] w-full shrink-0 items-center gap-3 rounded-full border border-[#F0A5CA] bg-white px-5 shadow-[0_6px_18px_rgba(236,22,140,0.05)] transition focus-within:border-[#EC168C] focus-within:shadow-[0_0_0_4px_rgba(236,22,140,0.08)] md:w-auto md:flex-1 lg:h-[58px] lg:px-6">
               <FileText
                 className="h-5 w-5 shrink-0 text-[#EC168C]"
                 strokeWidth={2}
@@ -732,41 +837,199 @@ export default function TrackOrderPage() {
                           <span>Order Items</span>
                         </h3>
                         <div className="space-y-3">
-                          {(order.items || []).map((item, i) => (
-                            <div
-                              key={i}
-                              className="flex items-center justify-between gap-3 rounded-2xl border border-[#F3EBF0] bg-[#FFFCFD] p-3"
-                            >
-                              <div className="flex min-w-0 items-center gap-3">
-                                <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#FCE7F2]/60 p-1">
-                                  {item.image ? (
-                                    <Image
-                                      src={item.image}
-                                      alt={item.name}
-                                      fill
-                                      sizes="56px"
-                                      className="object-contain p-1"
+                          {(order.items || []).map((item, i) => {
+                            const pid = item.product ? String(item.product) : "";
+                            const reviewKey = `${order._id}:${pid}`;
+                            const alreadyReviewed = Boolean(reviewedMap[reviewKey]);
+                            const isFormOpen =
+                              activeReviewTarget?.orderId === order._id &&
+                              activeReviewTarget?.productId === pid;
+                            const canReview =
+                              order.status === "delivered" && Boolean(pid);
+
+                            return (
+                              <div
+                                key={i}
+                                className="rounded-2xl border border-[#F3EBF0] bg-[#FFFCFD] p-3"
+                              >
+                                <div className="flex items-center justify-between gap-3">
+                                  <div className="flex min-w-0 items-center gap-3">
+                                    <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#FCE7F2]/60 p-1">
+                                      {item.image ? (
+                                        <Image
+                                          src={item.image}
+                                          alt={item.name}
+                                          fill
+                                          sizes="56px"
+                                          className="object-contain p-1"
+                                        />
+                                      ) : (
+                                        <LeafIcon className="h-6 w-6 text-[#159B20]/40" />
+                                      )}
+                                    </div>
+                                    <div className="min-w-0">
+                                      <p className="truncate text-sm font-bold text-[#171717]">
+                                        {item.name}
+                                      </p>
+                                      <p className="text-xs text-[#666666]">
+                                        Qty: {item.quantity}
+                                        {item.unit ? ` · ${item.unit}` : ""}
+                                      </p>
+
+                                      {canReview && (
+                                        <div className="mt-1.5">
+                                          {alreadyReviewed ? (
+                                            <span className="inline-flex items-center gap-1 rounded-full bg-[#EAF8DD] px-2.5 py-0.5 text-[11px] font-semibold text-[#159B20]">
+                                              <Check className="h-3 w-3" strokeWidth={2.5} />
+                                              <span>Reviewed</span>
+                                            </span>
+                                          ) : (
+                                            <button
+                                              type="button"
+                                              onClick={() => {
+                                                setReviewFeedback({ type: "", text: "" });
+                                                setReviewRating(5);
+                                                setReviewMessage("");
+                                                setReviewImage(null);
+                                                setActiveReviewTarget(
+                                                  isFormOpen
+                                                    ? null
+                                                    : {
+                                                        orderId: order._id,
+                                                        productId: pid,
+                                                        productName: item.name,
+                                                      }
+                                                );
+                                              }}
+                                              className="inline-flex items-center gap-1 rounded-full border border-[#159B20]/40 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#159B20] transition hover:bg-[#EAF8DD]"
+                                            >
+                                              <Star className="h-3 w-3 fill-[#F4B400] text-[#F4B400]" />
+                                              <span>{isFormOpen ? "Cancel" : "Write Review"}</span>
+                                            </button>
+                                          )}
+                                        </div>
+                                      )}
+                                    </div>
+                                  </div>
+                                  <span className="shrink-0 text-sm font-extrabold text-[#159B20] tabular-nums">
+                                    ₹{(item.price * item.quantity).toLocaleString("en-IN")}
+                                  </span>
+                                </div>
+
+                                {isFormOpen && (
+                                  <form
+                                    onSubmit={handleSubmitOrderReview}
+                                    className="mt-3 space-y-3 border-t border-[#F2E9EE] pt-3"
+                                  >
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                      <span className="text-xs font-semibold text-[#171717]">
+                                        Rate {item.name}:
+                                      </span>
+                                      <div className="flex items-center gap-1">
+                                        {[1, 2, 3, 4, 5].map((star) => (
+                                          <button
+                                            key={star}
+                                            type="button"
+                                            onClick={() => setReviewRating(star)}
+                                            aria-label={`Rate ${star} stars`}
+                                            className="p-0.5 transition hover:scale-110"
+                                          >
+                                            <Star
+                                              className={`h-5 w-5 ${
+                                                star <= reviewRating
+                                                  ? "fill-[#F4B400] text-[#F4B400]"
+                                                  : "text-[#D6D6D6]"
+                                              }`}
+                                            />
+                                          </button>
+                                        ))}
+                                      </div>
+                                    </div>
+
+                                    <textarea
+                                      rows={3}
+                                      required
+                                      placeholder="Share your experience with this product..."
+                                      value={reviewMessage}
+                                      onChange={(e) => setReviewMessage(e.target.value)}
+                                      className="w-full rounded-xl border border-[#F0A5CA]/70 bg-white px-3 py-2 text-xs text-[#171717] outline-none focus:border-[#EC168C] sm:text-sm"
                                     />
-                                  ) : (
-                                    <LeafIcon className="h-6 w-6 text-[#159B20]/40" />
-                                  )}
-                                </div>
-                                <div className="min-w-0">
-                                  <p className="truncate text-sm font-bold text-[#171717]">
-                                    {item.name}
-                                  </p>
-                                  <p className="text-xs text-[#666666]">
-                                    Qty: {item.quantity}
-                                    {item.unit ? ` · ${item.unit}` : ""}
-                                  </p>
-                                </div>
+
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                      <div className="flex items-center gap-2">
+                                        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-white px-3 py-1.5 text-xs font-semibold text-[#555555] hover:border-[#EC168C] hover:text-[#EC168C]">
+                                          <Camera className="h-3.5 w-3.5" />
+                                          <span>
+                                            {reviewUploading ? "Uploading..." : "Add Photo"}
+                                          </span>
+                                          <input
+                                            type="file"
+                                            accept="image/*"
+                                            onChange={handleReviewImageUpload}
+                                            disabled={reviewUploading}
+                                            className="hidden"
+                                          />
+                                        </label>
+
+                                        {reviewImage?.url && (
+                                          <div className="relative h-9 w-9 overflow-hidden rounded-lg border border-[#F2B5D1]">
+                                            <Image
+                                              src={reviewImage.url}
+                                              alt="Review attachment"
+                                              fill
+                                              sizes="36px"
+                                              className="object-cover"
+                                            />
+                                            <button
+                                              type="button"
+                                              onClick={() => setReviewImage(null)}
+                                              aria-label="Remove photo"
+                                              className="absolute right-0 top-0 rounded-bl bg-black/60 p-0.5 text-white"
+                                            >
+                                              <X className="h-2.5 w-2.5" />
+                                            </button>
+                                          </div>
+                                        )}
+                                      </div>
+
+                                      <button
+                                        type="submit"
+                                        disabled={reviewSubmitting || reviewUploading}
+                                        className="rounded-full bg-[#159B20] px-4 py-1.5 text-xs font-bold text-white transition hover:bg-[#117D1A] disabled:opacity-60"
+                                      >
+                                        {reviewSubmitting ? "Submitting..." : "Submit Review"}
+                                      </button>
+                                    </div>
+
+                                    {reviewFeedback.text && (
+                                      <p
+                                        className={`text-xs font-medium ${
+                                          reviewFeedback.type === "error"
+                                            ? "text-[#EC168C]"
+                                            : "text-[#159B20]"
+                                        }`}
+                                      >
+                                        {reviewFeedback.text}
+                                      </p>
+                                    )}
+                                  </form>
+                                )}
                               </div>
-                              <span className="shrink-0 text-sm font-extrabold text-[#159B20] tabular-nums">
-                                ₹{(item.price * item.quantity).toLocaleString("en-IN")}
-                              </span>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
+
+                        {reviewFeedback.text && !activeReviewTarget && (
+                          <p
+                            className={`mt-2.5 text-xs font-semibold ${
+                              reviewFeedback.type === "error"
+                                ? "text-[#EC168C]"
+                                : "text-[#159B20]"
+                            }`}
+                          >
+                            {reviewFeedback.text}
+                          </p>
+                        )}
                       </div>
 
                       {/* Shipping Address */}

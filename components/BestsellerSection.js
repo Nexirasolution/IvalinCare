@@ -207,9 +207,7 @@ export default function BestsellerSection({ products = [], categories = [] }) {
       typeof window !== "undefined"
         ? window.innerWidth >= 1024
           ? 4
-          : window.innerWidth >= 640
-            ? 2
-            : 1.35
+          : 2
         : 4;
 
     const pages = Math.max(1, Math.ceil(filteredProducts.length / perView));
@@ -352,23 +350,23 @@ export default function BestsellerSection({ products = [], categories = [] }) {
         </div>
 
         {/* Category Filter Pills */}
-        <div className="mt-5 sm:mt-6">
+        <div className="mt-4 sm:mt-6">
           <div
             role="tablist"
             aria-label="Filter bestseller products by category"
-            className="scrollbar-hide flex items-center justify-start gap-2.5 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible"
+            className="scrollbar-hide flex items-center justify-start gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible"
           >
             <button
               type="button"
               role="tab"
               aria-selected={selectedCategory === "all"}
               onClick={() => setSelectedCategory("all")}
-              className={`inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 text-[14px] font-semibold transition-all duration-200 sm:h-11 sm:px-6 sm:text-[15px] ${selectedCategory === "all"
+              className={`inline-flex h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-3 text-[13px] font-semibold transition-all duration-200 sm:h-11 sm:px-6 sm:py-0 sm:text-[15px] ${selectedCategory === "all"
                 ? "border-[1.5px] border-[#4CAF50] bg-[#4CAF50] text-white shadow-[0_6px_18px_rgba(76,175,80,0.22)]"
                 : "border-[1.5px] border-[#E9E5DB] bg-white text-[#202020] hover:border-[#4CAF50] hover:bg-[#EAF8DD]/60 hover:text-[#168B20]"
                 }`}
             >
-              <Crown className="h-4 w-4 shrink-0" strokeWidth={2} />
+              <Crown className="h-[15px] w-[15px] shrink-0 sm:h-4 sm:w-4" strokeWidth={2} />
               <span>All Bestsellers</span>
             </button>
 
@@ -382,12 +380,12 @@ export default function BestsellerSection({ products = [], categories = [] }) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedCategory(cat._id)}
-                  className={`inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 text-[14px] font-semibold transition-all duration-200 sm:h-11 sm:px-6 sm:text-[15px] ${isActive
+                  className={`inline-flex h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-3 text-[13px] font-semibold transition-all duration-200 sm:h-11 sm:px-6 sm:py-0 sm:text-[15px] ${isActive
                     ? "border-[1.5px] border-[#4CAF50] bg-[#4CAF50] text-white shadow-[0_6px_18px_rgba(76,175,80,0.22)]"
                     : "border-[1.5px] border-[#E9E5DB] bg-white text-[#202020] hover:border-[#4CAF50] hover:bg-[#EAF8DD]/60 hover:text-[#168B20]"
                     }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" strokeWidth={2} />
+                  <Icon className="h-[15px] w-[15px] shrink-0 sm:h-4 sm:w-4" strokeWidth={2} />
                   <span>{cat.name}</span>
                 </button>
               );
@@ -396,7 +394,7 @@ export default function BestsellerSection({ products = [], categories = [] }) {
         </div>
 
         {/* Product Carousel */}
-        <div className="relative mt-6 sm:mt-7 md:px-14 lg:px-16">
+        <div className="relative mt-4 sm:mt-7 md:px-14 lg:px-16">
           {filteredProducts.length === 0 ? (
             <div className="mx-auto my-8 flex max-w-md flex-col items-center rounded-3xl border border-[#F18ABC]/40 bg-white/80 px-6 py-10 text-center shadow-sm backdrop-blur-sm">
               <p className="text-base font-semibold text-[#171717]">
@@ -428,7 +426,7 @@ export default function BestsellerSection({ products = [], categories = [] }) {
               <div
                 ref={trackRef}
                 onScroll={updateScrollMetrics}
-                className="scrollbar-hide flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pb-5 pt-5 sm:gap-6"
+                className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto px-0.5 pb-4 pt-3 sm:gap-6 sm:px-1 sm:pb-5 sm:pt-5"
               >
                 {filteredProducts.map((product, index) => {
                   const isGreen = index % 2 === 0;
@@ -451,14 +449,14 @@ export default function BestsellerSection({ products = [], categories = [] }) {
                   return (
                     <article
                       key={product._id}
-                      className={`group flex w-[74vw] max-w-[330px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[20px] border-[1.5px] transition-all duration-300 hover:-translate-y-1 sm:w-[calc((100%-24px)/2)] sm:max-w-none lg:w-[calc((100%-72px)/4)] ${isGreen
+                      className={`group flex w-[calc((100%-12px)/2)] max-w-none shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[20px] border-[1.5px] transition-all duration-300 hover:-translate-y-1 sm:w-[calc((100%-24px)/2)] sm:max-w-none lg:w-[calc((100%-72px)/4)] ${isGreen
                         ? "border-[#B8E59D] bg-gradient-to-b from-[#F7FDF2] via-[#EAF8DD] to-[#DEF4CB] shadow-[0_8px_22px_rgba(36,168,23,0.10)] hover:shadow-[0_14px_30px_rgba(36,168,23,0.18)]"
                         : "border-[#F18ABC] bg-gradient-to-b from-[#FFF6FA] via-[#FCE4F0] to-[#FAD8EA] shadow-[0_8px_22px_rgba(236,22,140,0.10)] hover:shadow-[0_14px_30px_rgba(236,22,140,0.18)]"
                         }`}
                     >
                       {/* Top 60% Full-Bleed Cover Image Container */}
                       <div
-                        className={`relative h-[145px] w-full overflow-hidden sm:h-[175px] ${isGreen ? "bg-[#EAF8DD]" : "bg-[#FCE4F0]"
+                        className={`relative h-[126px] w-full overflow-hidden min-[375px]:h-[145px] sm:h-[175px] ${isGreen ? "bg-[#EAF8DD]" : "bg-[#FCE4F0]"
                           }`}
                       >
                         {badge && (
@@ -526,10 +524,10 @@ export default function BestsellerSection({ products = [], categories = [] }) {
                       </div>
 
                       {/* Compact Bottom Content & Actions */}
-                      <div className="flex flex-1 flex-col justify-between px-3 pb-3 pt-2.5 sm:px-3.5 sm:pb-3.5">
+                      <div className="flex flex-1 flex-col justify-between px-2 pb-2.5 pt-2 sm:px-3.5 sm:pb-3.5 sm:pt-2.5">
                         <div>
                           <Link href={`/products/${product.slug}`}>
-                            <h3 className="line-clamp-1 text-[15px] font-semibold leading-snug text-[#202020] transition-colors hover:text-[#EC168C] sm:text-[17px]">
+                            <h3 className="line-clamp-1 text-[13px] font-semibold leading-snug text-[#202020] transition-colors hover:text-[#EC168C] sm:text-[17px]">
                               {product.name}
                             </h3>
                           </Link>
@@ -537,18 +535,18 @@ export default function BestsellerSection({ products = [], categories = [] }) {
                           <StarRatingRow product={product} />
 
                           {/* Price Row */}
-                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                            <span className="text-[18px] font-semibold leading-none tabular-nums text-[#168B20] sm:text-[20px]">
+                          <div className="mt-1.5 flex flex-wrap items-center gap-1 sm:gap-1.5">
+                            <span className="text-[16px] font-semibold leading-none tabular-nums text-[#168B20] sm:text-[20px]">
                               ₹{product.price}
                             </span>
                             {hasDiscount && (
-                              <span className="text-[12px] font-medium tabular-nums text-[#666666] line-through sm:text-[13px]">
+                              <span className="text-[11px] font-medium tabular-nums text-[#666666] line-through sm:text-[13px]">
                                 ₹{product.compareAtPrice}
                               </span>
                             )}
                             {hasDiscount && discountPercent > 0 && (
                               <span
-                                className={`rounded-full px-2 py-0.5 text-[11px] font-semibold sm:text-[12px] ${isGreen
+                                className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold sm:px-2 sm:text-[12px] ${isGreen
                                   ? "bg-[#FCE8F1] text-[#EC168C]"
                                   : "bg-white/95 text-[#EC168C]"
                                   }`}

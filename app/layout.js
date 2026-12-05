@@ -37,7 +37,7 @@ export default async function RootLayout({ children }) {
 
   if (settings.maintenanceMode) {
     return (
-      <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
+      <html lang="en" className={`${playfair.variable} ${outfit.variable}`}>
         <body className="font-body antialiased flex min-h-screen items-center justify-center bg-champagne px-5 text-center">
           <div>
             <h1 className="font-display text-3xl font-bold text-forest">We&apos;ll be back soon</h1>

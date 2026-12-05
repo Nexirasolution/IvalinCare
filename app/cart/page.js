@@ -457,12 +457,21 @@ export default function CartPage() {
                   return (
                     <article
                       key={item.productId}
-                      className={`flex items-center gap-3 rounded-[22px] border p-3 transition sm:min-h-[155px] sm:gap-[18px] ${
+                      className={`relative flex items-center gap-3 rounded-[22px] border p-3 transition sm:min-h-[155px] sm:gap-[18px] ${
                         isSelected
                           ? "border-[#EAEAEA] bg-white"
                           : "border-[#F3EBF0] bg-[#FFFAFC] opacity-75"
                       }`}
                     >
+                      {/* Mobile Top-Right Delete Button inside card */}
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveItem(item)}
+                        aria-label={`Remove ${item.name}`}
+                        className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full text-[#555555] transition hover:bg-[#FCE5F0] hover:text-[#EC168C] sm:hidden"
+                      >
+                        <Trash2 className="h-4 w-4" strokeWidth={1.9} />
+                      </button>
                       {/* Selection Checkbox */}
                       <button
                         type="button"
@@ -500,7 +509,7 @@ export default function CartPage() {
                       {/* Middle Info + Mobile/Desktop Responsive Controls */}
                       <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 sm:flex-row sm:items-center sm:gap-4">
                         {/* Product Details */}
-                        <div className="min-w-0 flex-1">
+                        <div className="min-w-0 flex-1 pr-7 sm:pr-0">
                           <div className="flex items-start justify-between gap-2">
                             <Link
                               href={`/products/${item.slug || item.productId}`}
@@ -618,7 +627,7 @@ export default function CartPage() {
                               type="button"
                               onClick={() => handleRemoveItem(item)}
                               aria-label={`Remove ${item.name}`}
-                              className="flex h-8 w-8 items-center justify-center rounded-full text-[#555555] transition hover:bg-[#FCE5F0] hover:text-[#EC168C]"
+                              className="hidden h-8 w-8 items-center justify-center rounded-full text-[#555555] transition hover:bg-[#FCE5F0] hover:text-[#EC168C] sm:flex"
                             >
                               <Trash2 className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.9} />
                             </button>

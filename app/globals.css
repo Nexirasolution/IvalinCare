@@ -144,3 +144,67 @@ select:focus-visible {
   animation: leafFloat 7.5s ease-in-out infinite alternate;
   will-change: transform;
 }
+
+@keyframes logoBreathe {
+  0%,
+  100% {
+    transform: scale(1) translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.06) translateY(-6px) rotate(0.6deg);
+  }
+}
+
+@keyframes glowBreathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.7;
+  }
+}
+
+@keyframes loaderProgressSweep {
+  0% {
+    transform: translateX(-65%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes loadingTextFade {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-logo-breathe {
+  animation: logoBreathe 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-glow-breathe {
+  animation: glowBreathe 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-progress-sweep {
+  animation: loaderProgressSweep 1.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-loading-text {
+  animation: loadingTextFade 2.2s ease-in-out infinite;
+  will-change: opacity;
+}

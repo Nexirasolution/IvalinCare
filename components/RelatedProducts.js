@@ -85,7 +85,7 @@ export default function RelatedProducts({ products = [], categoryId }) {
       className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-[4%] lg:py-16"
     >
       {/* Header */}
-      <div className="mb-7 flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+      <div className="mb-7 flex flex-col items-center text-center">
         <div>
           <h2
             id="related-products-heading"
@@ -98,16 +98,6 @@ export default function RelatedProducts({ products = [], categoryId }) {
             Discover more skincare essentials
           </p>
         </div>
-
-        {categoryId && (
-          <Link
-            href={`/products?category=${categoryId}`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#EC168C] bg-white px-5 py-2 text-sm font-semibold text-[#EC168C] transition hover:bg-[#FCE8F1]"
-          >
-            <span>View All</span>
-            <span>→</span>
-          </Link>
-        )}
       </div>
 
       {/* Exact All Products Card Component Layout */}
@@ -165,6 +155,19 @@ export default function RelatedProducts({ products = [], categoryId }) {
           >
             <ChevronRight className="h-5 w-5" />
           </button>
+        </div>
+      )}
+
+      {/* View All Button below Related Products */}
+      {categoryId && (
+        <div className="mt-8 flex justify-center">
+          <Link
+            href={`/products?category=${categoryId}`}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#EC168C] bg-white px-6 py-2.5 text-sm font-semibold text-[#EC168C] transition hover:bg-[#EC168C] hover:text-white"
+          >
+            <span>View All</span>
+            <span>→</span>
+          </Link>
         </div>
       )}
     </section>

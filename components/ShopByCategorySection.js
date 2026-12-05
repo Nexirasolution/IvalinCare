@@ -245,26 +245,26 @@ export default function ShopByCategorySection({ categories = [] }) {
             Categories will appear here once added from the admin panel.
           </p>
         ) : !isCarousel ? (
-          <div className="grid grid-cols-2 justify-items-center gap-x-5 gap-y-8 sm:grid-cols-3 sm:gap-x-8 lg:flex lg:flex-nowrap lg:items-start lg:justify-center lg:gap-6 xl:gap-8">
+          <div className="scrollbar-hide grid auto-cols-[calc((100%-16px)/2)] grid-flow-col grid-rows-2 justify-items-center gap-x-4 gap-y-6 overflow-x-auto scroll-smooth pb-2 pt-1 snap-x snap-mandatory sm:grid-flow-row sm:grid-rows-none sm:auto-cols-auto sm:grid-cols-3 sm:gap-x-8 sm:gap-y-8 sm:overflow-visible sm:p-0 lg:flex lg:flex-nowrap lg:items-start lg:justify-center lg:gap-6 xl:gap-8">
             {categories.map((cat) => (
               <Link
                 key={cat._id}
                 href={`/products?category=${cat._id}`}
-                className="group flex flex-col items-center text-center"
+                className="group flex w-full snap-start flex-col items-center text-center"
               >
-                <div className="h-[145px] w-[145px] rounded-full border-2 border-[#F5A5CC] bg-white p-[3px] shadow-[0_12px_28px_rgba(236,22,128,0.14)] transition duration-[400ms] ease-out group-hover:shadow-[0_16px_34px_rgba(236,22,128,0.22)] sm:h-[175px] sm:w-[175px] lg:h-[150px] lg:w-[150px] xl:h-[180px] xl:w-[180px] 2xl:h-[195px] 2xl:w-[195px]">
+                <div className="h-[124px] w-[124px] min-[375px]:h-[140px] min-[375px]:w-[140px] rounded-full border-2 border-[#F5A5CC] bg-white p-[3px] shadow-[0_12px_28px_rgba(236,22,128,0.14)] transition duration-[400ms] ease-out group-hover:shadow-[0_16px_34px_rgba(236,22,128,0.22)] sm:h-[175px] sm:w-[175px] lg:h-[150px] lg:w-[150px] xl:h-[180px] xl:w-[180px] 2xl:h-[195px] 2xl:w-[195px]">
                   <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-white bg-white">
                     <Image
                       src={cat.image?.url || "/images/logo.png"}
                       alt={cat.name}
                       fill
-                      sizes="(max-width: 640px) 145px, (max-width: 1024px) 175px, 195px"
+                      sizes="(max-width: 640px) 140px, (max-width: 1024px) 175px, 195px"
                       className="object-cover object-center transition-transform duration-[400ms] ease-out group-hover:scale-[1.06]"
                     />
                   </div>
                 </div>
 
-                <h3 className="mt-3.5 max-w-[170px] text-center text-[15px] font-semibold text-[#202020] transition-colors duration-[400ms] group-hover:text-[#168B20] sm:text-[17px]">
+                <h3 className="mt-3 max-w-[170px] text-center text-[14px] font-semibold text-[#202020] transition-colors duration-[400ms] group-hover:text-[#168B20] min-[375px]:text-[15px] sm:mt-3.5 sm:text-[17px]">
                   {cat.name}
                 </h3>
               </Link>
@@ -285,27 +285,27 @@ export default function ShopByCategorySection({ categories = [] }) {
             <div
               ref={trackRef}
               onScroll={updateScrollMetrics}
-              className="scrollbar-hide flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-1 pb-4 pt-2 sm:gap-6"
+              className="scrollbar-hide grid auto-cols-[calc((100%-16px)/2)] grid-flow-col grid-rows-2 gap-x-4 gap-y-6 overflow-x-auto scroll-smooth pb-2 pt-2 snap-x snap-mandatory sm:flex sm:flex-nowrap sm:gap-6 sm:px-1 sm:pb-4"
             >
               {categories.map((cat) => (
                 <Link
                   key={cat._id}
                   href={`/products?category=${cat._id}`}
-                  className="group flex w-[42vw] max-w-[165px] shrink-0 snap-start flex-col items-center text-center sm:w-[calc((100%-48px)/3)] sm:max-w-none md:w-[calc((100%-72px)/4)] lg:w-[calc((100%-120px)/6)]"
+                  className="group flex w-full shrink-0 snap-start flex-col items-center text-center sm:w-[calc((100%-48px)/3)] sm:max-w-none md:w-[calc((100%-72px)/4)] lg:w-[calc((100%-120px)/6)]"
                 >
-                  <div className="mx-auto h-[145px] w-[145px] rounded-full border-2 border-[#F5A5CC] bg-white p-[3px] shadow-[0_12px_28px_rgba(236,22,128,0.14)] transition duration-[400ms] ease-out group-hover:shadow-[0_16px_34px_rgba(236,22,128,0.22)] sm:h-[165px] sm:w-[165px] lg:h-[150px] lg:w-[150px] xl:h-[175px] xl:w-[175px] 2xl:h-[190px] 2xl:w-[190px]">
+                  <div className="mx-auto h-[124px] w-[124px] min-[375px]:h-[140px] min-[375px]:w-[140px] rounded-full border-2 border-[#F5A5CC] bg-white p-[3px] shadow-[0_12px_28px_rgba(236,22,128,0.14)] transition duration-[400ms] ease-out group-hover:shadow-[0_16px_34px_rgba(236,22,128,0.22)] sm:h-[165px] sm:w-[165px] lg:h-[150px] lg:w-[150px] xl:h-[175px] xl:w-[175px] 2xl:h-[190px] 2xl:w-[190px]">
                     <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-white bg-white">
                       <Image
                         src={cat.image?.url || "/images/logo.png"}
                         alt={cat.name}
                         fill
-                        sizes="(max-width: 640px) 145px, (max-width: 1024px) 165px, 190px"
+                        sizes="(max-width: 640px) 140px, (max-width: 1024px) 165px, 190px"
                         className="object-cover object-center transition-transform duration-[400ms] ease-out group-hover:scale-[1.06]"
                       />
                     </div>
                   </div>
 
-                  <h3 className="mt-4 max-w-[170px] text-center text-base font-semibold text-[#171717] transition-colors duration-[400ms] group-hover:text-[#168B20] sm:text-lg lg:text-[20px]">
+                  <h3 className="mt-3 max-w-[170px] text-center text-[14px] font-semibold text-[#171717] transition-colors duration-[400ms] group-hover:text-[#168B20] min-[375px]:text-[15px] sm:mt-4 sm:text-lg lg:text-[20px]">
                     {cat.name}
                   </h3>
                 </Link>
