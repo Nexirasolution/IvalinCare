@@ -7,11 +7,10 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { LeafIcon } from "./Icons";
+import HomepageProductCard from "./HomepageProductCard";
 import AllProductsCard, {
   getDiscountPercent,
-  getProductRating,
   getProductBadge,
-  StarRatingRow,
 } from "./AllProductsCard";
 import {
   SlidersHorizontal,
@@ -20,7 +19,6 @@ import {
   ChevronDown,
   ChevronUp,
   Check,
-  Star,
   PackageCheck,
   Percent,
   X,
@@ -28,7 +26,6 @@ import {
   ArrowDownAZ,
   ArrowUpZA,
   Clock,
-  Award,
   LayoutGrid,
   List,
   ListFilter,
@@ -50,7 +47,6 @@ const SORT_OPTIONS = [
   { value: "price-asc", label: "Price: Low to High", icon: Tag },
   { value: "price-desc", label: "Price: High to Low", icon: Tag },
   { value: "newest", label: "Newest Arrivals", icon: Clock },
-  { value: "rating", label: "Top Rated", icon: Award },
   { value: "discount", label: "Highest Discount", icon: Percent },
 ];
 
@@ -84,7 +80,6 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [showAllBrands, setShowAllBrands] = useState(false);
   const [inStockOnly, setInStockOnly] = useState(false);
-  const [minRating, setMinRating] = useState(0);
   const [minDiscount, setMinDiscount] = useState(0);
 
   const [sortBy, setSortBy] = useState("bestseller");
@@ -100,7 +95,6 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
     price: true,
     brand: true,
     availability: false,
-    rating: false,
     discount: false,
   });
 
@@ -298,11 +292,6 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
     [allProducts]
   );
 
-  const hasRatedProducts = useMemo(
-    () => allProducts.some((p) => getProductRating(p).rating > 0),
-    [allProducts]
-  );
-
   const discountCounts = useMemo(() => {
     return {
       10: allProducts.filter((p) => getDiscountPercent(p) >= 10).length,
@@ -349,8 +338,6 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
 
       if (inStockOnly && Number(p.stock) <= 0) return false;
 
-      if (minRating > 0 && getProductRating(p).rating < minRating) return false;
-
       if (minDiscount > 0 && getDiscountPercent(p) < minDiscount) return false;
 
       return true;
@@ -369,11 +356,6 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
           return Number(b.price || 0) - Number(a.price || 0);
         case "newest":
           return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
-        case "rating":
-          return (
-            getProductRating(b).rating - getProductRating(a).rating ||
-            getProductRating(b).reviewCount - getProductRating(a).reviewCount
-          );
         case "discount":
           return getDiscountPercent(b) - getDiscountPercent(a);
         case "bestseller":
@@ -393,7 +375,6 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
     priceRange,
     selectedBrands,
     inStockOnly,
-    minRating,
     minDiscount,
     sortBy,
   ]);
@@ -419,7 +400,6 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
   }, [
     selectedBrands,
     inStockOnly,
-    minRating,
     minDiscount,
     priceRange,
     sortBy,
@@ -465,7 +445,6 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
     setSearch("");
     setSelectedBrands([]);
     setInStockOnly(false);
-    setMinRating(0);
     setMinDiscount(0);
     setPriceTouched(false);
     setPriceRange([0, maxCatalogPrice]);
@@ -479,7 +458,6 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
     selectedCategories.length +
     selectedBrands.length +
     (inStockOnly ? 1 : 0) +
-    (minRating > 0 ? 1 : 0) +
     (minDiscount > 0 ? 1 : 0) +
     (priceRange[0] > 0 || priceRange[1] < maxCatalogPrice ? 1 : 0) +
     (search.trim() ? 1 : 0);
@@ -816,7 +794,7 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
       </div>
 
       {/* Discount Percentage Filter */}
-      <div className={hasRatedProducts ? "border-b border-[#F2E9EE] pb-4" : ""}>
+      <div>
         <button
           type="button"
           onClick={() => toggleSection("discount")}
@@ -858,52 +836,6 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
           </div>
         )}
       </div>
-
-      {/* Customer Rating Filter (when rated products exist) */}
-      {hasRatedProducts && (
-        <div>
-          <button
-            type="button"
-            onClick={() => toggleSection("rating")}
-            className="flex w-full items-center justify-between py-1 text-left"
-          >
-            <span className="flex items-center gap-2 text-[15px] font-bold text-[#171717]">
-              <Star className="h-4 w-4 text-[#EC168C]" strokeWidth={2.1} />
-              <span>Customer Rating</span>
-            </span>
-            {expandedSections.rating ? (
-              <ChevronUp className="h-4 w-4 text-[#555555]" />
-            ) : (
-              <ChevronDown className="h-4 w-4 text-[#555555]" />
-            )}
-          </button>
-
-          {expandedSections.rating && (
-            <div className="mt-3 space-y-1.5">
-              {[4, 3].map((stars) => {
-                const active = minRating === stars;
-                return (
-                  <button
-                    key={stars}
-                    type="button"
-                    onClick={() => setMinRating(active ? 0 : stars)}
-                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition ${
-                      active
-                        ? "bg-[#FCE5F0] font-bold text-[#EC168C]"
-                        : "text-[#333333] hover:bg-[#FFF5FA]"
-                    }`}
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <Star className="h-3.5 w-3.5 fill-[#F4B400] text-[#F4B400]" />
-                      <span>{stars}★ &amp; above</span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      )}
     </div>
   );
 
@@ -1013,7 +945,7 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen(false)}
-                  className="w-full rounded-full bg-[#EC168C] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#d8127f]"
+                  className="w-full rounded-[12px] bg-[#43AE55] py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#369A48]"
                 >
                   Show {filteredProducts.length} Results
                 </button>
@@ -1031,9 +963,9 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(true)}
-            className="order-1 inline-flex items-center gap-2 rounded-full border border-[#EC168C] bg-[#FFF5FA] px-4 py-2 text-sm font-bold text-[#EC168C] transition hover:bg-[#FCE5F0] lg:hidden"
+            className="order-1 inline-flex items-center gap-2 rounded-[12px] border border-[#E5E5E5] bg-white px-3.5 py-2 text-sm font-semibold text-[#171717] transition hover:border-[#43AE55] lg:hidden"
           >
-            <SlidersHorizontal className="h-4 w-4" />
+            <SlidersHorizontal className="h-4 w-4 text-[#43AE55]" />
             <span>Filters</span>
             {activeFilterCount > 0 && (
               <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#EC168C] px-1 text-[11px] font-bold text-white">
@@ -1056,7 +988,7 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
               <button
                 type="button"
                 onClick={clearSearchInUrl}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#FCE5F0] px-3 py-1 text-xs font-semibold text-[#EC168C] transition hover:bg-[#fad2e6]"
+                className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#FCE5F0] px-3 py-1 text-xs font-semibold text-[#EC168C] transition hover:bg-[#fad2e6]"
               >
                 <span>&ldquo;{search}&rdquo;</span>
                 <X className="h-3.5 w-3.5" />
@@ -1076,13 +1008,17 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                 onClick={() => setSortOpen((v) => !v)}
                 aria-haspopup="listbox"
                 aria-expanded={sortOpen}
-                className="inline-flex max-w-[52vw] items-center gap-1.5 rounded-full border-[1.5px] border-[#EC168C] bg-white px-3.5 py-2 text-xs font-bold text-[#EC168C] transition hover:bg-[#FFF5FA] sm:max-w-none sm:gap-2 sm:px-[18px] sm:py-2.5 sm:text-sm"
+                className={`inline-flex max-w-[52vw] items-center gap-2 rounded-[12px] border bg-white px-3.5 py-2 text-xs font-semibold text-[#171717] transition sm:max-w-none sm:px-4 sm:py-2.5 sm:text-sm ${
+                  sortOpen
+                    ? "border-[#43AE55] ring-2 ring-[#43AE55]/15"
+                    : "border-[#E5E5E5] hover:border-[#43AE55]"
+                }`}
               >
-                <activeSortOption.icon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                <activeSortOption.icon className="h-3.5 w-3.5 shrink-0 text-[#43AE55] sm:h-4 sm:w-4" />
                 <span className="truncate whitespace-nowrap">{activeSortOption.label}</span>
                 <ChevronDown
-                  className={`h-3.5 w-3.5 shrink-0 transition-transform sm:h-4 sm:w-4 ${
-                    sortOpen ? "rotate-180" : ""
+                  className={`h-3.5 w-3.5 shrink-0 text-[#555555] transition-transform sm:h-4 sm:w-4 ${
+                    sortOpen ? "rotate-180 text-[#43AE55]" : ""
                   }`}
                 />
               </button>
@@ -1091,7 +1027,7 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                 <div
                   role="listbox"
                   aria-label="Sort products"
-                  className="absolute right-0 top-full z-40 mt-2 w-60 max-w-[calc(100vw-2rem)] rounded-[16px] border border-[#EEEEEE] bg-white p-1.5 shadow-[0_8px_25px_rgba(0,0,0,0.12)]"
+                  className="absolute right-0 top-full z-40 mt-2 w-60 max-w-[calc(100vw-2rem)] rounded-[12px] border border-[#E5E5E5] bg-white p-1.5 shadow-[0_8px_25px_rgba(0,0,0,0.12)]"
                 >
                   {SORT_OPTIONS.map((opt) => {
                     const Icon = opt.icon;
@@ -1106,22 +1042,22 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                           setSortBy(opt.value);
                           setSortOpen(false);
                         }}
-                        className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition ${
+                        className={`flex w-full items-center justify-between gap-2 rounded-[8px] px-3 py-2 text-left text-sm transition ${
                           selected
-                            ? "bg-[#FCE5F0] font-bold text-[#EC168C]"
-                            : "text-[#171717] hover:bg-[#FCE5F0]/60"
+                            ? "bg-[#EAF8DD]/70 font-semibold text-[#249E18]"
+                            : "text-[#171717] hover:bg-[#F8F9FB]"
                         }`}
                       >
                         <span className="flex min-w-0 items-center gap-2.5">
                           <Icon
                             className={`h-4 w-4 shrink-0 ${
-                              selected ? "text-[#EC168C]" : "text-[#555555]"
+                              selected ? "text-[#249E18]" : "text-[#555555]"
                             }`}
                           />
                           <span className="truncate">{opt.label}</span>
                         </span>
                         {selected && (
-                          <Check className="h-4 w-4 shrink-0 text-[#EC168C]" strokeWidth={2.5} />
+                          <Check className="h-4 w-4 shrink-0 text-[#249E18]" strokeWidth={2.5} />
                         )}
                       </button>
                     );
@@ -1140,7 +1076,7 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                   value={pageSize}
                   onChange={(e) => setPageSize(Number(e.target.value))}
                   aria-label="Products per page"
-                  className="appearance-none rounded-full border border-[#E5E5E5] bg-white py-2 pl-3.5 pr-8 text-xs font-semibold text-[#171717] outline-none focus-visible:!outline-none focus:border-[#EC168C] sm:py-2.5 sm:pl-4 sm:pr-9 sm:text-sm"
+                  className="appearance-none rounded-[12px] border border-[#E5E5E5] bg-white py-2 pl-3.5 pr-8 text-xs font-semibold text-[#171717] outline-none focus-visible:!outline-none transition hover:border-[#43AE55] focus:border-[#43AE55] focus:ring-2 focus:ring-[#43AE55]/15 sm:py-2.5 sm:pl-4 sm:pr-9 sm:text-sm"
                 >
                   {PAGE_SIZE_OPTIONS.map((size) => (
                     <option key={size} value={size}>
@@ -1172,10 +1108,10 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                     aria-label={label}
                     aria-pressed={active}
                     title={label}
-                    className={`flex h-9 w-9 items-center justify-center rounded-xl border transition sm:h-10 sm:w-10 ${
+                    className={`flex h-9 w-9 items-center justify-center rounded-[12px] border transition sm:h-10 sm:w-10 ${
                       active
-                        ? "border-[#EC168C] bg-[#EC168C] text-white shadow-sm"
-                        : "border-[#E5E5E5] bg-white text-[#171717] hover:border-[#EC168C] hover:text-[#EC168C]"
+                        ? "border-[#43AE55] bg-[#43AE55] text-white shadow-sm"
+                        : "border-[#E5E5E5] bg-white text-[#171717] hover:border-[#43AE55] hover:text-[#43AE55]"
                     }`}
                   >
                     <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={2.1} />
@@ -1250,16 +1186,6 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                 <X className="h-3 w-3" />
               </button>
             )}
-            {minRating > 0 && (
-              <button
-                type="button"
-                onClick={() => setMinRating(0)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF8E1] px-3 py-1 text-xs font-semibold text-[#249E18]"
-              >
-                <span>{minRating}★+</span>
-                <X className="h-3 w-3" />
-              </button>
-            )}
           </div>
         )}
 
@@ -1309,19 +1235,19 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
           <>
             {/* VIEW 1: GRID VIEW (Always visible on mobile; active on sm+ when viewMode === 'grid') */}
             <div
-              className={`mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 ${
+              className={`mt-5 grid grid-cols-2 gap-3.5 sm:gap-[20px] lg:grid-cols-4 ${
                 viewMode === "grid" ? "" : "sm:hidden"
               }`}
             >
               {paginatedProducts.map((product, index) => (
-                <AllProductsCard
+                <HomepageProductCard
                   key={product._id}
                   product={product}
                   index={index}
                   isWishlisted={wishlist.includes(product._id)}
                   onToggleWishlist={toggleWishlist}
                   onAddToCart={(p) => addItem(p, 1)}
-                  onBuyNow={handleBuyNow}
+                  variant="grid"
                 />
               ))}
             </div>
@@ -1329,8 +1255,7 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
             {/* VIEW 2: LIST VIEW (Tablet & Desktop only) */}
             {viewMode === "list" && (
               <div className="mt-5 hidden flex-col gap-4 sm:flex">
-                {paginatedProducts.map((product, index) => {
-                  const isGreen = index % 2 === 0;
+                {paginatedProducts.map((product) => {
                   const media = product.media?.[0] || product.images?.[0];
                   const imageUrl = media?.url;
                   const mediaType = media?.type || media?.mediaType || "image";
@@ -1339,27 +1264,28 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                   const hasDiscount = discountPercent > 0;
                   const badge = getProductBadge(product);
                   const isFav = wishlist.includes(product._id);
+                  const badgeBg =
+                    badge?.label === "New"
+                      ? "bg-[#40AD63]"
+                      : badge?.label === "Out of Stock"
+                        ? "bg-[#171717]"
+                        : "bg-[#E91E8F]";
 
                   return (
                     <article
                       key={product._id}
-                      className={`flex flex-col gap-4 rounded-[22px] border-[1.5px] p-4 transition sm:flex-row sm:items-center sm:justify-between ${
-                        isGreen
-                          ? "border-[#B8E59D] bg-gradient-to-r from-[#F7FDF2] via-[#EAF8DD] to-[#DEF4CB] shadow-[0_6px_18px_rgba(36,168,23,0.09)]"
-                          : "border-[#F18ABC] bg-gradient-to-r from-[#FFF6FA] via-[#FCE4F0] to-[#FAD8EA] shadow-[0_6px_18px_rgba(236,22,140,0.09)]"
-                      }`}
+                      className="group flex flex-col gap-4 rounded-[14px] border border-[#F1E5EC] bg-white p-4 shadow-[0_8px_25px_rgba(236,22,140,0.06)] transition-all duration-[250ms] ease-out hover:-translate-y-[2px] hover:border-[#E91E8F]/45 hover:shadow-[0_12px_28px_rgba(236,22,140,0.12)] sm:flex-row sm:items-center sm:justify-between"
                     >
                       {/* Left Image */}
                       <Link
                         href={`/products/${product.slug}`}
-                        className="relative flex h-40 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white/70 sm:w-44"
+                        className="relative flex h-40 w-full shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-[#F3EBF0] bg-white sm:w-44"
                       >
                         {badge && (
                           <span
-                            className={`absolute left-1 top-1 z-10 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-white ${badge.bgClass}`}
+                            className={`absolute left-2.5 top-2.5 z-10 rounded-[8px] px-[10px] py-[5px] text-[12px] font-bold leading-none text-white ${badgeBg}`}
                           >
-                            {badge.Icon && <badge.Icon className="h-3 w-3 fill-current" />}
-                            <span>{badge.label}</span>
+                            {badge.label}
                           </span>
                         )}
                         {imageUrl ? (
@@ -1378,29 +1304,28 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                               alt={product.name}
                               fill
                               sizes="176px"
-                              className="object-contain p-2"
+                              className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
                             />
                           )
                         ) : (
-                          <LeafIcon className="h-10 w-10 text-[#249E18]/30" />
+                          <LeafIcon className="h-10 w-10 text-[#43AE55]/30" />
                         )}
                       </Link>
 
                       {/* Center Details */}
                       <div className="min-w-0 flex-1">
                         <Link href={`/products/${product.slug}`}>
-                          <h3 className="text-lg font-bold text-[#171717] transition-colors hover:text-[#EC168C]">
+                          <h3 className="text-lg font-semibold text-[#171717] transition-colors group-hover:text-[#EC168C]">
                             {product.name}
                           </h3>
                         </Link>
-                        <StarRatingRow product={product} />
                         {(product.shortDescription || product.description) && (
-                          <p className="mt-2 line-clamp-2 text-sm text-[#666666]">
+                          <p className="mt-2 line-clamp-2 text-sm text-[#737373]">
                             {product.shortDescription || product.description}
                           </p>
                         )}
-                        <div className="mt-3 flex flex-wrap items-center gap-2.5">
-                          <span className="text-2xl font-extrabold text-[#249E18] tabular-nums">
+                        <div className="mt-3 flex flex-wrap items-baseline gap-2.5">
+                          <span className="text-2xl font-bold text-[#249E18] tabular-nums">
                             ₹{product.price}
                           </span>
                           {hasDiscount && (
@@ -1409,7 +1334,7 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                             </span>
                           )}
                           {hasDiscount && (
-                            <span className="rounded-full bg-[#FCE5F0] px-2.5 py-0.5 text-xs font-extrabold text-[#EC168C]">
+                            <span className="rounded-full bg-[#FCE7F3] px-2.5 py-0.5 text-xs font-bold text-[#DB1685]">
                               {discountPercent}% OFF
                             </span>
                           )}
@@ -1417,36 +1342,36 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                       </div>
 
                       {/* Right Actions */}
-                      <div className="flex shrink-0 items-center gap-2 sm:flex-col sm:items-end">
+                      <div className="flex shrink-0 items-center gap-2.5 sm:flex-col sm:items-end">
                         <button
                           type="button"
                           onClick={() => toggleWishlist(product._id)}
                           aria-label="Toggle wishlist"
-                          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#EEEEEE] bg-white text-[#171717] hover:bg-[#FCE5F0]"
+                          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F1E5EC] bg-[#FFF5FA] text-[#E91E8F] transition-colors duration-200 hover:border-[#E91E8F]/50 hover:bg-[#FCE7F3]"
                         >
                           <Heart
                             className={`h-4 w-4 ${
-                              isFav ? "fill-[#EC168C] text-[#EC168C]" : ""
+                              isFav ? "fill-[#E91E8F] text-[#E91E8F]" : "text-[#E91E8F]"
                             }`}
                           />
                         </button>
-                        <div className="flex flex-1 gap-2 sm:flex-none">
+                        <div className="flex flex-1 gap-2.5 sm:flex-none">
                           <button
                             type="button"
                             onClick={() => addItem(product, 1)}
                             disabled={outOfStock}
-                            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-[#249E18] bg-white px-4 text-xs font-bold text-[#249E18] hover:bg-[#EAF8E1] disabled:opacity-40"
+                            className="inline-flex h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-[12px] border-[1.5px] border-[#43AE55] bg-white px-4 text-sm font-semibold text-[#43AE55] transition-colors duration-200 hover:bg-[#43AE55] hover:text-white disabled:cursor-not-allowed disabled:border-[#EAEAEA] disabled:text-[#737373] disabled:hover:bg-white"
                           >
-                            <ShoppingCart className="h-3.5 w-3.5" />
+                            <ShoppingCart className="h-4 w-4 shrink-0" />
                             <span>Add to Cart</span>
                           </button>
                           <button
                             type="button"
                             onClick={() => handleBuyNow(product)}
                             disabled={outOfStock}
-                            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#249E18] px-4 text-xs font-bold text-white hover:bg-[#1e8614] disabled:opacity-40"
+                            className="inline-flex h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-[12px] border-[1.5px] border-[#43AE55] bg-[#43AE55] px-4 text-sm font-semibold text-white transition-colors duration-200 hover:border-[#369A48] hover:bg-[#369A48] disabled:cursor-not-allowed disabled:border-[#EAEAEA] disabled:bg-[#D1D5DB]"
                           >
-                            <Zap className="h-3.5 w-3.5 fill-current" />
+                            <Zap className="h-4 w-4 shrink-0 fill-current" />
                             <span>Buy Now</span>
                           </button>
                         </div>
@@ -1459,7 +1384,7 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
 
             {/* VIEW 3: COMPACT LIST VIEW (Tablet & Desktop only) */}
             {viewMode === "compact" && (
-              <div className="mt-5 hidden divide-y divide-[#F2ECF0] rounded-[18px] border border-[#EEEEEE] bg-white sm:block">
+              <div className="mt-5 hidden divide-y divide-[#F2ECF0] rounded-[14px] border border-[#F1E5EC] bg-white sm:block">
                 {paginatedProducts.map((product) => {
                   const media = product.media?.[0] || product.images?.[0];
                   const imageUrl = media?.url;
@@ -1492,21 +1417,20 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                         </Link>
                         <div className="min-w-0">
                           <Link href={`/products/${product.slug}`}>
-                            <h3 className="truncate text-sm font-bold text-[#171717] hover:text-[#EC168C] sm:text-base">
+                            <h3 className="truncate text-sm font-semibold text-[#171717] hover:text-[#EC168C] sm:text-base">
                               {product.name}
                             </h3>
                           </Link>
-                          <StarRatingRow product={product} compact />
                         </div>
                       </div>
 
                       <div className="flex shrink-0 items-center gap-3">
                         <div className="flex items-center gap-2">
-                          <span className="text-base font-extrabold text-[#249E18] tabular-nums sm:text-lg">
+                          <span className="text-base font-bold text-[#249E18] tabular-nums sm:text-lg">
                             ₹{product.price}
                           </span>
                           {hasDiscount && (
-                            <span className="rounded-full bg-[#FCE5F0] px-2 py-0.5 text-[11px] font-extrabold text-[#EC168C]">
+                            <span className="rounded-full bg-[#FCE7F3] px-2 py-0.5 text-[11px] font-bold text-[#DB1685]">
                               {discountPercent}% OFF
                             </span>
                           )}
@@ -1517,7 +1441,7 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                           onClick={() => addItem(product, 1)}
                           disabled={outOfStock}
                           aria-label={`Add ${product.name} to cart`}
-                          className="flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-[#249E18] bg-white text-[#249E18] transition hover:bg-[#EAF8E1] disabled:opacity-40"
+                          className="flex h-10 w-10 items-center justify-center rounded-[12px] border-[1.5px] border-[#43AE55] bg-white text-[#43AE55] transition-colors duration-200 hover:bg-[#43AE55] hover:text-white disabled:cursor-not-allowed disabled:border-[#EAEAEA] disabled:text-[#737373] disabled:hover:bg-white"
                         >
                           <ShoppingCart className="h-4 w-4" />
                         </button>
@@ -1525,7 +1449,7 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                           type="button"
                           onClick={() => handleBuyNow(product)}
                           disabled={outOfStock}
-                          className="inline-flex h-9 items-center gap-1 rounded-full bg-[#249E18] px-3.5 text-xs font-bold text-white transition hover:bg-[#1e8614] disabled:opacity-40"
+                          className="inline-flex h-10 items-center gap-1.5 rounded-[12px] border-[1.5px] border-[#43AE55] bg-[#43AE55] px-4 text-xs font-semibold text-white transition-colors duration-200 hover:border-[#369A48] hover:bg-[#369A48] disabled:cursor-not-allowed disabled:border-[#EAEAEA] disabled:bg-[#D1D5DB]"
                         >
                           <Zap className="h-3.5 w-3.5 fill-current" />
                           <span>Buy Now</span>
@@ -1571,8 +1495,8 @@ export default function ProductsGrid({ initialCategory = "", initialSearch = "" 
                         aria-current={p === safePage ? "page" : undefined}
                         className={`h-9 w-9 rounded-full text-xs font-bold transition ${
                           p === safePage
-                            ? "bg-[#EC168C] text-white shadow-[0_4px_12px_rgba(236,22,140,0.28)]"
-                            : "border border-[#EEEEEE] bg-white text-[#171717] hover:border-[#EC168C] hover:text-[#EC168C]"
+                            ? "bg-[#4CAF50] text-white"
+                            : "border border-[#E5E7EB] bg-white text-[#171923] hover:border-[#4CAF50] hover:text-[#4CAF50]"
                         }`}
                       >
                         {p}

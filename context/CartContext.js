@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, useCallback, useRef } from "react";
+import CartDrawer from "@/components/CartDrawer";
 
 const CartContext = createContext(null);
 const STORAGE_KEY = "ival_cart_v1";
@@ -8,8 +9,12 @@ const STORAGE_KEY = "ival_cart_v1";
 export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
   const [hydrated, setHydrated] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
   const toastId = useRef(0);
+
+  const openDrawer = useCallback(() => setDrawerOpen(true), []);
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
   useEffect(() => {
     try {
@@ -77,9 +82,24 @@ export function CartProvider({ children }) {
 
   return (
     <CartContext.Provider
-      value={{ items, addItem, updateQuantity, removeItem, clearCart, subtotal, count, hydrated }}
+      value={{
+        items,
+        addItem,
+        updateQuantity,
+        removeItem,
+        clearCart,
+        subtotal,
+        count,
+        hydrated,
+        drawerOpen,
+        openDrawer,
+        closeDrawer,
+      }}
     >
       {children}
+
+      {/* Sliding Cart Drawer */}
+      <CartDrawer open={drawerOpen} onClose={closeDrawer} />
 
       {/* Toast notifications */}
       <div className="queen-toast-container">

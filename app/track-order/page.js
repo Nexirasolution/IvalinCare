@@ -367,189 +367,127 @@ export default function TrackOrderPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FFF9FC] text-[#171717]">
+    <div className="flex min-h-screen flex-col bg-white text-[#171717]">
       <style>{`
         @keyframes trackFadeUp {
-          from { opacity: 0; transform: translateY(14px); }
+          from { opacity: 0; transform: translateY(12px); }
           to { opacity: 1; transform: translateY(0); }
         }
         @keyframes trackFloat {
           0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-7px); }
+          50% { transform: translateY(-6px); }
         }
-        .track-fade-1 { animation: trackFadeUp 0.45s ease-out both; }
-        .track-fade-2 { animation: trackFadeUp 0.55s ease-out 0.08s both; }
+        .track-fade-1 { animation: trackFadeUp 0.4s ease-out both; }
+        .track-fade-2 { animation: trackFadeUp 0.5s ease-out 0.06s both; }
         .track-float { animation: trackFloat 4.5s ease-in-out infinite; }
       `}</style>
 
       <Navbar settings={settings} />
 
-      <main className="relative flex-1 overflow-hidden px-[5%] pb-[60px] pt-[30px]">
-        {/* Top subtle pink radial glow & bottom flowing pastel pink waves */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-        >
-          <div className="absolute -top-24 left-1/2 h-80 w-[640px] -translate-x-1/2 rounded-full bg-[#FCE7F2]/50 blur-3xl" />
-
-          <svg
-            viewBox="0 0 1440 160"
-            preserveAspectRatio="none"
-            className="absolute bottom-0 left-0 h-20 w-full sm:h-28"
-          >
-            <path
-              d="M0,115 C320,55 680,150 1040,95 C1240,65 1350,55 1440,85 L1440,160 L0,160 Z"
-              fill="#FCE8F1"
-              fillOpacity="0.65"
-            />
-          </svg>
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-[1360px]">
-          {/* Top-Left Breadcrumb */}
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-3 text-sm font-medium sm:text-base"
-          >
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#EC168C] transition hover:opacity-80"
+      <main className="flex-1 bg-white">
+        {/* Clean White Page Header */}
+        <section className="border-b border-[#F2E9EE] bg-white">
+          <div className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-1.5 text-xs font-medium text-[#737373] sm:text-sm"
             >
-              <Home className="h-4 w-4" strokeWidth={2.2} />
-              <span>Home</span>
-            </Link>
-            <ChevronRight className="h-4 w-4 text-[#999999]" />
-            <span className="font-medium text-[#171717]">Track Order</span>
-          </nav>
-
-          {/* Centered Header */}
-          <div className="track-fade-1 mt-7 flex flex-col items-center text-center sm:mt-10">
-            <div className="flex w-full max-w-xl items-center justify-center gap-4">
-              <span className="h-[1.5px] flex-1 bg-[#EC168C]/45" />
-              <span className="shrink-0 text-xs font-semibold uppercase tracking-[3px] text-[#EC168C] sm:text-[13px]">
-                ORDER STATUS
-              </span>
-              <span className="h-[1.5px] flex-1 bg-[#EC168C]/45" />
-            </div>
-
-            <div className="mt-2.5 flex items-center justify-center gap-2 sm:mt-3">
-              <h1 className="font-display text-3xl font-bold italic leading-[1.1] tracking-tight sm:text-4xl lg:text-[46px]">
-                <span className="text-[#168B20]">Track Your</span>{" "}
-                <span className="text-[#EC168C]">Order</span>
-              </h1>
-
-              {/* Small green botanical leaf beside Order */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 44 38"
-                fill="none"
-                className="-mt-6 h-7 w-8 shrink-0 sm:-mt-9 sm:h-9 sm:w-10"
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 text-[#737373] transition hover:text-[#EC168C]"
               >
-                <defs>
-                  <linearGradient id="trackLeafAccent" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#159B20" />
-                    <stop offset="100%" stopColor="#A3E635" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M4,32 C8,12 22,4 40,6 C32,24 18,30 4,32 Z"
-                  fill="url(#trackLeafAccent)"
-                />
-                <path
-                  d="M6,30 C16,21 26,14 36,8"
-                  stroke="#ECFCCB"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeOpacity="0.7"
-                />
-              </svg>
+                <Home className="h-3.5 w-3.5 text-[#EC168C]" strokeWidth={2} />
+                <span>Home</span>
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 text-[#9CA3AF]" />
+              <span className="font-semibold text-[#171717]">Track Order</span>
+            </nav>
+
+            <div className="track-fade-1 mt-3">
+              <span className="inline-flex rounded-[8px] bg-[#FCE7F1] px-3 py-1 text-[11px] font-semibold uppercase tracking-[2px] text-[#EC168C]">
+                Order Status
+              </span>
+              <h1 className="mt-2.5 text-[28px] font-bold leading-[1.2] tracking-tight text-[#171717] sm:text-[34px] lg:text-[38px]">
+                Track Your Order
+              </h1>
+              <p className="mt-1.5 max-w-2xl text-[15px] text-[#737373] sm:text-[16px]">
+                Enter the phone number used while placing your order to view real-time status updates.
+              </p>
             </div>
 
-            <p className="mt-2.5 max-w-2xl text-sm text-[#666666] sm:text-[16px]">
-              Enter the phone number used while placing your order.
-            </p>
+            {/* Tracking Search Form */}
+            <form
+              onSubmit={handleSearch}
+              noValidate
+              className="track-fade-2 mt-6 flex w-full max-w-[960px] flex-col items-stretch gap-3.5 md:flex-row md:items-center lg:gap-4"
+            >
+              <div className="flex h-[54px] w-full items-center gap-3 rounded-[12px] border border-[#EAEAEA] bg-white px-4 transition focus-within:border-[#43AE55] focus-within:ring-2 focus-within:ring-[#43AE55]/15 md:flex-1 lg:h-[56px]">
+                <Phone className="h-5 w-5 shrink-0 text-[#43AE55]" strokeWidth={2} />
+                <input
+                  type="tel"
+                  inputMode="tel"
+                  required
+                  placeholder="10-digit phone number"
+                  value={phone}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    if (error) setError("");
+                  }}
+                  aria-label="10-digit phone number"
+                  className="w-full min-w-0 bg-transparent text-[15px] text-[#171717] outline-none focus-visible:!outline-none placeholder:text-[#737373] sm:text-[16px]"
+                />
+              </div>
+
+              <div className="flex h-[54px] w-full items-center gap-3 rounded-[12px] border border-[#EAEAEA] bg-white px-4 transition focus-within:border-[#43AE55] focus-within:ring-2 focus-within:ring-[#43AE55]/15 md:flex-1 lg:h-[56px]">
+                <FileText className="h-5 w-5 shrink-0 text-[#43AE55]" strokeWidth={2} />
+                <input
+                  type="text"
+                  placeholder="Order number (optional)"
+                  value={orderNumber}
+                  onChange={(e) => {
+                    setOrderNumber(e.target.value);
+                    if (error) setError("");
+                  }}
+                  aria-label="Order number (optional)"
+                  className="w-full min-w-0 bg-transparent text-[15px] text-[#171717] outline-none focus-visible:!outline-none placeholder:text-[#737373] sm:text-[16px]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="inline-flex h-[54px] w-full shrink-0 items-center justify-center gap-2 rounded-[12px] bg-[#43AE55] px-7 text-[16px] font-semibold text-white transition-colors duration-200 hover:bg-[#369A48] disabled:cursor-not-allowed disabled:opacity-65 md:w-[170px] lg:h-[56px] lg:w-[190px]"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                    <span>Tracking...</span>
+                  </>
+                ) : (
+                  <>
+                    <Truck className="h-5 w-5" strokeWidth={2} />
+                    <span>Track Order</span>
+                  </>
+                )}
+              </button>
+            </form>
+
+            {error && (
+              <div
+                role="alert"
+                className="mt-5 flex max-w-2xl items-center gap-2.5 rounded-[12px] border border-[#F5C6DC] bg-[#F8EAF1]/65 px-4 py-3 text-sm font-medium text-[#E83E8C] sm:text-[15px]"
+              >
+                <AlertCircle className="h-5 w-5 shrink-0" />
+                <span>{error}</span>
+              </div>
+            )}
           </div>
+        </section>
 
-          {/* Horizontal Tracking Form */}
-          <form
-            onSubmit={handleSearch}
-            noValidate
-            className="track-fade-2 mx-auto mt-8 flex w-full max-w-[1130px] flex-col items-stretch gap-3.5 sm:mt-[50px] md:flex-row md:items-center lg:gap-[18px]"
-          >
-            {/* 10-Digit Phone Input */}
-            <div className="flex h-[54px] w-full shrink-0 items-center gap-3 rounded-full border border-[#F0A5CA] bg-white px-5 shadow-[0_6px_18px_rgba(236,22,140,0.05)] transition focus-within:border-[#EC168C] focus-within:shadow-[0_0_0_4px_rgba(236,22,140,0.08)] md:w-auto md:flex-1 lg:h-[58px] lg:px-6">
-              <Phone
-                className="h-5 w-5 shrink-0 text-[#EC168C]"
-                strokeWidth={2}
-              />
-              <input
-                type="tel"
-                inputMode="tel"
-                required
-                placeholder="10-digit phone number"
-                value={phone}
-                onChange={(e) => {
-                  setPhone(e.target.value);
-                  if (error) setError("");
-                }}
-                aria-label="10-digit phone number"
-                className="w-full min-w-0 bg-transparent text-[15px] text-[#202020] outline-none focus-visible:!outline-none placeholder:text-[#666666] sm:text-[16px]"
-              />
-            </div>
-
-            {/* Order Number Input (optional) */}
-            <div className="flex h-[54px] w-full shrink-0 items-center gap-3 rounded-full border border-[#F0A5CA] bg-white px-5 shadow-[0_6px_18px_rgba(236,22,140,0.05)] transition focus-within:border-[#EC168C] focus-within:shadow-[0_0_0_4px_rgba(236,22,140,0.08)] md:w-auto md:flex-1 lg:h-[58px] lg:px-6">
-              <FileText
-                className="h-5 w-5 shrink-0 text-[#EC168C]"
-                strokeWidth={2}
-              />
-              <input
-                type="text"
-                placeholder="Order number (optional)"
-                value={orderNumber}
-                onChange={(e) => {
-                  setOrderNumber(e.target.value);
-                  if (error) setError("");
-                }}
-                aria-label="Order number (optional)"
-                className="w-full min-w-0 bg-transparent text-[15px] text-[#202020] outline-none focus-visible:!outline-none placeholder:text-[#666666] sm:text-[16px]"
-              />
-            </div>
-
-            {/* Track Button */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="inline-flex h-[54px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#4CAF50] px-7 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(22,139,32,0.22)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#168B20] disabled:cursor-not-allowed disabled:opacity-65 disabled:hover:translate-y-0 md:w-[175px] lg:h-[58px] lg:w-[200px] lg:text-[16px]"
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="h-5 w-5 animate-spin lg:h-6 lg:w-6" />
-                  <span>Tracking...</span>
-                </>
-              ) : (
-                <>
-                  <Truck className="h-5 w-5 lg:h-7 lg:w-7" strokeWidth={2.1} />
-                  <span>Track</span>
-                </>
-              )}
-            </button>
-          </form>
-
-          {/* Error / Validation Alert */}
-          {error && (
-            <div
-              role="alert"
-              className="mx-auto mt-6 flex max-w-xl items-center justify-center gap-2.5 rounded-2xl border border-[#F2B5D1] bg-white px-5 py-3.5 text-center text-sm font-semibold text-[#EC168C] shadow-sm sm:text-base"
-            >
-              <AlertCircle className="h-5 w-5 shrink-0" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          {/* Tracking Results from Backend */}
+        {/* Results or Empty State Area */}
+        <section className="mx-auto max-w-[1360px] bg-white px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
           {orders && orders.length > 0 && (
-            <div className="mx-auto mt-10 max-w-5xl space-y-6">
+            <div className="space-y-6">
               {orders.map((order) => {
                 const currentIdx = STATUS_STEPS.indexOf(order.status);
                 const isCancelled = order.status === "cancelled";
@@ -557,27 +495,27 @@ export default function TrackOrderPage() {
                 return (
                   <article
                     key={order._id}
-                    className="rounded-[26px] border border-[#F2B5D1]/60 bg-white p-5 shadow-[0_10px_28px_rgba(236,22,140,0.07)] sm:p-8"
+                    className="rounded-[12px] border border-[#F2E9EE] bg-white p-5 shadow-[0_8px_25px_rgba(236,22,140,0.05)] sm:p-7"
                   >
                     {/* Order Header Row */}
-                    <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#F4EAF0] pb-5">
+                    <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#F3EBF0] pb-5">
                       <div>
                         <div className="flex flex-wrap items-center gap-2.5">
-                          <h2 className="text-xl font-extrabold text-[#171717] sm:text-2xl">
+                          <h2 className="text-xl font-bold text-[#171717] sm:text-2xl">
                             {order.orderNumber}
                           </h2>
                           <span
-                            className={`inline-flex items-center rounded-full px-3.5 py-1 text-xs font-bold ${
+                            className={`inline-flex items-center rounded-[8px] px-3 py-1 text-xs font-semibold ${
                               isCancelled
-                                ? "bg-[#FCE7F2] text-[#EC168C]"
-                                : "bg-[#EAF8DD] text-[#159B20]"
+                                ? "bg-[#FCE7F1] text-[#EC168C]"
+                                : "bg-[#EAF8DD] text-[#249E18]"
                             }`}
                           >
                             {STATUS_LABELS[order.status] || order.status}
                           </span>
                         </div>
 
-                        <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#666666] sm:text-sm">
+                        <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#737373] sm:text-sm">
                           <span className="inline-flex items-center gap-1.5">
                             <Calendar className="h-4 w-4 text-[#EC168C]" />
                             Placed on{" "}
@@ -590,7 +528,7 @@ export default function TrackOrderPage() {
 
                           {settings?.deliveryTime && !isCancelled && (
                             <span className="inline-flex items-center gap-1.5">
-                              <Truck className="h-4 w-4 text-[#159B20]" />
+                              <Truck className="h-4 w-4 text-[#43AE55]" />
                               Estimated Delivery: {settings.deliveryTime}
                             </span>
                           )}
@@ -598,24 +536,24 @@ export default function TrackOrderPage() {
                       </div>
 
                       <div className="flex flex-col items-start sm:items-end">
-                        <span className="text-xs font-medium text-[#666666]">
+                        <span className="text-xs font-medium text-[#737373]">
                           Order Total
                         </span>
-                        <span className="text-2xl font-extrabold text-[#EC168C] tabular-nums">
+                        <span className="text-2xl font-bold tabular-nums text-[#EC168C]">
                           ₹{Number(order.total || 0).toLocaleString("en-IN")}
                         </span>
                         <span className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold">
-                          <CreditCard className="h-3.5 w-3.5 text-[#159B20]" />
-                          <span className="text-[#666666]">
+                          <CreditCard className="h-3.5 w-3.5 text-[#43AE55]" />
+                          <span className="text-[#737373]">
                             {order.paymentMethod || "Online"} ·
                           </span>
                           <span
                             className={
                               order.paymentStatus === "paid"
-                                ? "text-[#159B20]"
+                                ? "text-[#43AE55]"
                                 : order.paymentStatus === "failed"
-                                ? "text-[#EC168C]"
-                                : "text-[#B99A28]"
+                                ? "text-[#E83E8C]"
+                                : "text-[#737373]"
                             }
                           >
                             {(order.paymentStatus || "pending").toUpperCase()}
@@ -624,435 +562,401 @@ export default function TrackOrderPage() {
                       </div>
                     </div>
 
-                    {/* Tracking Timeline */}
-                    {!isCancelled ? (
-                      <div className="py-6">
-                        {/* Desktop Horizontal Timeline */}
-                        <div className="hidden md:flex md:items-start md:justify-between">
-                          {STATUS_STEPS.map((step, idx) => {
-                            const isCompleted = idx < currentIdx || (order.status === "delivered" && idx === currentIdx);
-                            const isActive = idx === currentIdx && order.status !== "delivered";
-                            const historyMatch = (order.statusHistory || []).find(
-                              (h) => h.status === step
-                            );
+                    {/* Body Grid: Vertical Progress Timeline + Order Info */}
+                    <div className="grid grid-cols-1 gap-8 pt-6 lg:grid-cols-[0.9fr_1.4fr]">
+                      {/* Left: Clean Vertical Order Progress Timeline */}
+                      <div className="rounded-[12px] border border-[#EAEAEA] bg-white p-5">
+                        <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-[#171717]">
+                          Order Progress
+                        </h3>
 
-                            return (
-                              <div
-                                key={step}
-                                className="flex flex-1 flex-col items-center text-center"
-                              >
-                                <div className="flex w-full items-center">
-                                  {idx !== 0 && (
-                                    <div
-                                      className={`h-[3px] flex-1 transition-colors ${
-                                        idx <= currentIdx
-                                          ? "bg-[#159B20]"
-                                          : "bg-[#D9D9D9]"
+                        {!isCancelled ? (
+                          <div className="relative space-y-5">
+                            {STATUS_STEPS.map((step, idx) => {
+                              const isCompleted =
+                                idx < currentIdx ||
+                                (order.status === "delivered" &&
+                                  idx === currentIdx);
+                              const isActive =
+                                idx === currentIdx &&
+                                order.status !== "delivered";
+                              const historyMatch = (
+                                order.statusHistory || []
+                              ).find((h) => h.status === step);
+                              const isLast = idx === STATUS_STEPS.length - 1;
+
+                              return (
+                                <div
+                                  key={step}
+                                  className="relative flex items-start gap-3.5"
+                                >
+                                  {!isLast && (
+                                    <span
+                                      aria-hidden="true"
+                                      className={`absolute left-[15px] top-8 h-[calc(100%-8px)] w-[2px] ${
+                                        idx < currentIdx
+                                          ? "bg-[#43AE55]"
+                                          : "bg-[#EAEAEA]"
                                       }`}
                                     />
                                   )}
 
                                   <span
-                                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold transition ${
+                                    className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                                       isCompleted
-                                        ? "bg-[#159B20] text-white shadow-sm"
+                                        ? "bg-[#43AE55] text-white"
                                         : isActive
-                                        ? "bg-[#EC168C] text-white ring-4 ring-[#FCE7F2]"
-                                        : "bg-[#D9D9D9] text-white"
+                                        ? "border-2 border-[#EC168C] bg-[#FCE7F1] text-[#EC168C]"
+                                        : "bg-[#EAEAEA] text-[#737373]"
                                     }`}
                                   >
                                     {isCompleted ? (
-                                      <Check className="h-5 w-5" strokeWidth={2.5} />
+                                      <Check className="h-4 w-4" strokeWidth={2.5} />
                                     ) : (
                                       idx + 1
                                     )}
                                   </span>
 
-                                  {idx !== STATUS_STEPS.length - 1 && (
-                                    <div
-                                      className={`h-[3px] flex-1 transition-colors ${
-                                        idx < currentIdx
-                                          ? "bg-[#159B20]"
-                                          : "bg-[#D9D9D9]"
+                                  <div className="pt-0.5">
+                                    <p
+                                      className={`text-sm font-semibold ${
+                                        isCompleted || isActive
+                                          ? "text-[#171717]"
+                                          : "text-[#737373]"
                                       }`}
-                                    />
-                                  )}
-                                </div>
-
-                                <span
-                                  className={`mt-2.5 text-xs font-bold ${
-                                    isActive
-                                      ? "text-[#EC168C]"
-                                      : isCompleted
-                                      ? "text-[#159B20]"
-                                      : "text-[#777777]"
-                                  }`}
-                                >
-                                  {STATUS_LABELS[step]}
-                                </span>
-
-                                {historyMatch?.at && (
-                                  <span className="mt-0.5 text-[11px] text-[#888888]">
-                                    {new Date(historyMatch.at).toLocaleDateString(
-                                      "en-IN",
-                                      { day: "numeric", month: "short" }
+                                    >
+                                      {STATUS_LABELS[step]}
+                                    </p>
+                                    {historyMatch?.at && (
+                                      <p className="mt-0.5 text-xs text-[#737373]">
+                                        {new Date(historyMatch.at).toLocaleDateString(
+                                          "en-IN",
+                                          {
+                                            day: "numeric",
+                                            month: "short",
+                                            year: "numeric",
+                                          }
+                                        )}
+                                      </p>
                                     )}
-                                  </span>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
-
-                        {/* Mobile Vertical Timeline */}
-                        <div className="space-y-4 md:hidden">
-                          {STATUS_STEPS.map((step, idx) => {
-                            const isCompleted =
-                              idx < currentIdx ||
-                              (order.status === "delivered" && idx === currentIdx);
-                            const isActive =
-                              idx === currentIdx && order.status !== "delivered";
-                            return (
-                              <div key={step} className="flex items-center gap-3.5">
-                                <span
-                                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                                    isCompleted
-                                      ? "bg-[#159B20] text-white"
-                                      : isActive
-                                      ? "bg-[#EC168C] text-white ring-4 ring-[#FCE7F2]"
-                                      : "bg-[#D9D9D9] text-white"
-                                  }`}
-                                >
-                                  {isCompleted ? (
-                                    <Check className="h-4 w-4" strokeWidth={2.5} />
-                                  ) : (
-                                    idx + 1
-                                  )}
-                                </span>
-                                <span
-                                  className={`text-sm font-bold ${
-                                    isActive
-                                      ? "text-[#EC168C]"
-                                      : isCompleted
-                                      ? "text-[#159B20]"
-                                      : "text-[#777777]"
-                                  }`}
-                                >
-                                  {STATUS_LABELS[step]}
-                                </span>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="my-5 rounded-2xl border border-[#F2B5D1] bg-[#FCE7F2]/50 p-4">
-                        <p className="text-sm font-bold text-[#EC168C]">
-                          This order was cancelled.
-                        </p>
-                        {order.cancellation?.reason && (
-                          <p className="mt-1 text-sm text-[#171717]">
-                            <span className="font-semibold">Reason:</span>{" "}
-                            {order.cancellation.reason}
-                          </p>
-                        )}
-                        {order.cancellation?.cancelledAt && (
-                          <p className="mt-1 text-xs text-[#666666]">
-                            Cancelled on{" "}
-                            {new Date(
-                              order.cancellation.cancelledAt
-                            ).toLocaleDateString("en-IN", {
-                              day: "numeric",
-                              month: "short",
-                              year: "numeric",
-                            })}
-                          </p>
-                        )}
-                      </div>
-                    )}
-
-                    {/* Refund Banner (if refunded) */}
-                    {order.refund?.status === "refunded" && (
-                      <div className="mb-5 rounded-2xl border border-[#B8E59D] bg-[#EAF8DD]/70 p-4">
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#159B20]">
-                          Refund Initiated
-                        </p>
-                        <p className="mt-1 text-sm font-bold text-[#171717]">
-                          ₹{order.refund.amount} refund initiated
-                        </p>
-                        {order.refund.method && (
-                          <p className="mt-0.5 text-xs text-[#555555]">
-                            Method: {order.refund.method}
-                          </p>
-                        )}
-                        {order.refund.method === "Razorpay" && (
-                          <p className="mt-1 text-xs text-[#666666]">
-                            Refunds to your original payment method usually reflect
-                            within 5–7 business days.
-                          </p>
-                        )}
-                      </div>
-                    )}
-
-                    {/* Courier Tracking Box */}
-                    {(order.tracking?.courier || order.tracking?.trackingNumber) && (
-                      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#F2B5D1]/60 bg-[#FFF9FC] p-4">
-                        <div className="space-y-1 text-sm">
-                          <p className="text-xs font-bold uppercase tracking-wider text-[#EC168C]">
-                            Shipment Tracking
-                          </p>
-                          {order.tracking.courier && (
-                            <p className="text-[#171717]">
-                              <span className="font-semibold">Courier:</span>{" "}
-                              {order.tracking.courier}
-                            </p>
-                          )}
-                          {order.tracking.trackingNumber && (
-                            <p className="text-[#171717]">
-                              <span className="font-semibold">Tracking No:</span>{" "}
-                              {order.tracking.trackingNumber}
-                            </p>
-                          )}
-                        </div>
-                        {order.tracking.trackingUrl && (
-                          <a
-                            href={order.tracking.trackingUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#159B20] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#117D1A]"
-                          >
-                            <span>Track Shipment</span>
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        )}
-                      </div>
-                    )}
-
-                    {/* Product Details & Shipping Address Grid */}
-                    <div className="grid grid-cols-1 gap-6 border-t border-[#F4EAF0] pt-5 md:grid-cols-[1.4fr_1fr]">
-                      {/* Product Items */}
-                      <div>
-                        <h3 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#171717]">
-                          <Package className="h-4 w-4 text-[#EC168C]" />
-                          <span>Order Items</span>
-                        </h3>
-                        <div className="space-y-3">
-                          {(order.items || []).map((item, i) => {
-                            const pid = item.product ? String(item.product) : "";
-                            const reviewKey = `${order._id}:${pid}`;
-                            const alreadyReviewed = Boolean(reviewedMap[reviewKey]);
-                            const isFormOpen =
-                              activeReviewTarget?.orderId === order._id &&
-                              activeReviewTarget?.productId === pid;
-                            const canReview =
-                              order.status === "delivered" && Boolean(pid);
-
-                            return (
-                              <div
-                                key={i}
-                                className="rounded-2xl border border-[#F3EBF0] bg-[#FFFCFD] p-3"
-                              >
-                                <div className="flex items-center justify-between gap-3">
-                                  <div className="flex min-w-0 items-center gap-3">
-                                    <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#FCE7F2]/60 p-1">
-                                      {item.image ? (
-                                        <Image
-                                          src={item.image}
-                                          alt={item.name}
-                                          fill
-                                          sizes="56px"
-                                          className="object-contain p-1"
-                                        />
-                                      ) : (
-                                        <LeafIcon className="h-6 w-6 text-[#159B20]/40" />
-                                      )}
-                                    </div>
-                                    <div className="min-w-0">
-                                      <p className="truncate text-sm font-bold text-[#171717]">
-                                        {item.name}
-                                      </p>
-                                      <p className="text-xs text-[#666666]">
-                                        Qty: {item.quantity}
-                                        {item.unit ? ` · ${item.unit}` : ""}
-                                      </p>
-
-                                      {canReview && (
-                                        <div className="mt-1.5">
-                                          {alreadyReviewed ? (
-                                            <span className="inline-flex items-center gap-1 rounded-full bg-[#EAF8DD] px-2.5 py-0.5 text-[11px] font-semibold text-[#159B20]">
-                                              <Check className="h-3 w-3" strokeWidth={2.5} />
-                                              <span>Reviewed</span>
-                                            </span>
-                                          ) : (
-                                            <button
-                                              type="button"
-                                              onClick={() => {
-                                                setReviewFeedback({ type: "", text: "" });
-                                                setReviewRating(5);
-                                                setReviewMessage("");
-                                                setReviewImage(null);
-                                                setActiveReviewTarget(
-                                                  isFormOpen
-                                                    ? null
-                                                    : {
-                                                        orderId: order._id,
-                                                        productId: pid,
-                                                        productName: item.name,
-                                                      }
-                                                );
-                                              }}
-                                              className="inline-flex items-center gap-1 rounded-full border border-[#159B20]/40 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#159B20] transition hover:bg-[#EAF8DD]"
-                                            >
-                                              <Star className="h-3 w-3 fill-[#F4B400] text-[#F4B400]" />
-                                              <span>{isFormOpen ? "Cancel" : "Write Review"}</span>
-                                            </button>
-                                          )}
-                                        </div>
-                                      )}
-                                    </div>
                                   </div>
-                                  <span className="shrink-0 text-sm font-extrabold text-[#159B20] tabular-nums">
-                                    ₹{(item.price * item.quantity).toLocaleString("en-IN")}
-                                  </span>
                                 </div>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <div className="rounded-[12px] border border-[#F5C6DC] bg-[#F8EAF1]/65 p-4">
+                            <p className="text-sm font-bold text-[#E83E8C]">
+                              This order was cancelled.
+                            </p>
+                            {order.cancellation?.reason && (
+                              <p className="mt-1 text-sm text-[#171717]">
+                                <span className="font-semibold">Reason:</span>{" "}
+                                {order.cancellation.reason}
+                              </p>
+                            )}
+                            {order.cancellation?.cancelledAt && (
+                              <p className="mt-1 text-xs text-[#737373]">
+                                Cancelled on{" "}
+                                {new Date(
+                                  order.cancellation.cancelledAt
+                                ).toLocaleDateString("en-IN", {
+                                  day: "numeric",
+                                  month: "short",
+                                  year: "numeric",
+                                })}
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </div>
 
-                                {isFormOpen && (
-                                  <form
-                                    onSubmit={handleSubmitOrderReview}
-                                    className="mt-3 space-y-3 border-t border-[#F2E9EE] pt-3"
-                                  >
-                                    <div className="flex flex-wrap items-center justify-between gap-2">
-                                      <span className="text-xs font-semibold text-[#171717]">
-                                        Rate {item.name}:
-                                      </span>
-                                      <div className="flex items-center gap-1">
-                                        {[1, 2, 3, 4, 5].map((star) => (
-                                          <button
-                                            key={star}
-                                            type="button"
-                                            onClick={() => setReviewRating(star)}
-                                            aria-label={`Rate ${star} stars`}
-                                            className="p-0.5 transition hover:scale-110"
-                                          >
-                                            <Star
-                                              className={`h-5 w-5 ${
-                                                star <= reviewRating
-                                                  ? "fill-[#F4B400] text-[#F4B400]"
-                                                  : "text-[#D6D6D6]"
-                                              }`}
-                                            />
-                                          </button>
-                                        ))}
-                                      </div>
-                                    </div>
+                      {/* Right: Refund, Shipment, Order Items & Shipping Address */}
+                      <div className="space-y-5">
+                        {order.refund?.status === "refunded" && (
+                          <div className="rounded-[12px] border border-[#B8E59D] bg-[#EAF8DD]/70 p-4">
+                            <p className="text-xs font-bold uppercase tracking-wider text-[#43AE55]">
+                              Refund Initiated
+                            </p>
+                            <p className="mt-1 text-sm font-bold text-[#171717]">
+                              ₹{order.refund.amount} refund initiated
+                            </p>
+                            {order.refund.method && (
+                              <p className="mt-0.5 text-xs text-[#737373]">
+                                Method: {order.refund.method}
+                              </p>
+                            )}
+                            {order.refund.method === "Razorpay" && (
+                              <p className="mt-1 text-xs text-[#737373]">
+                                Refunds to your original payment method usually
+                                reflect within 5–7 business days.
+                              </p>
+                            )}
+                          </div>
+                        )}
 
-                                    <textarea
-                                      rows={3}
-                                      required
-                                      placeholder="Share your experience with this product..."
-                                      value={reviewMessage}
-                                      onChange={(e) => setReviewMessage(e.target.value)}
-                                      className="w-full rounded-xl border border-[#F0A5CA]/70 bg-white px-3 py-2 text-xs text-[#171717] outline-none focus:border-[#EC168C] sm:text-sm"
-                                    />
+                        {(order.tracking?.courier ||
+                          order.tracking?.trackingNumber) && (
+                          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[12px] border border-[#EAEAEA] bg-white p-4">
+                            <div className="space-y-1 text-sm">
+                              <p className="text-xs font-bold uppercase tracking-wider text-[#43AE55]">
+                                Shipment Tracking
+                              </p>
+                              {order.tracking.courier && (
+                                <p className="text-[#171717]">
+                                  <span className="font-semibold">Courier:</span>{" "}
+                                  {order.tracking.courier}
+                                </p>
+                              )}
+                              {order.tracking.trackingNumber && (
+                                <p className="text-[#171717]">
+                                  <span className="font-semibold">Tracking No:</span>{" "}
+                                  {order.tracking.trackingNumber}
+                                </p>
+                              )}
+                            </div>
+                            {order.tracking.trackingUrl && (
+                              <a
+                                href={order.tracking.trackingUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-[12px] bg-[#43AE55] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#369A48]"
+                              >
+                                <span>Track Shipment</span>
+                                <ExternalLink className="h-3.5 w-3.5" />
+                              </a>
+                            )}
+                          </div>
+                        )}
 
-                                    <div className="flex flex-wrap items-center justify-between gap-2">
-                                      <div className="flex items-center gap-2">
-                                        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-white px-3 py-1.5 text-xs font-semibold text-[#555555] hover:border-[#EC168C] hover:text-[#EC168C]">
-                                          <Camera className="h-3.5 w-3.5" />
-                                          <span>
-                                            {reviewUploading ? "Uploading..." : "Add Photo"}
-                                          </span>
-                                          <input
-                                            type="file"
-                                            accept="image/*"
-                                            onChange={handleReviewImageUpload}
-                                            disabled={reviewUploading}
-                                            className="hidden"
+                        {/* Order Items */}
+                        <div className="rounded-[12px] border border-[#F2E9EE] bg-white p-5">
+                          <h3 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#171717]">
+                            <Package className="h-4 w-4 text-[#EC168C]" />
+                            <span>Order Items</span>
+                          </h3>
+                          <div className="space-y-3">
+                            {(order.items || []).map((item, i) => {
+                              const pid = item.product ? String(item.product) : "";
+                              const reviewKey = `${order._id}:${pid}`;
+                              const alreadyReviewed = Boolean(
+                                reviewedMap[reviewKey]
+                              );
+                              const isFormOpen =
+                                activeReviewTarget?.orderId === order._id &&
+                                activeReviewTarget?.productId === pid;
+                              const canReview =
+                                order.status === "delivered" && Boolean(pid);
+
+                              return (
+                                <div
+                                  key={i}
+                                  className="rounded-[12px] border border-[#EAEAEA] bg-white p-3"
+                                >
+                                  <div className="flex items-center justify-between gap-3">
+                                    <div className="flex min-w-0 items-center gap-3">
+                                      <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#EAEAEA] bg-white p-1">
+                                        {item.image ? (
+                                          <Image
+                                            src={item.image}
+                                            alt={item.name}
+                                            fill
+                                            sizes="56px"
+                                            className="object-contain p-1"
                                           />
-                                        </label>
+                                        ) : (
+                                          <LeafIcon className="h-6 w-6 text-[#43AE55]/40" />
+                                        )}
+                                      </div>
+                                      <div className="min-w-0">
+                                        <p className="truncate text-sm font-semibold text-[#171717]">
+                                          {item.name}
+                                        </p>
+                                        <p className="text-xs text-[#737373]">
+                                          Qty: {item.quantity}
+                                          {item.unit ? ` · ${item.unit}` : ""}
+                                        </p>
 
-                                        {reviewImage?.url && (
-                                          <div className="relative h-9 w-9 overflow-hidden rounded-lg border border-[#F2B5D1]">
-                                            <Image
-                                              src={reviewImage.url}
-                                              alt="Review attachment"
-                                              fill
-                                              sizes="36px"
-                                              className="object-cover"
-                                            />
-                                            <button
-                                              type="button"
-                                              onClick={() => setReviewImage(null)}
-                                              aria-label="Remove photo"
-                                              className="absolute right-0 top-0 rounded-bl bg-black/60 p-0.5 text-white"
-                                            >
-                                              <X className="h-2.5 w-2.5" />
-                                            </button>
+                                        {canReview && (
+                                          <div className="mt-1.5">
+                                            {alreadyReviewed ? (
+                                              <span className="inline-flex items-center gap-1 rounded-[8px] bg-[#EAF8DD] px-2.5 py-0.5 text-[11px] font-semibold text-[#43AE55]">
+                                                <Check className="h-3 w-3" strokeWidth={2.5} />
+                                                <span>Reviewed</span>
+                                              </span>
+                                            ) : (
+                                              <button
+                                                type="button"
+                                                onClick={() => {
+                                                  setReviewFeedback({ type: "", text: "" });
+                                                  setReviewRating(5);
+                                                  setReviewMessage("");
+                                                  setReviewImage(null);
+                                                  setActiveReviewTarget(
+                                                    isFormOpen
+                                                      ? null
+                                                      : {
+                                                          orderId: order._id,
+                                                          productId: pid,
+                                                          productName: item.name,
+                                                        }
+                                                  );
+                                                }}
+                                                className="inline-flex items-center gap-1 rounded-[8px] border border-[#43AE55]/50 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#43AE55] transition hover:bg-[#EAF8DD]"
+                                              >
+                                                <Star className="h-3 w-3 fill-[#F4B400] text-[#F4B400]" />
+                                                <span>
+                                                  {isFormOpen ? "Cancel" : "Write Review"}
+                                                </span>
+                                              </button>
+                                            )}
                                           </div>
                                         )}
                                       </div>
-
-                                      <button
-                                        type="submit"
-                                        disabled={reviewSubmitting || reviewUploading}
-                                        className="rounded-full bg-[#159B20] px-4 py-1.5 text-xs font-bold text-white transition hover:bg-[#117D1A] disabled:opacity-60"
-                                      >
-                                        {reviewSubmitting ? "Submitting..." : "Submit Review"}
-                                      </button>
                                     </div>
+                                    <span className="shrink-0 text-sm font-bold tabular-nums text-[#43AE55]">
+                                      ₹{(item.price * item.quantity).toLocaleString("en-IN")}
+                                    </span>
+                                  </div>
 
-                                    {reviewFeedback.text && (
-                                      <p
-                                        className={`text-xs font-medium ${
-                                          reviewFeedback.type === "error"
-                                            ? "text-[#EC168C]"
-                                            : "text-[#159B20]"
-                                        }`}
-                                      >
-                                        {reviewFeedback.text}
-                                      </p>
-                                    )}
-                                  </form>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
+                                  {isFormOpen && (
+                                    <form
+                                      onSubmit={handleSubmitOrderReview}
+                                      className="mt-3 space-y-3 border-t border-[#EAEAEA] pt-3"
+                                    >
+                                      <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <span className="text-xs font-semibold text-[#171717]">
+                                          Rate {item.name}:
+                                        </span>
+                                        <div className="flex items-center gap-1">
+                                          {[1, 2, 3, 4, 5].map((star) => (
+                                            <button
+                                              key={star}
+                                              type="button"
+                                              onClick={() => setReviewRating(star)}
+                                              aria-label={`Rate ${star} stars`}
+                                              className="p-0.5 transition hover:scale-110"
+                                            >
+                                              <Star
+                                                className={`h-5 w-5 ${
+                                                  star <= reviewRating
+                                                    ? "fill-[#F4B400] text-[#F4B400]"
+                                                    : "text-[#D6D6D6]"
+                                                }`}
+                                              />
+                                            </button>
+                                          ))}
+                                        </div>
+                                      </div>
 
-                        {reviewFeedback.text && !activeReviewTarget && (
-                          <p
-                            className={`mt-2.5 text-xs font-semibold ${
-                              reviewFeedback.type === "error"
-                                ? "text-[#EC168C]"
-                                : "text-[#159B20]"
-                            }`}
-                          >
-                            {reviewFeedback.text}
-                          </p>
-                        )}
-                      </div>
+                                      <textarea
+                                        rows={3}
+                                        required
+                                        placeholder="Share your experience with this product..."
+                                        value={reviewMessage}
+                                        onChange={(e) => setReviewMessage(e.target.value)}
+                                        className="w-full rounded-[12px] border border-[#EAEAEA] bg-white px-3 py-2 text-xs text-[#171717] outline-none focus-visible:!outline-none focus:border-[#43AE55] focus:ring-2 focus:ring-[#43AE55]/15 sm:text-sm"
+                                      />
 
-                      {/* Shipping Address */}
-                      <div className="rounded-2xl border border-[#F3EBF0] bg-[#FFFCFD] p-4">
-                        <h3 className="mb-2.5 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#171717]">
-                          <MapPin className="h-4 w-4 text-[#EC168C]" />
-                          <span>Shipping Address</span>
-                        </h3>
-                        <div className="space-y-1 text-sm text-[#555555]">
-                          <p className="font-bold text-[#171717]">
-                            {order.customer?.name}
-                          </p>
-                          <p>{order.customer?.address}</p>
-                          <p>
-                            {order.customer?.city}
-                            {order.customer?.state ? `, ${order.customer.state}` : ""}{" "}
-                            {order.customer?.pincode ? `- ${order.customer.pincode}` : ""}
-                          </p>
-                          {order.customer?.phone && (
-                            <p className="pt-1 text-xs font-semibold text-[#171717]">
-                              Phone: {order.customer.phone}
+                                      <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <div className="flex items-center gap-2">
+                                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border border-[#EAEAEA] bg-white px-3 py-1.5 text-xs font-semibold text-[#737373] hover:border-[#43AE55] hover:text-[#43AE55]">
+                                            <Camera className="h-3.5 w-3.5" />
+                                            <span>
+                                              {reviewUploading ? "Uploading..." : "Add Photo"}
+                                            </span>
+                                            <input
+                                              type="file"
+                                              accept="image/*"
+                                              onChange={handleReviewImageUpload}
+                                              disabled={reviewUploading}
+                                              className="hidden"
+                                            />
+                                          </label>
+
+                                          {reviewImage?.url && (
+                                            <div className="relative h-9 w-9 overflow-hidden rounded-[8px] border border-[#EAEAEA]">
+                                              <Image
+                                                src={reviewImage.url}
+                                                alt="Review attachment"
+                                                fill
+                                                sizes="36px"
+                                                className="object-cover"
+                                              />
+                                              <button
+                                                type="button"
+                                                onClick={() => setReviewImage(null)}
+                                                aria-label="Remove photo"
+                                                className="absolute right-0 top-0 rounded-bl bg-black/60 p-0.5 text-white"
+                                              >
+                                                <X className="h-2.5 w-2.5" />
+                                              </button>
+                                            </div>
+                                          )}
+                                        </div>
+
+                                        <button
+                                          type="submit"
+                                          disabled={reviewSubmitting || reviewUploading}
+                                          className="rounded-[12px] bg-[#43AE55] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#369A48] disabled:opacity-60"
+                                        >
+                                          {reviewSubmitting ? "Submitting..." : "Submit Review"}
+                                        </button>
+                                      </div>
+
+                                      {reviewFeedback.text && (
+                                        <p
+                                          className={`text-xs font-medium ${
+                                            reviewFeedback.type === "error"
+                                              ? "text-[#E83E8C]"
+                                              : "text-[#43AE55]"
+                                          }`}
+                                        >
+                                          {reviewFeedback.text}
+                                        </p>
+                                      )}
+                                    </form>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+
+                          {reviewFeedback.text && !activeReviewTarget && (
+                            <p
+                              className={`mt-2.5 text-xs font-semibold ${
+                                reviewFeedback.type === "error"
+                                  ? "text-[#E83E8C]"
+                                  : "text-[#43AE55]"
+                              }`}
+                            >
+                              {reviewFeedback.text}
                             </p>
                           )}
+                        </div>
+
+                        {/* Shipping Address */}
+                        <div className="rounded-[12px] border border-[#F2E9EE] bg-white p-5">
+                          <h3 className="mb-2.5 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#171717]">
+                            <MapPin className="h-4 w-4 text-[#EC168C]" />
+                            <span>Shipping Address</span>
+                          </h3>
+                          <div className="space-y-1 text-sm text-[#737373]">
+                            <p className="font-semibold text-[#171717]">
+                              {order.customer?.name}
+                            </p>
+                            <p>{order.customer?.address}</p>
+                            <p>
+                              {order.customer?.city}
+                              {order.customer?.state ? `, ${order.customer.state}` : ""}{" "}
+                              {order.customer?.pincode ? `- ${order.customer.pincode}` : ""}
+                            </p>
+                            {order.customer?.phone && (
+                              <p className="pt-1 text-xs font-semibold text-[#171717]">
+                                Phone: {order.customer.phone}
+                              </p>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1062,16 +966,16 @@ export default function TrackOrderPage() {
             </div>
           )}
 
-          {/* Empty State Illustration (shown before search or when no orders exist) */}
+          {/* Empty State Illustration */}
           {(!orders || orders.length === 0) && (
-            <div className="mt-10 flex flex-col items-center text-center sm:mt-[55px]">
+            <div className="mt-6 flex flex-col items-center py-6 text-center">
               <ParcelIllustration />
-              <p className="mt-3 text-base font-medium text-[#666666] sm:mt-4 sm:text-[18px]">
+              <p className="mt-3 text-base font-medium text-[#737373] sm:mt-4 sm:text-[18px]">
                 Your order history will appear here.
               </p>
             </div>
           )}
-        </div>
+        </section>
       </main>
 
       <Footer settings={settings} />

@@ -30,15 +30,11 @@ export default function ProductDetailActions({ product }) {
 
   const activeVariant = variants[selectedVariantIdx] || null;
 
-  const activePrice = Number(
-    activeVariant?.price ?? product?.price ?? 0
-  );
+  const activePrice = Number(activeVariant?.price ?? product?.price ?? 0);
   const activeCompareAt = Number(
     activeVariant?.compareAtPrice ?? product?.compareAtPrice ?? 0
   );
-  const activeStock = Number(
-    activeVariant?.stock ?? product?.stock ?? 0
-  );
+  const activeStock = Number(activeVariant?.stock ?? product?.stock ?? 0);
   const activeUnit =
     activeVariant?.label ||
     activeVariant?.size ||
@@ -52,7 +48,6 @@ export default function ProductDetailActions({ product }) {
     ? Math.round(((activeCompareAt - activePrice) / activeCompareAt) * 100)
     : 0;
 
-  // Clamp quantity if variant stock changes
   useEffect(() => {
     if (activeStock > 0 && qty > activeStock) {
       setQty(activeStock);
@@ -86,35 +81,38 @@ export default function ProductDetailActions({ product }) {
   return (
     <div className="space-y-5">
       {/* Price Row */}
-      <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
-        <span className="text-[24px] font-bold leading-none tabular-nums text-[#168B20] sm:text-[28px] lg:text-[32px]">
+      <div className="flex flex-wrap items-baseline gap-3 sm:gap-4">
+        <span className="text-[26px] font-bold leading-none tabular-nums text-[#249E18] sm:text-[30px] lg:text-[32px]">
           ₹{activePrice.toLocaleString("en-IN")}
         </span>
 
         {hasDiscount && (
-          <span className="text-base font-medium tabular-nums text-[#666666] line-through sm:text-[18px]">
+          <span className="text-[16px] font-normal tabular-nums text-[#777777] line-through sm:text-[18px]">
             ₹{activeCompareAt.toLocaleString("en-IN")}
           </span>
         )}
 
         {hasDiscount && discountPercent > 0 && (
-          <span className="inline-flex items-center rounded-full bg-[#FCE8F1] px-3.5 py-1 text-xs font-semibold text-[#EC168C] sm:text-[13px]">
+          <span className="inline-flex items-center rounded-[8px] bg-[#FCE5F0] px-3 py-1 text-xs font-bold text-[#EC168C] sm:text-[13px]">
             {discountPercent}% OFF
           </span>
         )}
       </div>
 
-      {/* Size / Variant Selector (compact on mobile, preserved on tablet/desktop) */}
+      {/* Size / Variant Selector */}
       {(variants.length > 0 || activeUnit) && (
         <div>
-          <p className="mb-1.5 text-sm font-bold text-[#171717] sm:mb-2.5 sm:text-base">
+          <p className="mb-2 text-sm font-semibold text-[#171717] sm:text-base">
             Size:
           </p>
-          <div className="flex flex-wrap gap-2 sm:gap-3">
+          <div className="flex flex-wrap gap-2.5">
             {variants.length > 0 ? (
               variants.map((variant, idx) => {
                 const label =
-                  variant.label || variant.size || variant.name || `Option ${idx + 1}`;
+                  variant.label ||
+                  variant.size ||
+                  variant.name ||
+                  `Option ${idx + 1}`;
                 const isActive = idx === selectedVariantIdx;
                 return (
                   <button
@@ -122,10 +120,10 @@ export default function ProductDetailActions({ product }) {
                     type="button"
                     onClick={() => setSelectedVariantIdx(idx)}
                     aria-pressed={isActive}
-                    className={`h-9 min-w-[74px] rounded-full px-3.5 text-sm transition sm:h-12 sm:min-w-[120px] sm:px-5 sm:text-[17px] ${
+                    className={`h-11 min-w-[82px] rounded-[12px] px-4 text-sm transition sm:h-12 sm:min-w-[106px] sm:px-5 sm:text-[15px] ${
                       isActive
-                        ? "border-2 border-[#249E18] bg-[#EAF8DD] font-extrabold text-[#249E18]"
-                        : "border border-[#E5E5E5] bg-white font-semibold text-[#171717] hover:border-[#249E18]/60"
+                        ? "border-[1.5px] border-[#43AE55] bg-[#EAF8DD]/65 font-semibold text-[#43AE55]"
+                        : "border border-[#EAEAEA] bg-white font-medium text-[#171717] hover:border-[#43AE55]"
                     }`}
                   >
                     {label}
@@ -133,7 +131,7 @@ export default function ProductDetailActions({ product }) {
                 );
               })
             ) : (
-              <span className="inline-flex h-9 min-w-[74px] items-center justify-center rounded-full border-2 border-[#249E18] bg-[#EAF8DD] px-4 text-sm font-extrabold text-[#249E18] sm:h-12 sm:min-w-[120px] sm:px-6 sm:text-[17px]">
+              <span className="inline-flex h-11 min-w-[82px] items-center justify-center rounded-[12px] border-[1.5px] border-[#43AE55] bg-[#EAF8DD]/65 px-4 text-sm font-semibold text-[#43AE55] sm:h-12 sm:min-w-[106px] sm:px-5 sm:text-[15px]">
                 {activeUnit}
               </span>
             )}
@@ -143,21 +141,21 @@ export default function ProductDetailActions({ product }) {
 
       {/* Quantity Selector */}
       <div className="flex flex-wrap items-center gap-4">
-        <span className="text-sm font-bold text-[#171717] sm:text-base">
+        <span className="text-sm font-semibold text-[#171717] sm:text-base">
           Quantity:
         </span>
-        <div className="inline-flex h-12 w-[160px] items-center justify-between rounded-full border border-[#E5E5E5] bg-white px-2">
+        <div className="inline-flex h-11 w-[150px] items-center justify-between rounded-[12px] border border-[#E5E5E5] bg-white px-2">
           <button
             type="button"
             onClick={() => setQty((q) => Math.max(1, q - 1))}
             disabled={qty <= 1 || outOfStock}
             aria-label="Decrease quantity"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[#171717] transition hover:bg-[#FCE5F0] hover:text-[#EC168C] disabled:cursor-not-allowed disabled:opacity-35"
+            className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#171717] transition hover:bg-[#FCE7F1] hover:text-[#EC168C] disabled:cursor-not-allowed disabled:opacity-35"
           >
             <Minus className="h-4 w-4" strokeWidth={2.2} />
           </button>
 
-          <span className="text-base font-bold tabular-nums text-[#171717]">
+          <span className="text-base font-semibold tabular-nums text-[#171717]">
             {qty}
           </span>
 
@@ -170,22 +168,22 @@ export default function ProductDetailActions({ product }) {
             }
             disabled={outOfStock || (activeStock > 0 && qty >= activeStock)}
             aria-label="Increase quantity"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[#171717] transition hover:bg-[#FCE5F0] hover:text-[#EC168C] disabled:cursor-not-allowed disabled:opacity-35"
+            className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#171717] transition hover:bg-[#FCE7F1] hover:text-[#EC168C] disabled:cursor-not-allowed disabled:opacity-35"
           >
             <Plus className="h-4 w-4" strokeWidth={2.2} />
           </button>
         </div>
       </div>
 
-      {/* Purchase Actions Row: Add to Cart + Buy Now */}
-      <div className="flex items-center gap-3 pt-1 sm:gap-[14px]">
+      {/* Purchase Actions Row: 12px Corner Radius Matching 100ml Size Selector */}
+      <div className="grid grid-cols-1 gap-3 pt-1 min-[360px]:grid-cols-2 sm:max-w-[460px] sm:gap-[16px]">
         <button
           type="button"
           onClick={handleAdd}
           disabled={outOfStock}
-          className="inline-flex h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-[#249E18] bg-white px-4 text-sm font-extrabold text-[#249E18] transition hover:bg-[#EAF8DD] disabled:cursor-not-allowed disabled:border-[#CCCCCC] disabled:text-[#999999] sm:h-[58px] sm:min-w-[195px] sm:flex-none sm:px-7 sm:text-[19px] lg:w-[220px]"
+          className="inline-flex h-[54px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-[12px] border-[1.5px] border-[#43AE55] bg-white px-5 text-[16px] font-semibold text-[#43AE55] transition-colors duration-200 hover:bg-[#43AE55] hover:text-white disabled:cursor-not-allowed disabled:border-[#EAEAEA] disabled:text-[#737373] disabled:hover:bg-white sm:h-[60px] sm:text-[17px]"
         >
-          <ShoppingCart className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" strokeWidth={2.2} />
+          <ShoppingCart className="h-5 w-5 shrink-0" strokeWidth={2} />
           <span>{outOfStock ? "Out of Stock" : added ? "Added ✓" : "Add to Cart"}</span>
         </button>
 
@@ -193,42 +191,42 @@ export default function ProductDetailActions({ product }) {
           type="button"
           onClick={handleBuyNow}
           disabled={outOfStock}
-          className="inline-flex h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#249E18] px-4 text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(36,158,24,0.26)] transition hover:-translate-y-0.5 hover:bg-[#1e8614] disabled:cursor-not-allowed disabled:bg-[#CCCCCC] disabled:shadow-none sm:h-[58px] sm:min-w-[195px] sm:flex-none sm:px-7 sm:text-[19px] lg:w-[220px]"
+          className="inline-flex h-[54px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-[12px] border-[1.5px] border-[#43AE55] bg-[#43AE55] px-5 text-[16px] font-semibold text-white transition-colors duration-200 hover:border-[#369A48] hover:bg-[#369A48] disabled:cursor-not-allowed disabled:border-[#EAEAEA] disabled:bg-[#D1D5DB] sm:h-[60px] sm:text-[17px]"
         >
-          <Zap className="h-4 w-4 shrink-0 fill-current sm:h-5 sm:w-5" />
+          <Zap className="h-5 w-5 shrink-0 fill-current" />
           <span>Buy Now</span>
         </button>
       </div>
 
-      {/* Minimal Horizontal Feature Highlights */}
-      <div className="grid grid-cols-1 gap-3 border-t border-[#F2E9EE] pt-5 sm:grid-cols-3">
+      {/* Horizontal Trust Highlights */}
+      <div className="grid grid-cols-1 gap-3 border-t border-[#F2E9EE] bg-white pt-5 sm:grid-cols-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF8DD] text-[#249E18]">
-            <Truck className="h-4 w-4" strokeWidth={2.1} />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EAF8DD] text-[#249E18]">
+            <Truck className="h-4 w-4" strokeWidth={2} />
           </span>
           <div>
-            <p className="text-xs font-bold text-[#171717]">Free Delivery</p>
-            <p className="text-[11px] text-[#777777]">On eligible orders</p>
+            <p className="text-xs font-semibold text-[#171717]">Free Delivery</p>
+            <p className="text-[11px] text-[#737373]">On eligible orders</p>
           </div>
         </div>
 
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FCE5F0] text-[#EC168C]">
-            <ShieldCheck className="h-4 w-4" strokeWidth={2.1} />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#FCE7F1] text-[#EC168C]">
+            <ShieldCheck className="h-4 w-4" strokeWidth={2} />
           </span>
           <div>
-            <p className="text-xs font-bold text-[#171717]">Genuine Products</p>
-            <p className="text-[11px] text-[#777777]">Quality assured</p>
+            <p className="text-xs font-semibold text-[#171717]">Genuine Products</p>
+            <p className="text-[11px] text-[#737373]">Quality assured</p>
           </div>
         </div>
 
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF8DD] text-[#249E18]">
-            <RefreshCw className="h-4 w-4" strokeWidth={2.1} />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EAF8DD] text-[#249E18]">
+            <RefreshCw className="h-4 w-4" strokeWidth={2} />
           </span>
           <div>
-            <p className="text-xs font-bold text-[#171717]">Easy Returns</p>
-            <p className="text-[11px] text-[#777777]">As per return policy</p>
+            <p className="text-xs font-semibold text-[#171717]">Easy Returns</p>
+            <p className="text-[11px] text-[#737373]">As per return policy</p>
           </div>
         </div>
       </div>

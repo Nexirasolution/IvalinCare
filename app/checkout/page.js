@@ -395,7 +395,7 @@ export default function CheckoutPage() {
 
   if (placedOrder) {
     return (
-      <div className="min-h-screen bg-[#FFFAFC] text-[#171717]">
+      <div className="min-h-screen bg-white text-[#171923]">
         <CheckoutHeader storeName={storeName} completed />
 
         <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:py-16">
@@ -424,13 +424,13 @@ export default function CheckoutPage() {
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
               <Link
                 href="/track-order"
-                className="inline-flex h-12 items-center justify-center rounded-full border-2 border-[#EC168C] bg-white px-8 text-sm font-bold text-[#EC168C] transition hover:bg-[#FCE7F1]"
+                className="inline-flex h-[54px] items-center justify-center rounded-[12px] border border-[#43AE55] bg-white px-8 text-[15px] font-semibold text-[#43AE55] transition-colors duration-200 hover:bg-[#43AE55] hover:text-white"
               >
                 Track Order
               </Link>
               <Link
                 href="/products"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-[#249E18] px-8 text-sm font-bold text-white shadow-[0_8px_20px_rgba(36,158,24,0.24)] transition hover:bg-[#1e8614]"
+                className="inline-flex h-[54px] items-center justify-center rounded-[12px] border border-[#43AE55] bg-[#43AE55] px-8 text-[15px] font-semibold text-white transition-colors duration-200 hover:border-[#369A48] hover:bg-[#369A48]"
               >
                 Continue Shopping
               </Link>
@@ -444,19 +444,10 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFAFC] text-[#171717]">
+    <div className="min-h-screen bg-white text-[#171923]">
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
-      {/* Subtle pink ambient top-right accent matching reference */}
-      <div className="relative overflow-x-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-[#FCE7F1]/70 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#FCE7F1]/60 blur-3xl"
-        />
+      <div className="relative overflow-x-hidden bg-white">
 
         <CheckoutHeader storeName={storeName} />
 
@@ -474,7 +465,7 @@ export default function CheckoutPage() {
               </p>
               <Link
                 href="/products"
-                className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#EC168C] px-8 text-sm font-bold text-white shadow-[0_8px_20px_rgba(236,22,140,0.25)] transition hover:bg-[#d8127f]"
+                className="mt-6 inline-flex h-[54px] items-center justify-center gap-2 rounded-[12px] border border-[#43AE55] bg-[#43AE55] px-8 text-[15px] font-semibold text-white transition-colors duration-200 hover:border-[#369A48] hover:bg-[#369A48]"
               >
                 <span>Shop Products</span>
                 <ArrowRight className="h-4 w-4" />
@@ -569,44 +560,13 @@ export default function CheckoutPage() {
                       error={showErrorFor("city")}
                     />
 
-                    <div>
-                      <label className="mb-1.5 block text-sm font-semibold text-[#171717]">
-                        State <span className="text-[#EC168C]">*</span>
-                      </label>
-                      <div
-                        className={`relative flex h-[49px] items-center rounded-[14px] border bg-white px-3.5 transition ${
-                          showErrorFor("state")
-                            ? "border-[#EC168C] shadow-[0_0_0_3px_rgba(236,22,140,0.12)]"
-                            : "border-[#E4E4E4] focus-within:border-[#EC168C] focus-within:shadow-[0_0_0_3px_rgba(236,22,140,0.1)]"
-                        }`}
-                      >
-                        <Map
-                          className="mr-2.5 h-[18px] w-[18px] shrink-0 text-[#EC168C]"
-                          strokeWidth={1.9}
-                        />
-                        <select
-                          required
-                          value={form.state}
-                          onChange={(e) => update("state", e.target.value)}
-                          onBlur={() => markTouched("state")}
-                          aria-label="State"
-                          className="w-full appearance-none bg-transparent pr-6 text-sm text-[#171717] outline-none focus-visible:!outline-none"
-                        >
-                          <option value="">Select state</option>
-                          {INDIAN_STATES.map((s) => (
-                            <option key={s} value={s}>
-                              {s}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown className="pointer-events-none absolute right-3.5 h-4 w-4 text-[#777777]" />
-                      </div>
-                      {showErrorFor("state") && (
-                        <p className="mt-1 text-xs font-medium text-[#EC168C]">
-                          {showErrorFor("state")}
-                        </p>
-                      )}
-                    </div>
+                    <StateSelectField
+                      value={form.state}
+                      onChange={(val) => update("state", val)}
+                      onBlur={() => markTouched("state")}
+                      error={showErrorFor("state")}
+                      states={INDIAN_STATES}
+                    />
 
                     <InputField
                       label="Pincode"
@@ -695,7 +655,7 @@ export default function CheckoutPage() {
 
                           <div className="mt-2.5 flex items-center justify-between gap-2">
                             {/* Quantity Stepper */}
-                            <div className="inline-flex items-center gap-2 rounded-full border border-[#EAEAEA] bg-[#FFFAFC] px-2 py-1">
+                            <div className="inline-flex items-center gap-2 rounded-[12px] border border-[#E5E5E5] bg-white px-2 py-1">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -750,12 +710,12 @@ export default function CheckoutPage() {
                       }}
                       placeholder="Enter coupon code"
                       aria-label="Coupon code"
-                      className="h-11 min-w-0 flex-1 rounded-[14px] border border-[#E4E4E4] bg-white px-3.5 text-sm text-[#171717] outline-none focus-visible:!outline-none placeholder:text-[#999999] focus:border-[#EC168C] focus:shadow-[0_0_0_3px_rgba(236,22,140,0.08)]"
+                      className="h-[48px] min-w-0 flex-1 rounded-[12px] border border-[#E5E5E5] bg-white px-4 py-3 text-sm text-[#171717] outline-none focus-visible:!outline-none placeholder:text-[#A3A3A3] transition focus:border-[#43AE55] focus:ring-2 focus:ring-[#43AE55]/15"
                     />
                     <button
                       type="button"
                       onClick={handleApplyCoupon}
-                      className="h-11 shrink-0 rounded-full bg-[#E9F8D9] px-5 text-sm font-bold text-[#216A19] transition hover:bg-[#daf3bf]"
+                      className="h-[48px] shrink-0 rounded-[12px] border border-[#43AE55] bg-white px-5 text-sm font-semibold text-[#43AE55] transition-colors duration-200 hover:bg-[#43AE55] hover:text-white"
                     >
                       Apply
                     </button>
@@ -824,7 +784,7 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={loading || (submittedAttempt && !isShippingValid)}
-                  className="mt-5 flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#4CAF50] px-6 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(22,139,32,0.24)] transition duration-200 hover:scale-[1.01] hover:bg-[#168B20] hover:shadow-[0_10px_24px_rgba(22,139,32,0.32)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100 sm:h-[56px] sm:text-[16px]"
+                  className="mt-5 flex h-[54px] w-full items-center justify-center gap-2 rounded-[12px] border border-[#43AE55] bg-[#43AE55] px-6 text-[16px] font-semibold text-white transition-colors duration-200 hover:border-[#369A48] hover:bg-[#369A48] disabled:cursor-not-allowed disabled:border-[#EAEAEA] disabled:bg-[#D1D5DB]"
                 >
                   <Shield className="h-4 w-4 shrink-0" strokeWidth={2.2} />
                   <span>{loading ? "Processing payment..." : "Pay with Razorpay"}</span>
@@ -931,14 +891,14 @@ function InputField({
         {label} {required && <span className="text-[#EC168C]">*</span>}
       </label>
       <div
-        className={`flex h-[49px] items-center gap-2.5 rounded-[14px] border bg-white px-3.5 transition ${
+        className={`flex h-[48px] items-center gap-2.5 rounded-[12px] border bg-white px-4 transition ${
           error
-            ? "border-[#EC168C] shadow-[0_0_0_3px_rgba(236,22,140,0.12)]"
-            : "border-[#E4E4E4] focus-within:border-[#EC168C] focus-within:shadow-[0_0_0_3px_rgba(236,22,140,0.1)]"
+            ? "border-[#EC168C] ring-2 ring-[#EC168C]/15"
+            : "border-[#E5E5E5] focus-within:border-[#43AE55] focus-within:ring-2 focus-within:ring-[#43AE55]/15"
         }`}
       >
         {Icon && (
-          <Icon className="h-[18px] w-[18px] shrink-0 text-[#EC168C]" strokeWidth={1.9} />
+          <Icon className="h-[18px] w-[18px] shrink-0 text-[#43AE55]" strokeWidth={1.9} />
         )}
         <input
           required={required}
@@ -949,9 +909,114 @@ function InputField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onBlur={onBlur}
-          className="w-full min-w-0 bg-transparent text-sm text-[#171717] outline-none focus-visible:!outline-none placeholder:text-[#999999]"
+          className="w-full min-w-0 bg-transparent text-sm text-[#171717] outline-none focus-visible:!outline-none placeholder:text-[#A3A3A3]"
         />
       </div>
+      {error && <p className="mt-1 text-xs font-medium text-[#EC168C]">{error}</p>}
+    </div>
+  );
+}
+
+function StateSelectField({ value, onChange, onBlur, error, states = [] }) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function handleOutside(e) {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setOpen(false);
+        onBlur?.();
+      }
+    }
+    function handleKey(e) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        onBlur?.();
+      }
+    }
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [open, onBlur]);
+
+  return (
+    <div ref={containerRef} className="relative">
+      <label className="mb-1.5 block text-sm font-semibold text-[#171717]">
+        State <span className="text-[#EC168C]">*</span>
+      </label>
+
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label="State"
+        className={`flex h-[48px] w-full items-center justify-between gap-2.5 rounded-[12px] border bg-white px-4 text-left text-sm transition ${
+          error
+            ? "border-[#EC168C] ring-2 ring-[#EC168C]/15"
+            : open
+            ? "border-[#43AE55] ring-2 ring-[#43AE55]/15"
+            : "border-[#E5E5E5] hover:border-[#43AE55]/60"
+        }`}
+      >
+        <span className="flex min-w-0 items-center gap-2.5">
+          <Map
+            className="h-[18px] w-[18px] shrink-0 text-[#43AE55]"
+            strokeWidth={1.9}
+          />
+          <span
+            className={`truncate ${
+              value ? "text-[#171717]" : "text-[#A3A3A3]"
+            }`}
+          >
+            {value || "Select state"}
+          </span>
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 text-[#737373] transition-transform duration-200 ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      {open && (
+        <ul
+          role="listbox"
+          aria-label="Select state"
+          className="absolute left-0 top-[calc(100%+6px)] z-50 max-h-[260px] w-full overflow-y-auto rounded-[12px] border border-[#EAEAEA] bg-white p-1.5 shadow-[0_12px_30px_rgba(0,0,0,0.09)]"
+        >
+          {states.map((stateName) => {
+            const selected = value === stateName;
+            return (
+              <li key={stateName} role="option" aria-selected={selected}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onChange(stateName);
+                    setOpen(false);
+                    onBlur?.();
+                  }}
+                  className={`flex w-full items-center justify-between rounded-[8px] px-3.5 py-2.5 text-left text-sm transition-colors ${
+                    selected
+                      ? "bg-[#EAF8DD] font-semibold text-[#43AE55]"
+                      : "text-[#171717] hover:bg-[#F5F9F4] hover:text-[#43AE55]"
+                  }`}
+                >
+                  <span>{stateName}</span>
+                  {selected && (
+                    <Check className="h-4 w-4 shrink-0 text-[#43AE55]" strokeWidth={2.5} />
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
       {error && <p className="mt-1 text-xs font-medium text-[#EC168C]">{error}</p>}
     </div>
   );

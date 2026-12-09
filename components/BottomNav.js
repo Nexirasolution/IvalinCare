@@ -3,16 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, LayoutGrid, ShoppingCart, Truck } from "lucide-react";
+import { useCart } from "@/context/CartContext";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home", icon: Home },
   { href: "/categories", label: "Categories", icon: LayoutGrid },
-  { href: "/cart", label: "Cart", icon: ShoppingCart },
+  { href: "/cart", label: "Cart", icon: ShoppingCart, isCartDrawer: true },
   { href: "/track-order", label: "Track Order", icon: Truck },
 ];
 
 export default function BottomNav() {
   const pathname = usePathname();
+  const { openDrawer } = useCart();
 
   // Hide entirely on admin routes
   if (pathname?.startsWith("/admin")) return null;
@@ -26,6 +28,25 @@ export default function BottomNav() {
               ? pathname === "/"
               : pathname?.startsWith(item.href);
           const Icon = item.icon;
+
+          if (item.isCartDrawer) {
+            return (
+              <button
+                key={item.href}
+                type="button"
+                onClick={openDrawer}
+                className={`flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium transition ${
+                  isActive ? "text-forest" : "text-muted"
+                }`}
+              >
+                <Icon
+                  className="h-5 w-5"
+                  strokeWidth={isActive ? 2.4 : 2}
+                />
+                {item.label}
+              </button>
+            );
+          }
 
           return (
             <Link

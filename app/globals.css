@@ -5,6 +5,13 @@
 :root {
   --font-display: "Playfair Display", serif;
   --font-body: "Outfit", sans-serif;
+  --ivalin-green: #43AE55;
+  --ivalin-green-hover: #369A48;
+  --ivalin-green-price: #249E18;
+  --ivalin-soft-green: #EAF8DD;
+  --ivalin-pink: #EC168C;
+  --ivalin-soft-pink: #FCE7F1;
+  --ivalin-border: #F2E9EE;
 }
 
 html {

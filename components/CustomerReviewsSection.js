@@ -253,7 +253,7 @@ export default function CustomerReviewsSection({
         {/* Review Cards Vertical Stacked List */}
         <div className="mt-8 flex flex-col gap-4">
           {displayedReviews.length === 0 ? (
-            <div className="rounded-[26px] border border-[#F9DDEA] bg-white px-5 py-8 text-center shadow-[0_6px_22px_rgba(236,22,140,0.04)]">
+            <div className="rounded-[12px] border border-[#F2E9EE] bg-white px-5 py-8 text-center shadow-[0_6px_22px_rgba(236,22,140,0.04)]">
               <p className="font-body text-[14px] font-medium text-[#777777] sm:text-[15px]">
                 No verified customer reviews yet for this product.
               </p>
@@ -269,7 +269,7 @@ export default function CustomerReviewsSection({
                   style={{
                     transitionDelay: revealed ? `${idx * 90}ms` : "0ms",
                   }}
-                  className={`rounded-[26px] border border-[#F9DDEA] bg-[#FFFFFF] px-4 py-4 shadow-[0_6px_22px_rgba(236,22,140,0.04)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(236,22,140,0.09)] sm:px-[28px] sm:py-[20px] ${
+                  className={`rounded-[12px] border border-[#F2E9EE] bg-[#FFFFFF] px-4 py-4 shadow-[0_6px_22px_rgba(236,22,140,0.05)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(236,22,140,0.09)] sm:px-[28px] sm:py-[20px] ${
                     revealed
                       ? "translate-y-0 opacity-100"
                       : "translate-y-5 opacity-0"
@@ -366,7 +366,7 @@ export default function CustomerReviewsSection({
           <div className="mt-8 flex justify-center">
             <Link
               href={`/products/${productSlug}/reviews`}
-              className="inline-flex w-full max-w-[260px] items-center justify-center gap-2 rounded-full border border-[#EC168C] bg-white px-7 py-2.5 font-body text-[15px] font-semibold text-[#EC168C] transition duration-200 hover:bg-[#EC168C] hover:text-white sm:w-auto"
+              className="inline-flex w-full max-w-[260px] items-center justify-center gap-2 rounded-[12px] border border-[#EC168C] bg-white px-7 py-2.5 font-body text-[15px] font-semibold text-[#EC168C] transition duration-200 hover:bg-[#EC168C] hover:text-white sm:w-auto"
             >
               <span>View All Reviews</span>
               <ArrowRight className="h-4 w-4" />
