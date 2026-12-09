@@ -29,11 +29,10 @@ export default function ProductAccordion({ items = [] }) {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveIndex(idx)}
-              className={`relative shrink-0 whitespace-nowrap bg-transparent px-1 py-0.5 text-[15px] transition-colors duration-200 focus-visible:outline-none sm:text-[16px] ${
-                isActive
-                  ? "font-semibold text-[#EC168C]"
-                  : "font-medium text-[#666666] hover:text-[#202020]"
-              }`}
+              className={`relative shrink-0 whitespace-nowrap bg-transparent px-1 py-0.5 text-[15px] transition-colors duration-200 focus-visible:outline-none sm:text-[16px] ${isActive
+                ? "font-semibold text-[#EC168C]"
+                : "font-medium text-[#666666] hover:text-[#202020]"
+                }`}
             >
               <span>{item.title}</span>
               {isActive && (
