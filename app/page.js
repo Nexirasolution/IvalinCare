@@ -10,7 +10,6 @@ import Footer from "@/components/Footer";
 import ShopByCategorySection from "@/components/ShopByCategorySection";
 import BestsellerSection from "@/components/BestsellerSection";
 import BestsellerPromotionalSection from "@/components/BestsellerPromotionalSection";
-import TrustedBrandsSection from "@/components/TrustedBrandsSection";
 import FeaturedProductsSection from "@/components/FeaturedProductsSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -73,10 +72,9 @@ export default async function HomePage() {
         <BestsellerSection products={bestSelling} categories={categories} />
       </ScrollReveal>
 
-      {/* Promotional Category Cards + Trusted Brands */}
+      {/* Promotional Category Cards */}
       <ScrollReveal variant="slide-right">
         <BestsellerPromotionalSection categories={categories} />
-        <TrustedBrandsSection storeName={settings?.storeName || "Ivalincare"} />
       </ScrollReveal>
 
       {/* Featured Products */}
@@ -86,8 +84,8 @@ export default async function HomePage() {
 
       {/* Rooted in Tradition, Made for Today Brand Story CTA Banner */}
       <ScrollReveal variant="zoom-soft">
-        <section className="w-full bg-white px-[20px] py-10 sm:px-[5%] sm:py-14">
-          <div className="relative mx-auto max-w-[1480px] overflow-hidden rounded-[16px] border border-[#E8F0E5] bg-gradient-to-br from-[#F0F8EB] via-[#F7FBF5] to-[#FCEEF4]/85 px-6 py-8 sm:px-10 sm:py-10 lg:flex lg:min-h-[320px] lg:items-center lg:justify-between lg:gap-10 lg:px-[64px] lg:py-[48px]">
+        <section className="w-full bg-[#F8F9FB] px-[20px] py-10 sm:px-[5%] sm:py-14">
+          <div className="relative mx-auto max-w-[1480px] overflow-hidden rounded-[16px] border border-[#E0ECE0] bg-gradient-to-br from-[#F0F8EB] via-[#F7FBF5] to-[#EAF8DD]/80 px-6 py-8 sm:px-10 sm:py-10 lg:flex lg:min-h-[320px] lg:items-center lg:justify-between lg:gap-10 lg:px-[64px] lg:py-[48px]">
             {/* Subtle Botanical Organic Curved Background & Outlined Leaves */}
             <svg
               aria-hidden="true"
@@ -102,7 +100,7 @@ export default async function HomePage() {
               />
               <path
                 d="M540,320 C720,235 940,295 1200,190 L1200,320 Z"
-                fill="#FCEEF4"
+                fill="#EAF8DD"
                 fillOpacity="0.65"
               />
             </svg>

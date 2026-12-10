@@ -10,20 +10,20 @@ export function getProductBadgeInfo(product) {
     return { label: "Out of Stock", bgClass: "bg-[#171717]" };
   }
   if (product?.brand && String(product.brand).trim()) {
-    return { label: String(product.brand).trim(), bgClass: "bg-[#E91E8F]" };
+    return { label: String(product.brand).trim(), bgClass: "bg-[#FF9800]" };
   }
   const tags = Array.isArray(product?.tags) ? product.tags : [];
   if (tags.some((t) => /trending/i.test(String(t)))) {
-    return { label: "Trending", bgClass: "bg-[#E91E8F]" };
+    return { label: "Trending", bgClass: "bg-[#FF9800]" };
   }
   if (
     product?.isFeatured ||
     tags.some((t) => /bestseller|best\s*seller/i.test(String(t)))
   ) {
-    return { label: "Bestseller", bgClass: "bg-[#E91E8F]" };
+    return { label: "Bestseller", bgClass: "bg-[#FF9800]" };
   }
   if (tags.some((t) => /^new$/i.test(String(t).trim()))) {
-    return { label: "New", bgClass: "bg-[#40AD63]" };
+    return { label: "New", bgClass: "bg-[#4CAF50]" };
   }
   return null;
 }
@@ -54,7 +54,7 @@ export default function HomepageProductCard({
 
   return (
     <article
-      className={`group flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F1E5EC] bg-white shadow-[0_8px_25px_rgba(236,22,140,0.06)] transition-all duration-[250ms] ease-out hover:-translate-y-[3px] hover:border-[#E91E8F]/45 hover:shadow-[0_12px_28px_rgba(236,22,140,0.12)] ${
+      className={`group flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#E8E9EB] bg-white shadow-[0_6px_18px_rgba(0,0,0,0.04)] transition-all duration-[250ms] ease-out hover:-translate-y-[3px] hover:border-[#4CAF50]/60 hover:shadow-[0_10px_24px_rgba(0,0,0,0.08)] ${
         isGrid
           ? "h-full w-full"
           : "h-auto w-full shrink-0 snap-start md:h-[450px] lg:h-[470px] min-[1440px]:h-[495px]"
@@ -127,7 +127,7 @@ export default function HomepageProductCard({
       >
         <Link href={`/products/${product.slug}`}>
           <h3
-            className={`line-clamp-1 font-semibold leading-[1.3] text-[#171717] transition-colors duration-200 group-hover:text-[#EC168C] ${
+            className={`line-clamp-1 font-semibold leading-[1.3] text-[#171717] transition-colors duration-200 group-hover:text-[#4CAF50] ${
               isGrid
                 ? "mb-1.5 text-[15px] sm:mb-2 sm:text-[18px] lg:text-[20px]"
                 : "mb-[9px] text-[17px] min-[376px]:text-[19px] md:text-[20px] min-[1440px]:text-[22px]"
@@ -152,7 +152,7 @@ export default function HomepageProductCard({
 
       {/* Bottom Price & Action Buttons */}
       <div
-        className={`mt-auto flex items-center justify-between gap-2 border-t border-[#F3EBF0] ${
+        className={`mt-auto flex items-center justify-between gap-2 border-t border-[#ECEDEF] ${
           isGrid
             ? "mx-3 py-2.5 sm:mx-[18px] sm:py-[14px]"
             : "mx-[14px] py-[14px] min-[376px]:mx-[18px]"
@@ -178,7 +178,7 @@ export default function HomepageProductCard({
             </span>
           )}
           {hasDiscount && discountPercent > 0 && (
-            <span className="rounded-full bg-[#FCE7F3] px-2 py-0.5 text-[10px] font-bold text-[#DB1685] sm:text-[11px]">
+            <span className="rounded-full bg-[#EAF8DD] px-2 py-0.5 text-[10px] font-bold text-[#249E18] sm:text-[11px]">
               {discountPercent}% OFF
             </span>
           )}
@@ -198,7 +198,11 @@ export default function HomepageProductCard({
                 : `Add ${product.name} to wishlist`
             }
             aria-pressed={isWishlisted}
-            className={`flex items-center justify-center rounded-full border border-[#F1E5EC] bg-[#FFF5FA] transition-colors duration-200 hover:border-[#E91E8F]/50 hover:bg-[#FCE7F3] ${
+            className={`flex items-center justify-center rounded-full border transition-colors duration-200 ${
+              isWishlisted
+                ? "border-[#4CAF50]/45 bg-[#EAF8DD] text-[#249E18]"
+                : "border-[#E5E7EB] bg-[#F3F4F6] text-[#171923] hover:border-[#4CAF50]/50 hover:bg-[#EAF8DD] hover:text-[#249E18]"
+            } ${
               isGrid
                 ? "h-[36px] w-[36px] sm:h-[44px] sm:w-[44px] lg:h-[46px] lg:w-[46px]"
                 : "h-[42px] w-[42px] min-[376px]:h-[44px] min-[376px]:w-[44px] md:h-[48px] md:w-[48px]"
@@ -211,8 +215,8 @@ export default function HomepageProductCard({
                   : "h-[19px] w-[19px] md:h-[21px] md:w-[21px]"
               } ${
                 isWishlisted
-                  ? "fill-[#E91E8F] text-[#E91E8F]"
-                  : "text-[#E91E8F]"
+                  ? "fill-[#249E18] text-[#249E18]"
+                  : "text-[#171923]"
               }`}
               strokeWidth={1.9}
             />

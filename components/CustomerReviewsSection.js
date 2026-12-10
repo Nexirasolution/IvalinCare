@@ -72,9 +72,9 @@ export default function CustomerReviewsSection({
       ref={sectionRef}
       id="customer-reviews"
       aria-labelledby="customer-reviews-heading"
-      className="relative w-full overflow-hidden bg-[#FFFFFF] px-[16px] py-[20px] sm:px-[5%] sm:py-[60px]"
+      className="relative w-full overflow-hidden bg-[#F8F9FB] px-[16px] py-[20px] sm:px-[5%] sm:py-[60px]"
     >
-      {/* Subtle Pastel Pink & Pale Green Corner Waves matching Reference */}
+      {/* Subtle Pale Green Corner Waves */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
@@ -86,7 +86,7 @@ export default function CustomerReviewsSection({
         >
           <path
             d="M0,0 L480,0 C380,68 270,38 180,108 C100,170 42,162 0,205 Z"
-            fill="#FFF0F8"
+            fill="#EAF8DD"
           />
           <path
             d="M120,0 L420,0 C340,48 255,62 185,42 C145,30 130,14 120,0 Z"
@@ -102,8 +102,8 @@ export default function CustomerReviewsSection({
         >
           <path
             d="M0,105 C260,35 540,145 860,115 C1120,90 1300,38 1440,70 L1440,160 L0,160 Z"
-            fill="#FFF0F8"
-            fillOpacity="0.9"
+            fill="#EAF8DD"
+            fillOpacity="0.7"
           />
           <path
             d="M840,160 C1040,95 1230,52 1440,85 L1440,160 Z"
@@ -127,7 +127,7 @@ export default function CustomerReviewsSection({
               className="font-display text-[30px] font-bold italic leading-[1.12] tracking-tight sm:text-[42px] lg:text-[48px]"
             >
               <span className="text-[#249B35]">Customer</span>{" "}
-              <span className="text-[#EC168C]">Reviews</span>
+              <span className="text-[#171923]">Reviews</span>
             </h2>
 
             {/* Small Green Leaf positioned at Top Right of Title */}
@@ -165,7 +165,7 @@ export default function CustomerReviewsSection({
         {/* Rating Overview: Three-Column Desktop Layout (30% | 42% | 28% spacer) */}
         <div className="mt-8 flex flex-col gap-6 lg:mt-10 lg:flex-row lg:items-center lg:gap-8">
           {/* Column 1 (30%): Overall Rating Card */}
-          <div className="relative flex w-full items-center justify-center overflow-hidden rounded-[24px] bg-[#FFF2F9] px-6 py-6 text-center lg:w-[30%]">
+          <div className="relative flex w-full items-center justify-center overflow-hidden rounded-[24px] border border-[#E5E7EB] bg-[#EAF8DD]/70 px-6 py-6 text-center lg:w-[30%]">
             {/* Left Laurel Branch */}
             <svg
               aria-hidden="true"
@@ -230,7 +230,7 @@ export default function CustomerReviewsSection({
                   <Star className="h-3.5 w-3.5 fill-[#F5A900] text-[#F5A900]" />
                 </div>
 
-                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#FFF0F8]">
+                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#E5E7EB]">
                   <div
                     style={{
                       width: revealed ? `${row.percentage}%` : "0%",
@@ -253,7 +253,7 @@ export default function CustomerReviewsSection({
         {/* Review Cards Vertical Stacked List */}
         <div className="mt-8 flex flex-col gap-4">
           {displayedReviews.length === 0 ? (
-            <div className="rounded-[12px] border border-[#F2E9EE] bg-white px-5 py-8 text-center shadow-[0_6px_22px_rgba(236,22,140,0.04)]">
+            <div className="rounded-[12px] border border-[#E5E7EB] bg-white px-5 py-8 text-center shadow-[0_6px_18px_rgba(0,0,0,0.04)]">
               <p className="font-body text-[14px] font-medium text-[#777777] sm:text-[15px]">
                 No verified customer reviews yet for this product.
               </p>
@@ -269,7 +269,7 @@ export default function CustomerReviewsSection({
                   style={{
                     transitionDelay: revealed ? `${idx * 90}ms` : "0ms",
                   }}
-                  className={`rounded-[12px] border border-[#F2E9EE] bg-[#FFFFFF] px-4 py-4 shadow-[0_6px_22px_rgba(236,22,140,0.05)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(236,22,140,0.09)] sm:px-[28px] sm:py-[20px] ${
+                  className={`rounded-[12px] border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-4 shadow-[0_6px_18px_rgba(0,0,0,0.04)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(0,0,0,0.08)] sm:px-[28px] sm:py-[20px] ${
                     revealed
                       ? "translate-y-0 opacity-100"
                       : "translate-y-5 opacity-0"
@@ -278,7 +278,7 @@ export default function CustomerReviewsSection({
                   <div className="grid grid-cols-1 gap-3.5 md:grid-cols-[235px_1fr_auto] md:items-center lg:gap-7">
                     {/* Customer Information */}
                     <div className="flex items-center gap-3.5">
-                      <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#F9DDEA] bg-[#FFF0F8] sm:h-14 sm:w-14">
+                      <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#B8E59D]/60 bg-[#EAF8DD] sm:h-14 sm:w-14">
                         {review.customerAvatar ? (
                           <Image
                             src={review.customerAvatar}
@@ -288,7 +288,7 @@ export default function CustomerReviewsSection({
                             className="object-cover object-center"
                           />
                         ) : (
-                          <span className="font-body text-sm font-semibold text-[#EC168C]">
+                          <span className="font-body text-sm font-semibold text-[#249B35]">
                             {getInitials(review.customerName)}
                           </span>
                         )}
@@ -344,7 +344,7 @@ export default function CustomerReviewsSection({
 
                     {/* Right Side Customer Uploaded Product Image (if provided) */}
                     {reviewImage && (
-                      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[14px] border border-[#F9DDEA] bg-[#FFF0F8] md:h-[115px] md:w-[150px] md:rounded-[18px]">
+                      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[14px] border border-[#E5E7EB] bg-[#F8F9FB] md:h-[115px] md:w-[150px] md:rounded-[18px]">
                         <Image
                           src={reviewImage}
                           alt="Customer review photo"
@@ -366,7 +366,7 @@ export default function CustomerReviewsSection({
           <div className="mt-8 flex justify-center">
             <Link
               href={`/products/${productSlug}/reviews`}
-              className="inline-flex w-full max-w-[260px] items-center justify-center gap-2 rounded-[12px] border border-[#EC168C] bg-white px-7 py-2.5 font-body text-[15px] font-semibold text-[#EC168C] transition duration-200 hover:bg-[#EC168C] hover:text-white sm:w-auto"
+              className="inline-flex w-full max-w-[260px] items-center justify-center gap-2 rounded-[12px] border border-[#43AE55] bg-white px-7 py-2.5 font-body text-[15px] font-semibold text-[#43AE55] transition duration-200 hover:bg-[#43AE55] hover:text-white sm:w-auto"
             >
               <span>View All Reviews</span>
               <ArrowRight className="h-4 w-4" />

@@ -142,7 +142,7 @@ export default function FeaturedProductsSection({
   return (
     <section
       aria-labelledby="featured-products-heading"
-      className="w-full bg-white px-[18px] py-8 md:px-[28px] md:py-10 lg:px-[22px] lg:py-[44px] min-[1440px]:px-[46px]"
+      className="w-full bg-[#F8F9FB] px-[18px] py-8 md:px-[28px] md:py-10 lg:px-[22px] lg:py-[44px] min-[1440px]:px-[46px]"
     >
       <div className="mx-auto w-full max-w-[1760px]">
         {/* Header Row: Left Title + Right Category Filter Buttons + View All */}
@@ -157,7 +157,7 @@ export default function FeaturedProductsSection({
 
             <Link
               href="/products"
-              className="group inline-flex shrink-0 items-center gap-[8px] text-[15px] font-medium text-[#40AD63] transition-colors duration-200 hover:text-[#E91E8F] lg:hidden"
+              className="group inline-flex shrink-0 items-center gap-[8px] text-[15px] font-medium text-[#40AD63] transition-colors duration-200 hover:text-[#217A3A] lg:hidden"
             >
               <span>View All</span>
               <ArrowRight
@@ -211,7 +211,7 @@ export default function FeaturedProductsSection({
 
             <Link
               href="/products"
-              className="group hidden shrink-0 items-center gap-[8px] text-[17px] font-medium text-[#40AD63] transition-colors duration-200 hover:text-[#E91E8F] lg:inline-flex"
+              className="group hidden shrink-0 items-center gap-[8px] text-[17px] font-medium text-[#40AD63] transition-colors duration-200 hover:text-[#217A3A] lg:inline-flex"
             >
               <span>View All</span>
               <ArrowRight
@@ -229,16 +229,16 @@ export default function FeaturedProductsSection({
               {Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="aspect-[3/4] animate-pulse rounded-[14px] border border-[#F1E5EC] bg-white p-4 shadow-[0_8px_25px_rgba(236,22,140,0.05)]"
+                  className="aspect-[3/4] animate-pulse rounded-[14px] border border-[#E8E9EB] bg-white p-4 shadow-[0_6px_18px_rgba(0,0,0,0.04)]"
                 >
-                  <div className="aspect-square w-full rounded-[8px] bg-[#FFF5FA]" />
+                  <div className="aspect-square w-full rounded-[8px] bg-[#F3F4F6]" />
                   <div className="mt-4 h-4 w-2/3 rounded bg-[#F4F5F6]" />
                   <div className="mt-3 h-4 w-1/2 rounded bg-[#F4F5F6]" />
                 </div>
               ))}
             </div>
           ) : error ? (
-            <div className="mx-auto my-6 flex max-w-md flex-col items-center rounded-[14px] border border-[#F1E5EC] bg-white px-6 py-10 text-center shadow-[0_8px_25px_rgba(236,22,140,0.06)]">
+            <div className="mx-auto my-6 flex max-w-md flex-col items-center rounded-[14px] border border-[#E8E9EB] bg-white px-6 py-10 text-center shadow-[0_6px_18px_rgba(0,0,0,0.04)]">
               <p className="text-[16px] font-medium text-[#171717]">{error}</p>
               <button
                 type="button"
@@ -249,7 +249,7 @@ export default function FeaturedProductsSection({
               </button>
             </div>
           ) : products.length === 0 ? (
-            <div className="mx-auto my-6 flex max-w-md flex-col items-center rounded-[14px] border border-[#F1E5EC] bg-white px-6 py-10 text-center shadow-[0_8px_25px_rgba(236,22,140,0.06)]">
+            <div className="mx-auto my-6 flex max-w-md flex-col items-center rounded-[14px] border border-[#E8E9EB] bg-white px-6 py-10 text-center shadow-[0_6px_18px_rgba(0,0,0,0.04)]">
               <p className="text-[16px] font-medium text-[#171717]">
                 No featured products found in this category yet.
               </p>
@@ -285,10 +285,10 @@ export default function FeaturedProductsSection({
                 onClick={() => scrollByOneCard(-1)}
                 disabled={!canScrollPrev}
                 aria-label="Previous featured products"
-                className={`absolute left-1 top-1/2 z-[5] hidden h-[48px] w-[48px] -translate-y-1/2 items-center justify-center rounded-full border border-[#F1E5EC] shadow-md transition-colors duration-200 md:flex lg:-left-3 ${
+                className={`absolute left-1 top-1/2 z-[5] hidden h-[48px] w-[48px] -translate-y-1/2 items-center justify-center rounded-full border border-[#E5E7EB] shadow-md transition-colors duration-200 md:flex lg:-left-3 ${
                   canScrollPrev
-                    ? "bg-white text-[#E91E8F] hover:bg-[#E91E8F] hover:text-white"
-                    : "cursor-default bg-[#F4F5F6] text-[#B5B5B5]"
+                    ? "bg-white text-[#4CAF50] hover:bg-[#4CAF50] hover:text-white"
+                    : "cursor-default bg-[#D1D5DB] text-white"
                 }`}
               >
                 <ChevronLeft className="h-6 w-6" strokeWidth={2.2} />
@@ -323,10 +323,10 @@ export default function FeaturedProductsSection({
                 onClick={() => scrollByOneCard(1)}
                 disabled={!canScrollNext}
                 aria-label="Next featured products"
-                className={`absolute right-1 top-1/2 z-[5] hidden h-[48px] w-[48px] -translate-y-1/2 items-center justify-center rounded-full border border-[#F1E5EC] shadow-md transition-colors duration-200 md:flex lg:-right-3 ${
+                className={`absolute right-1 top-1/2 z-[5] hidden h-[48px] w-[48px] -translate-y-1/2 items-center justify-center rounded-full border border-[#E5E7EB] shadow-md transition-colors duration-200 md:flex lg:-right-3 ${
                   canScrollNext
-                    ? "bg-white text-[#E91E8F] hover:bg-[#E91E8F] hover:text-white"
-                    : "cursor-default bg-[#F4F5F6] text-[#B5B5B5]"
+                    ? "bg-[#4CAF50] text-white hover:bg-[#369A48]"
+                    : "cursor-default bg-[#D1D5DB] text-white"
                 }`}
               >
                 <ChevronRight className="h-6 w-6" strokeWidth={2.2} />

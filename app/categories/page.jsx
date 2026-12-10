@@ -42,12 +42,12 @@ export default async function CategoriesPage({ searchParams }) {
   const categories = allCategories.slice(start, start + PAGE_SIZE);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#171923]">
+    <div className="flex min-h-screen flex-col bg-[#F8F9FB] text-[#171923]">
       <Navbar settings={settings} />
 
-      <main className="flex-1 bg-white">
+      <main className="flex-1 bg-[#F8F9FB]">
         {/* Clean White Header */}
-        <section className="border-b border-[#F2E9EE] bg-white">
+        <section className="border-b border-[#E5E7EB] bg-white">
           <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-[4%] lg:py-8">
             <nav
               aria-label="Breadcrumb"
@@ -55,9 +55,9 @@ export default async function CategoriesPage({ searchParams }) {
             >
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 text-[#737373] transition hover:text-[#EC168C]"
+                className="inline-flex items-center gap-1.5 text-[#737373] transition hover:text-[#43AE55]"
               >
-                <Home className="h-3.5 w-3.5 text-[#EC168C]" strokeWidth={2} />
+                <Home className="h-3.5 w-3.5 text-[#43AE55]" strokeWidth={2} />
                 <span>Home</span>
               </Link>
               <ChevronRight className="h-3.5 w-3.5 text-[#9CA3AF]" />
@@ -74,7 +74,7 @@ export default async function CategoriesPage({ searchParams }) {
         </section>
 
         {/* Categories Grid */}
-        <section className="mx-auto max-w-[1440px] bg-white px-4 py-8 sm:px-6 sm:py-10 lg:px-[4%] lg:py-12">
+        <section className="mx-auto max-w-[1440px] bg-[#F8F9FB] px-4 py-8 sm:px-6 sm:py-10 lg:px-[4%] lg:py-12">
           {allCategories.length === 0 ? (
             <p className="py-12 text-center text-[15px] text-[#62666D]">
               Categories will appear here once added from the admin panel.
@@ -149,7 +149,7 @@ function PageLink({ page, label, active, disabled }) {
       className={`rounded-[10px] px-4 py-2 text-sm font-semibold transition ${
         active
           ? "bg-[#43AE55] text-white"
-          : "border border-[#F2E9EE] bg-white text-[#171717] hover:border-[#EC168C] hover:text-[#EC168C]"
+          : "border border-[#E5E7EB] bg-white text-[#171717] hover:border-[#43AE55] hover:text-[#43AE55]"
       }`}
     >
       {label}

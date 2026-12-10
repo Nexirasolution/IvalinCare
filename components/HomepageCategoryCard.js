@@ -13,14 +13,14 @@ export default function HomepageCategoryCard({
   return (
     <Link
       href={`/products?category=${category._id}`}
-      className={`group flex flex-col items-center justify-center rounded-[12px] border border-[#F2E9EE] bg-white text-center shadow-[0_6px_18px_rgba(236,22,140,0.05)] transition-all duration-[250ms] ease-out hover:-translate-y-[3px] hover:border-[#EC168C]/50 hover:shadow-[0_10px_24px_rgba(236,22,140,0.11)] ${
+      className={`group flex flex-col items-center justify-center rounded-[12px] border border-[#E3E5E8] bg-white text-center shadow-[0_4px_14px_rgba(0,0,0,0.04)] transition-all duration-[250ms] ease-out hover:-translate-y-[3px] hover:border-[#4CAF50]/60 hover:shadow-[0_10px_24px_rgba(0,0,0,0.08)] ${
         isGrid
           ? "h-full w-full gap-[12px] p-[20px]"
           : "h-[120px] w-[136px] shrink-0 snap-start p-3.5 min-[376px]:h-[130px] min-[376px]:w-[148px] md:h-[135px] md:w-[190px] md:p-[18px] xl:h-[140px] xl:w-[205px]"
       } ${className}`}
     >
       <div
-        className={`relative shrink-0 overflow-hidden rounded-[8px] bg-[#FFF5FA] ${
+        className={`relative shrink-0 overflow-hidden rounded-[8px] bg-[#F8F9FB] ${
           isGrid
             ? "h-[72px] w-[72px] sm:h-[80px] sm:w-[80px]"
             : "mb-[9px] h-[52px] w-[52px] min-[376px]:h-[58px] min-[376px]:w-[58px] md:h-[68px] md:w-[68px]"

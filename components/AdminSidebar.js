@@ -102,7 +102,7 @@ export default function AdminSidebar({ open, setOpen }) {
                 className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
                   ${
                     active
-                      ? "bg-[#EC168C] text-white shadow-sm"
+                      ? "bg-[#43AE55] text-white shadow-sm"
                       : "text-white/85 hover:bg-white/10"
                   }`}
               >

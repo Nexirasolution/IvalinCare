@@ -29,19 +29,19 @@ export function getProductBadge(product) {
   }
   const tags = Array.isArray(product?.tags) ? product.tags : [];
   if (tags.some((t) => /trending/i.test(String(t)))) {
-    return { label: "Trending", Icon: Zap, bgClass: "bg-[#EC168C]" };
+    return { label: "Trending", Icon: Zap, bgClass: "bg-[#FF9800]" };
   }
   if (
     product?.isFeatured ||
     tags.some((t) => /bestseller|best\s*seller/i.test(String(t)))
   ) {
-    return { label: "Bestseller", Icon: Crown, bgClass: "bg-[#EC168C]" };
+    return { label: "Bestseller", Icon: Crown, bgClass: "bg-[#FF9800]" };
   }
   const isRecentlyCreated =
     product?.createdAt &&
     Date.now() - new Date(product.createdAt).getTime() < 14 * 24 * 60 * 60 * 1000;
   if (tags.some((t) => /^new$/i.test(String(t).trim())) || isRecentlyCreated) {
-    return { label: "New", Icon: Sparkles, bgClass: "bg-[#249E18]" };
+    return { label: "New", Icon: Sparkles, bgClass: "bg-[#4CAF50]" };
   }
   return null;
 }
@@ -106,18 +106,10 @@ export default function AllProductsCard({
 
   return (
     <article
-      className={`group flex flex-col justify-between overflow-hidden rounded-[20px] border-[1.5px] transition-all duration-300 hover:-translate-y-1 ${
-        isGreen
-          ? "border-[#B8E59D] bg-gradient-to-b from-[#F7FDF2] via-[#EAF8DD] to-[#DEF4CB] shadow-[0_8px_22px_rgba(36,168,23,0.10)] hover:shadow-[0_14px_30px_rgba(36,168,23,0.18)]"
-          : "border-[#F18ABC] bg-gradient-to-b from-[#FFF6FA] via-[#FCE4F0] to-[#FAD8EA] shadow-[0_8px_22px_rgba(236,22,140,0.10)] hover:shadow-[0_14px_30px_rgba(236,22,140,0.18)]"
-      } ${className}`}
+      className={`group flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#E8E9EB] bg-white shadow-[0_6px_18px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#4CAF50]/60 hover:shadow-[0_12px_26px_rgba(0,0,0,0.08)] ${className}`}
     >
       {/* Top 60% Full-Bleed Cover Image Container */}
-      <div
-        className={`relative h-[145px] w-full overflow-hidden sm:h-[175px] ${
-          isGreen ? "bg-[#EAF8DD]" : "bg-[#FCE4F0]"
-        }`}
-      >
+      <div className="relative h-[145px] w-full overflow-hidden bg-white sm:h-[175px]">
         {badge && (
           <span
             className={`absolute left-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white shadow-sm sm:text-[11px] ${badge.bgClass}`}
@@ -136,11 +128,15 @@ export default function AllProductsCard({
               : `Add ${product.name} to wishlist`
           }
           aria-pressed={isWishlisted}
-          className="absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#171717] shadow-sm transition hover:scale-105 hover:bg-[#FCE5F0]"
+          className={`absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border shadow-sm transition hover:scale-105 ${
+            isWishlisted
+              ? "border-[#4CAF50]/45 bg-[#EAF8DD] text-[#249E18]"
+              : "border-[#E5E7EB] bg-[#F3F4F6] text-[#171923] hover:bg-[#EAF8DD]"
+          }`}
         >
           <Heart
             className={`h-4 w-4 ${
-              isWishlisted ? "fill-[#EC168C] text-[#EC168C]" : "text-[#171717]"
+              isWishlisted ? "fill-[#249E18] text-[#249E18]" : "text-[#171923]"
             }`}
             strokeWidth={2}
           />
@@ -183,7 +179,7 @@ export default function AllProductsCard({
       <div className="flex flex-1 flex-col justify-between px-2.5 pb-2.5 pt-2 sm:px-3 sm:pb-3 sm:pt-2.5">
         <div>
           <Link href={`/products/${product.slug}`}>
-            <h3 className="line-clamp-1 text-[13px] font-bold leading-tight text-[#171717] transition-colors hover:text-[#EC168C] sm:text-[15px]">
+            <h3 className="line-clamp-1 text-[13px] font-bold leading-tight text-[#171717] transition-colors hover:text-[#4CAF50] sm:text-[15px]">
               {product.name}
             </h3>
           </Link>
@@ -201,13 +197,7 @@ export default function AllProductsCard({
               </span>
             )}
             {hasDiscount && (
-              <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold sm:text-[11px] ${
-                  isGreen
-                    ? "bg-[#FCE5F0] text-[#EC168C]"
-                    : "bg-white/90 text-[#D90B70]"
-                }`}
-              >
+              <span className="rounded-full bg-[#EAF8DD] px-2 py-0.5 text-[10px] font-extrabold text-[#249E18] sm:text-[11px]">
                 {discountPercent}% OFF
               </span>
             )}

@@ -302,7 +302,7 @@ export default function AdminBannersPage() {
             Active (visible on site)
           </label>
 
-          {error && <p className="text-sm text-[#EC168C]">{error}</p>}
+          {error && <p className="text-sm text-[#DC2626]">{error}</p>}
 
           <button
             type="submit"

@@ -12,13 +12,13 @@ export default function ProductAccordion({ items = [] }) {
   return (
     <section
       aria-label="Product details tabs"
-      className="mt-10 rounded-[12px] border border-[#F2E9EE] bg-white px-5 py-6 shadow-[0_8px_25px_rgba(236,22,140,0.05)] sm:mt-12 sm:px-8 sm:py-8"
+      className="mt-10 rounded-[12px] border border-[#E5E7EB] bg-white px-5 py-6 shadow-[0_6px_18px_rgba(0,0,0,0.04)] sm:mt-12 sm:px-8 sm:py-8"
     >
       {/* Horizontal Underline Tabs */}
       <div
         role="tablist"
         aria-label="Product information sections"
-        className="scrollbar-hide flex flex-row items-center gap-6 overflow-x-auto border-b border-[#F2E9EE] pb-3.5 sm:gap-9"
+        className="scrollbar-hide flex flex-row items-center gap-6 overflow-x-auto border-b border-[#E5E7EB] pb-3.5 sm:gap-9"
       >
         {items.map((item, idx) => {
           const isActive = idx === activeIndex;
@@ -31,7 +31,7 @@ export default function ProductAccordion({ items = [] }) {
               onClick={() => setActiveIndex(idx)}
               className={`relative shrink-0 whitespace-nowrap bg-transparent px-1 py-0.5 text-[15px] transition-colors duration-200 focus-visible:outline-none sm:text-[16px] ${
                 isActive
-                  ? "font-semibold text-[#EC168C]"
+                  ? "font-semibold text-[#43AE55]"
                   : "font-medium text-[#737373] hover:text-[#171717]"
               }`}
             >
@@ -39,7 +39,7 @@ export default function ProductAccordion({ items = [] }) {
               {isActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-[15px] left-0 right-0 h-[2px] bg-[#EC168C]"
+                  className="absolute -bottom-[15px] left-0 right-0 h-[2px] bg-[#43AE55]"
                 />
               )}
             </button>

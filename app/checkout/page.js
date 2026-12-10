@@ -114,22 +114,22 @@ function CheckoutHeader({ storeName, completed = false }) {
       >
         {/* Step 1: Cart */}
         <Link href="/cart" className="group flex flex-col items-center gap-1.5 shrink-0">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EC168C] text-white shadow-[0_6px_16px_rgba(236,22,140,0.25)] transition group-hover:scale-105 sm:h-11 sm:w-11">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#43AE55] text-white shadow-[0_6px_16px_rgba(67,174,85,0.25)] transition group-hover:scale-105 sm:h-11 sm:w-11">
             <ShoppingCart className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.1} />
           </span>
-          <span className="text-xs font-semibold text-[#EC168C] sm:text-sm">
+          <span className="text-xs font-semibold text-[#249E18] sm:text-sm">
             Cart
           </span>
         </Link>
 
         {/* Connector 1 -> 2 */}
-        <div className="mx-2 -mt-6 h-[2px] flex-1 bg-[#EC168C] sm:mx-3" />
+        <div className="mx-2 -mt-6 h-[2px] flex-1 bg-[#43AE55] sm:mx-3" />
 
         {/* Step 2: Checkout */}
         <div className="flex flex-col items-center gap-1.5 shrink-0">
           <span
-            className={`flex h-10 w-10 items-center justify-center rounded-full bg-[#EC168C] text-white shadow-[0_6px_16px_rgba(236,22,140,0.28)] sm:h-11 sm:w-11 ${
-              completed ? "" : "ring-4 ring-[#FCE7F1]"
+            className={`flex h-10 w-10 items-center justify-center rounded-full bg-[#43AE55] text-white shadow-[0_6px_16px_rgba(67,174,85,0.28)] sm:h-11 sm:w-11 ${
+              completed ? "" : "ring-4 ring-[#EAF8DD]"
             }`}
           >
             {completed ? (
@@ -138,7 +138,7 @@ function CheckoutHeader({ storeName, completed = false }) {
               <MapPin className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.1} />
             )}
           </span>
-          <span className="text-xs font-bold text-[#EC168C] sm:text-sm">
+          <span className="text-xs font-bold text-[#249E18] sm:text-sm">
             Checkout
           </span>
         </div>
@@ -339,7 +339,7 @@ export default function CheckoutPage() {
           contact: form.phone,
           email: form.email,
         },
-        theme: { color: "#EC168C" },
+        theme: { color: "#43AE55" },
         handler: async function (response) {
           // Fast path: if the browser is still here, verify + create the
           // order immediately for a snappy confirmation screen. If this
@@ -395,12 +395,12 @@ export default function CheckoutPage() {
 
   if (placedOrder) {
     return (
-      <div className="min-h-screen bg-white text-[#171923]">
+      <div className="min-h-screen bg-[#F8F9FB] text-[#171923]">
         <CheckoutHeader storeName={storeName} completed />
 
         <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:py-16">
-          <div className="rounded-[24px] bg-white p-8 text-center shadow-[0_8px_25px_rgba(236,22,140,0.06)] sm:p-12">
-            <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#E9F8E1] text-[#249E18] shadow-sm">
+          <div className="rounded-[24px] border border-[#E5E7EB] bg-white p-8 text-center shadow-[0_6px_18px_rgba(0,0,0,0.04)] sm:p-12">
+            <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF8DD] text-[#249E18] shadow-sm">
               <Check className="h-8 w-8" strokeWidth={2.5} />
             </span>
 
@@ -409,11 +409,11 @@ export default function CheckoutPage() {
             </h1>
             <p className="mt-3 text-base text-[#777777]">
               Thank you for choosing{" "}
-              <span className="font-semibold text-[#EC168C]">{storeName}</span>. Your
+              <span className="font-semibold text-[#249E18]">{storeName}</span>. Your
               order number is:
             </p>
 
-            <div className="mx-auto mt-4 inline-flex items-center rounded-full bg-[#FCE7F1] px-6 py-2.5 text-xl font-extrabold text-[#EC168C]">
+            <div className="mx-auto mt-4 inline-flex items-center rounded-full bg-[#EAF8DD] px-6 py-2.5 text-xl font-extrabold text-[#249E18]">
               {placedOrder.orderNumber}
             </div>
 
@@ -444,17 +444,17 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#171923]">
+    <div className="min-h-screen bg-[#F8F9FB] text-[#171923]">
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
-      <div className="relative overflow-x-hidden bg-white">
+      <div className="relative overflow-x-hidden bg-[#F8F9FB]">
 
         <CheckoutHeader storeName={storeName} />
 
         <main className="relative z-10 mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 lg:px-[40px] lg:py-8">
           {items.length === 0 ? (
-            <div className="mx-auto max-w-lg rounded-[24px] bg-white p-10 text-center shadow-[0_8px_25px_rgba(236,22,140,0.06)]">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#FCE7F1] text-[#EC168C]">
+            <div className="mx-auto max-w-lg rounded-[24px] border border-[#E5E7EB] bg-white p-10 text-center shadow-[0_6px_18px_rgba(0,0,0,0.04)]">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF8DD] text-[#249E18]">
                 <ShoppingBag className="h-8 w-8" />
               </div>
               <h1 className="mt-5 text-2xl font-bold text-[#171717]">
@@ -480,10 +480,10 @@ export default function CheckoutPage() {
               {/* LEFT TOP (Mobile order 1): Shipping Details Card */}
               <section
                 aria-labelledby="shipping-details-heading"
-                className="order-1 rounded-[24px] bg-white p-5 shadow-[0_8px_25px_rgba(236,22,140,0.06)] sm:p-[30px] lg:col-start-1 lg:row-start-1"
+                className="order-1 rounded-[24px] border border-[#E5E7EB] bg-white p-5 shadow-[0_6px_18px_rgba(0,0,0,0.04)] sm:p-[30px] lg:col-start-1 lg:row-start-1"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FCE7F1] text-[#EC168C]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF8DD] text-[#249E18]">
                     <MapPin className="h-5 w-5" strokeWidth={2.1} />
                   </span>
                   <h1
@@ -588,10 +588,10 @@ export default function CheckoutPage() {
               {/* RIGHT COLUMN (Mobile order 2): Sticky Order Summary Card */}
               <aside
                 aria-labelledby="order-summary-heading"
-                className="order-2 rounded-[24px] bg-white p-5 shadow-[0_8px_25px_rgba(236,22,140,0.06)] sm:p-[25px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-6"
+                className="order-2 rounded-[24px] border border-[#E5E7EB] bg-white p-5 shadow-[0_6px_18px_rgba(0,0,0,0.04)] sm:p-[25px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-6"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FCE7F1] text-[#EC168C]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF8DD] text-[#249E18]">
                     <ShoppingBag className="h-5 w-5" strokeWidth={2.1} />
                   </span>
                   <h2
@@ -603,7 +603,7 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* Cart Items List */}
-                <div className="mt-5 divide-y divide-[#F3EBF0]">
+                <div className="mt-5 divide-y divide-[#E5E7EB]">
                   {items.map((item) => {
                     const lineTotal = Number(item.price) * Number(item.quantity);
                     const atMaxStock =
@@ -615,7 +615,7 @@ export default function CheckoutPage() {
                         className="flex items-start gap-3.5 py-4 first:pt-1"
                       >
                         {/* Thumbnail */}
-                        <div className="relative flex h-[78px] w-[78px] shrink-0 items-center justify-center overflow-hidden rounded-[15px] bg-[#FFF0F6] p-2 sm:h-[90px] sm:w-[90px]">
+                        <div className="relative flex h-[78px] w-[78px] shrink-0 items-center justify-center overflow-hidden rounded-[15px] bg-[#F8F9FB] p-2 sm:h-[90px] sm:w-[90px]">
                           {item.image ? (
                             <Image
                               src={item.image}
@@ -625,7 +625,7 @@ export default function CheckoutPage() {
                               className="object-contain p-1.5"
                             />
                           ) : (
-                            <LeafIcon className="h-8 w-8 text-[#EC168C]/40" />
+                            <LeafIcon className="h-8 w-8 text-[#43AE55]/40" />
                           )}
                         </div>
 
@@ -647,7 +647,7 @@ export default function CheckoutPage() {
                               type="button"
                               onClick={() => removeItem(item.productId)}
                               aria-label={`Remove ${item.name}`}
-                              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#777777] transition hover:bg-[#FCE7F1] hover:text-[#EC168C]"
+                              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#777777] transition hover:bg-[#FEE2E2] hover:text-[#DC2626]"
                             >
                               <X className="h-4 w-4" strokeWidth={2.1} />
                             </button>
@@ -662,7 +662,7 @@ export default function CheckoutPage() {
                                   updateQuantity(item.productId, item.quantity - 1)
                                 }
                                 aria-label={`Decrease quantity of ${item.name}`}
-                                className="flex h-6 w-6 items-center justify-center rounded-full text-[#171717] transition hover:bg-[#FCE7F1] hover:text-[#EC168C]"
+                                className="flex h-6 w-6 items-center justify-center rounded-full text-[#171717] transition hover:bg-[#EAF8DD] hover:text-[#43AE55]"
                               >
                                 <Minus className="h-3.5 w-3.5" strokeWidth={2.2} />
                               </button>
@@ -676,14 +676,14 @@ export default function CheckoutPage() {
                                 }
                                 disabled={atMaxStock}
                                 aria-label={`Increase quantity of ${item.name}`}
-                                className="flex h-6 w-6 items-center justify-center rounded-full text-[#171717] transition hover:bg-[#FCE7F1] hover:text-[#EC168C] disabled:cursor-not-allowed disabled:opacity-35"
+                                className="flex h-6 w-6 items-center justify-center rounded-full text-[#171717] transition hover:bg-[#EAF8DD] hover:text-[#43AE55] disabled:cursor-not-allowed disabled:opacity-35"
                               >
                                 <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
                               </button>
                             </div>
 
                             {/* Line Item Price */}
-                            <span className="text-base font-extrabold tabular-nums text-[#EC168C] sm:text-lg">
+                            <span className="text-base font-extrabold tabular-nums text-[#249E18] sm:text-lg">
                               ₹{lineTotal.toLocaleString("en-IN")}
                             </span>
                           </div>
@@ -694,9 +694,9 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* Coupon Section */}
-                <div className="mt-4 border-t border-[#F3EBF0] pt-4">
+                <div className="mt-4 border-t border-[#E5E7EB] pt-4">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FCE7F1] text-[#EC168C]">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF8DD] text-[#249E18]">
                       <Ticket className="h-5 w-5" strokeWidth={2} />
                     </span>
                     <input
@@ -725,7 +725,7 @@ export default function CheckoutPage() {
                     <p
                       className={`mt-2 text-xs font-medium ${
                         couponFeedback.status === "error"
-                          ? "text-[#EC168C]"
+                          ? "text-[#DC2626]"
                           : "text-[#249E18]"
                       }`}
                     >
@@ -735,7 +735,7 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* Price Breakdown */}
-                <div className="mt-5 space-y-2.5 border-t border-[#F3EBF0] pt-4 text-sm sm:text-[15px]">
+                <div className="mt-5 space-y-2.5 border-t border-[#E5E7EB] pt-4 text-sm sm:text-[15px]">
                   <div className="flex items-center justify-between text-[#171717]">
                     <span className="text-[#555555]">
                       Subtotal ({totalItemsCount}{" "}
@@ -761,7 +761,7 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* Total Amount */}
-                <div className="mt-4 flex items-center justify-between rounded-[16px] bg-[#FCE8F1] px-4 py-3.5">
+                <div className="mt-4 flex items-center justify-between rounded-[16px] bg-[#EAF8DD] px-4 py-3.5">
                   <span className="text-base font-bold text-[#202020] sm:text-[17px]">
                     Total Amount
                   </span>
@@ -774,7 +774,7 @@ export default function CheckoutPage() {
                 {error && (
                   <div
                     role="alert"
-                    className="mt-4 rounded-xl border border-[#EC168C]/30 bg-[#FFF0F6] px-3.5 py-2.5 text-xs font-semibold text-[#EC168C] sm:text-sm"
+                    className="mt-4 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-semibold text-[#DC2626] sm:text-sm"
                   >
                     {error}
                   </div>
@@ -795,11 +795,11 @@ export default function CheckoutPage() {
               {/* LEFT BOTTOM (Mobile order 3): Pay Online Card */}
               <section
                 aria-labelledby="pay-online-heading"
-                className="order-3 rounded-[24px] bg-white p-5 shadow-[0_8px_25px_rgba(236,22,140,0.06)] sm:p-[30px] lg:col-start-1 lg:row-start-2"
+                className="order-3 rounded-[24px] border border-[#E5E7EB] bg-white p-5 shadow-[0_6px_18px_rgba(0,0,0,0.04)] sm:p-[30px] lg:col-start-1 lg:row-start-2"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FCE7F1] text-[#EC168C]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF8DD] text-[#249E18]">
                       <CreditCard className="h-5 w-5" strokeWidth={2.1} />
                     </span>
                     <h2
@@ -816,11 +816,11 @@ export default function CheckoutPage() {
                   </span>
                 </div>
 
-                {/* Inner Pink Razorpay Information Panel */}
-                <div className="mt-5 rounded-[20px] border-[1.5px] border-[#EC168C] bg-[#FFF6FA] p-5 sm:p-[30px]">
+                {/* Inner Green Razorpay Information Panel */}
+                <div className="mt-5 rounded-[20px] border-[1.5px] border-[#43AE55] bg-[#F4FBF2] p-5 sm:p-[30px]">
                   <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.45fr_1fr_1fr_1fr] md:items-center">
                     {/* Part 1: Razorpay Brand & Description */}
-                    <div className="md:border-r md:border-[#F4C9DF] md:pr-6">
+                    <div className="md:border-r md:border-[#CFE8CC] md:pr-6">
                       <RazorpayWordmark />
                       <p className="mt-2 text-sm leading-relaxed text-[#555555]">
                         Complete your payment securely with Razorpay
@@ -829,7 +829,7 @@ export default function CheckoutPage() {
 
                     {/* Feature 1: Instant Payment */}
                     <div className="flex items-center gap-3 md:flex-col md:items-center md:text-center md:gap-2">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FCE7F1] text-[#EC168C]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF8DD] text-[#249E18]">
                         <Zap className="h-5 w-5" strokeWidth={2.1} />
                       </span>
                       <div>
@@ -840,7 +840,7 @@ export default function CheckoutPage() {
 
                     {/* Feature 2: Bank-Grade Security */}
                     <div className="flex items-center gap-3 md:flex-col md:items-center md:text-center md:gap-2">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FCE7F1] text-[#EC168C]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF8DD] text-[#249E18]">
                         <ShieldCheck className="h-5 w-5" strokeWidth={2.1} />
                       </span>
                       <div>
@@ -851,7 +851,7 @@ export default function CheckoutPage() {
 
                     {/* Feature 3: 24/7 Support */}
                     <div className="flex items-center gap-3 md:flex-col md:items-center md:text-center md:gap-2">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FCE7F1] text-[#EC168C]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF8DD] text-[#249E18]">
                         <Headset className="h-5 w-5" strokeWidth={2.1} />
                       </span>
                       <div>
@@ -888,12 +888,12 @@ function InputField({
   return (
     <div>
       <label className="mb-1.5 block text-sm font-semibold text-[#171717]">
-        {label} {required && <span className="text-[#EC168C]">*</span>}
+        {label} {required && <span className="text-[#43AE55]">*</span>}
       </label>
       <div
         className={`flex h-[48px] items-center gap-2.5 rounded-[12px] border bg-white px-4 transition ${
           error
-            ? "border-[#EC168C] ring-2 ring-[#EC168C]/15"
+            ? "border-[#DC2626] ring-2 ring-[#DC2626]/15"
             : "border-[#E5E5E5] focus-within:border-[#43AE55] focus-within:ring-2 focus-within:ring-[#43AE55]/15"
         }`}
       >
@@ -912,7 +912,7 @@ function InputField({
           className="w-full min-w-0 bg-transparent text-sm text-[#171717] outline-none focus-visible:!outline-none placeholder:text-[#A3A3A3]"
         />
       </div>
-      {error && <p className="mt-1 text-xs font-medium text-[#EC168C]">{error}</p>}
+      {error && <p className="mt-1 text-xs font-medium text-[#DC2626]">{error}</p>}
     </div>
   );
 }
@@ -946,7 +946,7 @@ function StateSelectField({ value, onChange, onBlur, error, states = [] }) {
   return (
     <div ref={containerRef} className="relative">
       <label className="mb-1.5 block text-sm font-semibold text-[#171717]">
-        State <span className="text-[#EC168C]">*</span>
+        State <span className="text-[#43AE55]">*</span>
       </label>
 
       <button
@@ -957,7 +957,7 @@ function StateSelectField({ value, onChange, onBlur, error, states = [] }) {
         aria-label="State"
         className={`flex h-[48px] w-full items-center justify-between gap-2.5 rounded-[12px] border bg-white px-4 text-left text-sm transition ${
           error
-            ? "border-[#EC168C] ring-2 ring-[#EC168C]/15"
+            ? "border-[#DC2626] ring-2 ring-[#DC2626]/15"
             : open
             ? "border-[#43AE55] ring-2 ring-[#43AE55]/15"
             : "border-[#E5E5E5] hover:border-[#43AE55]/60"
@@ -1017,7 +1017,7 @@ function StateSelectField({ value, onChange, onBlur, error, states = [] }) {
         </ul>
       )}
 
-      {error && <p className="mt-1 text-xs font-medium text-[#EC168C]">{error}</p>}
+      {error && <p className="mt-1 text-xs font-medium text-[#DC2626]">{error}</p>}
     </div>
   );
 }

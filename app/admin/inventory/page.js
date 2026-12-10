@@ -104,7 +104,7 @@ export default function AdminInventoryPage() {
         </div>
         <div className="rounded-xl2 border border-[#E9E5DB] bg-white p-3 shadow-card sm:p-5">
           <p className="text-[11px] font-medium text-muted sm:text-xs">Out of Stock</p>
-          <p className="mt-1 font-display text-lg font-bold text-[#EC168C] sm:mt-2 sm:text-2xl">{outCount}</p>
+          <p className="mt-1 font-display text-lg font-bold text-[#DC2626] sm:mt-2 sm:text-2xl">{outCount}</p>
         </div>
       </div>
 
@@ -154,7 +154,7 @@ export default function AdminInventoryPage() {
                   <span
                     className={`shrink-0 text-sm font-semibold ${
                       p.stock <= 0
-                        ? "text-[#EC168C]"
+                        ? "text-[#DC2626]"
                         : p.stock <= p.lowStockThreshold
                         ? "text-[#168B20]"
                         : "text-ink/70"
@@ -216,7 +216,7 @@ export default function AdminInventoryPage() {
                       <span
                         className={
                           p.stock <= 0
-                            ? "font-semibold text-[#EC168C]"
+                            ? "font-semibold text-[#DC2626]"
                             : p.stock <= p.lowStockThreshold
                             ? "font-semibold text-[#168B20]"
                             : "text-ink/70"

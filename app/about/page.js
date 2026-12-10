@@ -16,10 +16,10 @@ export default async function AboutPage() {
   const settings = await getSettings();
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#171717]">
+    <div className="flex min-h-screen flex-col bg-[#F8F9FB] text-[#171717]">
       <Navbar settings={settings} />
 
-      <main className="flex-1 bg-white">
+      <main className="flex-1 bg-[#F8F9FB]">
         <AboutSection />
       </main>
 

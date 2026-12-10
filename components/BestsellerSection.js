@@ -75,7 +75,7 @@ export default function BestsellerSection({ products = [] }) {
   return (
     <section
       aria-labelledby="bestseller-heading"
-      className="w-full bg-white px-[18px] py-8 md:px-[28px] md:py-10 lg:px-[48px] lg:py-[48px]"
+      className="w-full bg-[#F8F9FB] px-[18px] py-8 md:px-[28px] md:py-10 lg:px-[48px] lg:py-[48px]"
     >
       <div className="mx-auto w-full max-w-[1760px]">
         {/* Header Row */}
@@ -89,7 +89,7 @@ export default function BestsellerSection({ products = [] }) {
 
           <Link
             href="/products"
-            className="group inline-flex shrink-0 items-center gap-[10px] text-[15px] font-medium text-[#43AE55] transition-colors duration-200 hover:text-[#EC168C] sm:text-[17px] lg:text-[20px]"
+            className="group inline-flex shrink-0 items-center gap-[10px] text-[15px] font-medium text-[#43AE55] transition-colors duration-200 hover:text-[#217A3A] sm:text-[17px] lg:text-[20px]"
           >
             <span>View All products</span>
             <ArrowRight
@@ -122,10 +122,10 @@ export default function BestsellerSection({ products = [] }) {
               onClick={() => scrollByOneCard(-1)}
               disabled={!canScrollPrev}
               aria-label="Previous bestseller products"
-              className={`absolute left-1 top-1/2 z-20 hidden h-[48px] w-[48px] -translate-y-1/2 items-center justify-center rounded-full border border-[#F1E5EC] shadow-md transition-colors duration-200 md:flex lg:-left-3 ${
+              className={`absolute left-1 top-1/2 z-20 hidden h-[48px] w-[48px] -translate-y-1/2 items-center justify-center rounded-full border border-[#E5E7EB] shadow-md transition-colors duration-200 md:flex lg:-left-3 ${
                 canScrollPrev
-                  ? "bg-white text-[#E91E8F] hover:bg-[#E91E8F] hover:text-white"
-                  : "cursor-default bg-[#F4F5F6] text-[#B5B5B5]"
+                  ? "bg-white text-[#4CAF50] hover:bg-[#4CAF50] hover:text-white"
+                  : "cursor-default bg-[#D1D5DB] text-white"
               }`}
             >
               <ChevronLeft className="h-6 w-6" strokeWidth={2.2} />
@@ -160,10 +160,10 @@ export default function BestsellerSection({ products = [] }) {
               onClick={() => scrollByOneCard(1)}
               disabled={!canScrollNext}
               aria-label="Next bestseller products"
-              className={`absolute right-1 top-1/2 z-20 hidden h-[48px] w-[48px] -translate-y-1/2 items-center justify-center rounded-full border border-[#F1E5EC] shadow-md transition-colors duration-200 md:flex lg:-right-3 ${
+              className={`absolute right-1 top-1/2 z-20 hidden h-[48px] w-[48px] -translate-y-1/2 items-center justify-center rounded-full border border-[#E5E7EB] shadow-md transition-colors duration-200 md:flex lg:-right-3 ${
                 canScrollNext
-                  ? "bg-white text-[#E91E8F] hover:bg-[#E91E8F] hover:text-white"
-                  : "cursor-default bg-[#F4F5F6] text-[#B5B5B5]"
+                  ? "bg-[#4CAF50] text-white hover:bg-[#369A48]"
+                  : "cursor-default bg-[#D1D5DB] text-white"
               }`}
             >
               <ChevronRight className="h-6 w-6" strokeWidth={2.2} />

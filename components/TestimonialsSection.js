@@ -57,7 +57,7 @@ export default function TestimonialsSection({ reviews = [] }) {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="w-full bg-white px-[18px] py-8 md:px-[28px] md:py-10 lg:px-[32px] lg:py-[48px]"
+      className="w-full bg-[#F8F9FB] px-[18px] py-8 md:px-[28px] md:py-10 lg:px-[32px] lg:py-[48px]"
     >
       <div className="mx-auto w-full max-w-[1760px]">
         <h2
@@ -82,11 +82,11 @@ export default function TestimonialsSection({ reviews = [] }) {
             return (
               <article
                 key={review._id}
-                className="flex min-h-[203px] w-full shrink-0 snap-start flex-col rounded-[12px] border border-[#F2E9EE] bg-white p-[16px] shadow-[0_8px_25px_rgba(236,22,140,0.05)] md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-48px)/3)] lg:p-[19px]"
+                className="flex min-h-[203px] w-full shrink-0 snap-start flex-col rounded-[12px] border border-[#E0E2E5] bg-white p-[16px] shadow-[0_4px_16px_rgba(0,0,0,0.04)] md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-48px)/3)] lg:p-[19px]"
               >
                 {/* Customer Header */}
                 <div className="mb-[14px] flex items-center gap-[15px] lg:mb-[17px] lg:gap-[19px]">
-                  <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#FCE7F1] lg:h-[58px] lg:w-[58px]">
+                  <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#EAF8DD] lg:h-[58px] lg:w-[58px]">
                     {review.customerAvatar ? (
                       <img
                         src={review.customerAvatar}
@@ -95,7 +95,7 @@ export default function TestimonialsSection({ reviews = [] }) {
                       />
                     ) : (
                       <User
-                        className="h-6 w-6 text-[#EC168C]"
+                        className="h-6 w-6 text-[#43AE55]"
                         strokeWidth={1.8}
                       />
                     )}
@@ -162,7 +162,7 @@ export default function TestimonialsSection({ reviews = [] }) {
                   className={`h-[14px] w-[14px] rounded-full transition-colors duration-200 ${
                     isActive
                       ? "bg-[#43AE55]"
-                      : "bg-[#F4C9DF] hover:bg-[#EC168C]/50"
+                      : "bg-[#D1D5DB] hover:bg-[#43AE55]/60"
                   }`}
                 />
               );

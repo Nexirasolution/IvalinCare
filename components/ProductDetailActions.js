@@ -93,7 +93,7 @@ export default function ProductDetailActions({ product }) {
         )}
 
         {hasDiscount && discountPercent > 0 && (
-          <span className="inline-flex items-center rounded-[8px] bg-[#FCE5F0] px-3 py-1 text-xs font-bold text-[#EC168C] sm:text-[13px]">
+          <span className="inline-flex items-center rounded-[8px] bg-[#EAF8DD] px-3 py-1 text-xs font-bold text-[#249E18] sm:text-[13px]">
             {discountPercent}% OFF
           </span>
         )}
@@ -150,7 +150,7 @@ export default function ProductDetailActions({ product }) {
             onClick={() => setQty((q) => Math.max(1, q - 1))}
             disabled={qty <= 1 || outOfStock}
             aria-label="Decrease quantity"
-            className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#171717] transition hover:bg-[#FCE7F1] hover:text-[#EC168C] disabled:cursor-not-allowed disabled:opacity-35"
+            className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#171717] transition hover:bg-[#EAF8DD] hover:text-[#43AE55] disabled:cursor-not-allowed disabled:opacity-35"
           >
             <Minus className="h-4 w-4" strokeWidth={2.2} />
           </button>
@@ -168,7 +168,7 @@ export default function ProductDetailActions({ product }) {
             }
             disabled={outOfStock || (activeStock > 0 && qty >= activeStock)}
             aria-label="Increase quantity"
-            className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#171717] transition hover:bg-[#FCE7F1] hover:text-[#EC168C] disabled:cursor-not-allowed disabled:opacity-35"
+            className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#171717] transition hover:bg-[#EAF8DD] hover:text-[#43AE55] disabled:cursor-not-allowed disabled:opacity-35"
           >
             <Plus className="h-4 w-4" strokeWidth={2.2} />
           </button>
@@ -199,7 +199,7 @@ export default function ProductDetailActions({ product }) {
       </div>
 
       {/* Horizontal Trust Highlights */}
-      <div className="grid grid-cols-1 gap-3 border-t border-[#F2E9EE] bg-white pt-5 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 border-t border-[#E5E7EB] pt-5 sm:grid-cols-3">
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EAF8DD] text-[#249E18]">
             <Truck className="h-4 w-4" strokeWidth={2} />
@@ -211,7 +211,7 @@ export default function ProductDetailActions({ product }) {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#FCE7F1] text-[#EC168C]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EAF8DD] text-[#249E18]">
             <ShieldCheck className="h-4 w-4" strokeWidth={2} />
           </span>
           <div>

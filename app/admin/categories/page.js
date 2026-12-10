@@ -251,7 +251,7 @@ export default function AdminCategoriesPage() {
             Active (visible in store)
           </label>
 
-          {error && <p className="text-sm text-[#EC168C]">{error}</p>}
+          {error && <p className="text-sm text-[#DC2626]">{error}</p>}
 
           <button
             type="submit"

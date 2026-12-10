@@ -165,7 +165,7 @@ export default function SalesReportGenerator() {
         )}
       </div>
 
-      {error && <p className="mt-3 text-sm text-[#EC168C]">{error}</p>}
+      {error && <p className="mt-3 text-sm text-[#DC2626]">{error}</p>}
 
       {report && (
         <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-3">

@@ -50,7 +50,7 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="en" className={`${playfair.variable} ${outfit.variable}`}>
-      <body className="font-body text-[#202020] bg-[#FFFFFF] antialiased pb-16 md:pb-0">
+      <body className="font-body text-[#171923] bg-[#F8F9FB] antialiased pb-16 md:pb-0">
         <CartProvider>
           {children}
           <FloatingWhatsApp whatsapp={settings.whatsapp} />

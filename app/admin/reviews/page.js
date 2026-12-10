@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Check, X, Trash2, Star } from "lucide-react";
 
 const STATUS_BADGE = {
-  pending: "bg-[#FCE8F1] text-[#EC168C]",
+  pending: "bg-[#FEF3C7] text-[#B45309]",
   approved: "bg-[#EAF8DD] text-[#168B20]",
   rejected: "bg-gray-100 text-[#666666]",
 };
@@ -183,7 +183,7 @@ export default function AdminReviewsPage() {
                       type="button"
                       disabled={busyId === rev._id}
                       onClick={() => updateStatus(rev._id, "rejected")}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#E9E5DB] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#666666] transition hover:border-[#EC168C] hover:text-[#EC168C] disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded-full border border-[#E9E5DB] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#666666] transition hover:border-[#DC2626] hover:text-[#DC2626] disabled:opacity-50"
                     >
                       <X className="h-3.5 w-3.5" />
                       <span>Reject</span>
@@ -195,7 +195,7 @@ export default function AdminReviewsPage() {
                     disabled={busyId === rev._id}
                     onClick={() => deleteReview(rev._id)}
                     aria-label="Delete review"
-                    className="inline-flex items-center gap-1 rounded-full border border-[#E9E5DB] bg-white px-3 py-1.5 text-xs font-semibold text-[#EC168C] transition hover:bg-[#FCE8F1] disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#E9E5DB] bg-white px-3 py-1.5 text-xs font-semibold text-[#DC2626] transition hover:bg-[#FEE2E2] disabled:opacity-50"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>Delete</span>

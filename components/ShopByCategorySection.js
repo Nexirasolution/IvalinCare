@@ -8,7 +8,7 @@ export default function ShopByCategorySection({ categories = [] }) {
   return (
     <section
       aria-labelledby="shop-by-category-heading"
-      className="w-full bg-white px-[18px] py-8 md:px-[28px] md:py-10 lg:px-[38px] lg:py-[38px]"
+      className="w-full bg-[#F8F9FB] px-[18px] py-8 md:px-[28px] md:py-10 lg:px-[38px] lg:py-[38px]"
     >
       <div className="mx-auto w-full max-w-[1760px]">
         {/* Header Row */}
@@ -22,7 +22,7 @@ export default function ShopByCategorySection({ categories = [] }) {
 
           <Link
             href="/categories"
-            className="group inline-flex shrink-0 items-center gap-[10px] text-[15px] font-medium text-[#43AE55] transition-colors duration-200 hover:text-[#EC168C] sm:text-[17px] lg:text-[20px]"
+            className="group inline-flex shrink-0 items-center gap-[10px] text-[15px] font-medium text-[#43AE55] transition-colors duration-200 hover:text-[#217A3A] sm:text-[17px] lg:text-[20px]"
           >
             <span>View All Categories</span>
             <ArrowRight

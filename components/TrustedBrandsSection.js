@@ -2,7 +2,7 @@
 
 function BrandLogoCard({ storeName }) {
   return (
-    <div className="flex h-[85px] w-full items-center justify-center rounded-[12px] border border-[#F2E9EE] bg-white p-4 shadow-[0_6px_18px_rgba(236,22,140,0.04)] transition-all duration-[250ms] ease-out hover:-translate-y-[3px] hover:border-[#EC168C]/45 min-[376px]:h-[95px] md:h-[105px] lg:h-[110px] lg:p-5 min-[1440px]:h-[117px]">
+    <div className="flex h-[85px] w-full items-center justify-center rounded-[12px] border border-[#E5E7EB] bg-white p-4 shadow-[0_6px_18px_rgba(0,0,0,0.04)] transition-all duration-[250ms] ease-out hover:-translate-y-[3px] hover:border-[#43AE55]/50 min-[376px]:h-[95px] md:h-[105px] lg:h-[110px] lg:p-5 min-[1440px]:h-[117px]">
       <img
         src="/images/logo.png"
         alt={storeName}
@@ -21,7 +21,7 @@ export default function TrustedBrandsSection({ storeName = "Ivalincare" }) {
   return (
     <section
       aria-labelledby="trusted-brands-heading"
-      className="w-full bg-white px-[18px] pb-[46px] pt-[36px] md:px-[28px] lg:px-[46px] lg:pt-[56px]"
+      className="w-full bg-[#F8F9FB] px-[18px] pb-[46px] pt-[36px] md:px-[28px] lg:px-[46px] lg:pt-[56px]"
     >
       <div className="mx-auto w-full max-w-[1760px]">
         <h2

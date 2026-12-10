@@ -9,9 +9,7 @@
   --ivalin-green-hover: #369A48;
   --ivalin-green-price: #249E18;
   --ivalin-soft-green: #EAF8DD;
-  --ivalin-pink: #EC168C;
-  --ivalin-soft-pink: #FCE7F1;
-  --ivalin-border: #F2E9EE;
+  --ivalin-border: #E5E7EB;
 }
 
 html {
@@ -20,8 +18,8 @@ html {
 }
 
 body {
-  background-color: #FFFFFF;
-  color: #202020;
+  background-color: #F8F9FB;
+  color: #171923;
   overflow-x: hidden;
   max-width: 100vw;
 }

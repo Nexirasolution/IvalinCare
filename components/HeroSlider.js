@@ -41,8 +41,8 @@ export default function HeroSlider() {
 
   if (loading) {
     return (
-      <section className="w-full bg-white px-[18px] pt-5 md:px-[28px] md:pt-7 lg:px-[48px] lg:pt-[35px]">
-        <div className="mx-auto h-[240px] w-full max-w-[1760px] animate-pulse rounded-[9px] bg-[#FCE0D8] sm:h-[340px] md:h-[460px] lg:h-[540px] xl:h-[600px] 2xl:h-[648px]" />
+      <section className="w-full bg-[#F8F9FB] px-[18px] pt-5 md:px-[28px] md:pt-7 lg:px-[48px] lg:pt-[35px]">
+        <div className="mx-auto h-[240px] w-full max-w-[1760px] animate-pulse rounded-[9px] bg-[#EAF8DD] sm:h-[340px] md:h-[460px] lg:h-[540px] xl:h-[600px] 2xl:h-[648px]" />
       </section>
     );
   }
@@ -50,8 +50,8 @@ export default function HeroSlider() {
   const displaySlides = slides.length > 0 ? slides : [DEFAULT_HERO_SLIDE];
 
   return (
-    <section className="hero-slider relative w-full bg-white px-[18px] pt-5 md:px-[28px] md:pt-7 lg:px-[48px] lg:pt-[35px]">
-      <div className="mx-auto w-full max-w-[1760px] overflow-hidden rounded-[9px] bg-[#FCE0D8]">
+    <section className="hero-slider relative w-full bg-[#F8F9FB] px-[18px] pt-5 md:px-[28px] md:pt-7 lg:px-[48px] lg:pt-[35px]">
+      <div className="mx-auto w-full max-w-[1760px] overflow-hidden rounded-[9px] bg-[#EAF8DD]">
         <Swiper
           modules={[Autoplay, Pagination]}
           autoplay={

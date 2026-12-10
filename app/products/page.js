@@ -19,11 +19,11 @@ export default async function ProductsPage({ searchParams }) {
   const settings = await getSettings();
 
   return (
-    <div className="min-h-screen bg-white text-[#171923]">
+    <div className="min-h-screen bg-[#F8F9FB] text-[#171923]">
       <Navbar settings={settings} />
 
       {/* Clean White Header */}
-      <section className="border-b border-[#F2E9EE] bg-white">
+      <section className="border-b border-[#E5E7EB] bg-white">
         <div className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
           <nav
             aria-label="Breadcrumb"
@@ -31,9 +31,9 @@ export default async function ProductsPage({ searchParams }) {
           >
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-[#737373] transition hover:text-[#EC168C]"
+              className="inline-flex items-center gap-1.5 text-[#737373] transition hover:text-[#43AE55]"
             >
-              <Home className="h-3.5 w-3.5 text-[#EC168C]" strokeWidth={2} />
+              <Home className="h-3.5 w-3.5 text-[#43AE55]" strokeWidth={2} />
               <span>Home</span>
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-[#9CA3AF]" />
@@ -51,7 +51,7 @@ export default async function ProductsPage({ searchParams }) {
       </section>
 
       {/* Main Two-Column Products Area */}
-      <main className="mx-auto max-w-[1600px] bg-white px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+      <main className="mx-auto max-w-[1600px] bg-[#F8F9FB] px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
         <Suspense
           fallback={
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-[290px_1fr]">

@@ -71,15 +71,15 @@ export default function Footer({ settings: initialSettings }) {
   );
 
   return (
-    <footer className="relative w-full overflow-hidden border-t border-[#F0DDE5] bg-[#FFF5F8] text-[#716773]">
+    <footer className="relative w-full overflow-hidden border-t border-[#E5E7EB] bg-white text-[#62666D]">
       {/* Subtle Light Green Decorative Corner Accents */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#EAF8DD]/70 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#EAF8DD]/65 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#EAF8DD]/65 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#EAF8DD]/60 blur-3xl"
       />
 
       {/* Main Footer Columns */}
@@ -98,7 +98,7 @@ export default function Footer({ settings: initialSettings }) {
             </Link>
 
             {settings?.seoDescription && (
-              <p className="mt-5 max-w-sm text-[15px] leading-[1.6] text-[#716773] lg:text-[17px]">
+              <p className="mt-5 max-w-sm text-[15px] leading-[1.6] text-[#62666D] lg:text-[17px]">
                 {settings.seoDescription}
               </p>
             )}
@@ -113,9 +113,9 @@ export default function Footer({ settings: initialSettings }) {
                     rel="noopener noreferrer"
                     aria-label={label}
                     title={label}
-                    className="inline-flex items-center justify-center text-[#B51F78] transition-colors duration-200 hover:text-[#8F145D]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#E5E7EB] bg-[#F8F9FB] text-[#217A3A] transition-colors duration-200 hover:border-[#43AE55] hover:bg-[#EAF8DD] hover:text-[#176B2B]"
                   >
-                    <Icon className="h-[21px] w-[21px]" />
+                    <Icon className="h-[19px] w-[19px]" />
                   </a>
                 ))}
               </div>
@@ -124,14 +124,14 @@ export default function Footer({ settings: initialSettings }) {
 
           {/* Column 2: Quick Links / Shop Categories */}
           <div className="text-left">
-            <h3 className="mb-3 text-[19px] font-bold text-[#25202A] lg:mb-4 lg:text-[21px]">
+            <h3 className="mb-3 text-[19px] font-bold text-[#171923] lg:mb-4 lg:text-[21px]">
               Shop
             </h3>
-            <ul className="flex flex-col text-[15px] leading-[2.3] text-[#716773] lg:text-[17px]">
+            <ul className="flex flex-col text-[15px] leading-[2.3] text-[#62666D] lg:text-[17px]">
               <li>
                 <Link
                   href="/products"
-                  className="transition-colors duration-200 hover:text-[#B51F78]"
+                  className="transition-colors duration-200 hover:text-[#43AE55]"
                 >
                   All Products
                 </Link>
@@ -140,7 +140,7 @@ export default function Footer({ settings: initialSettings }) {
                 <li key={cat._id}>
                   <Link
                     href={`/products?category=${cat._id}`}
-                    className="transition-colors duration-200 hover:text-[#B51F78]"
+                    className="transition-colors duration-200 hover:text-[#43AE55]"
                   >
                     {cat.name}
                   </Link>
@@ -151,14 +151,14 @@ export default function Footer({ settings: initialSettings }) {
 
           {/* Column 3: Explore / Customer Service */}
           <div className="text-left">
-            <h3 className="mb-3 text-[19px] font-bold text-[#25202A] lg:mb-4 lg:text-[21px]">
+            <h3 className="mb-3 text-[19px] font-bold text-[#171923] lg:mb-4 lg:text-[21px]">
               Customer Service
             </h3>
-            <ul className="flex flex-col text-[15px] leading-[2.3] text-[#716773] lg:text-[17px]">
+            <ul className="flex flex-col text-[15px] leading-[2.3] text-[#62666D] lg:text-[17px]">
               <li>
                 <Link
                   href="/categories"
-                  className="transition-colors duration-200 hover:text-[#B51F78]"
+                  className="transition-colors duration-200 hover:text-[#43AE55]"
                 >
                   Categories
                 </Link>
@@ -166,7 +166,7 @@ export default function Footer({ settings: initialSettings }) {
               <li>
                 <Link
                   href="/track-order"
-                  className="transition-colors duration-200 hover:text-[#B51F78]"
+                  className="transition-colors duration-200 hover:text-[#43AE55]"
                 >
                   Track Order
                 </Link>
@@ -174,7 +174,7 @@ export default function Footer({ settings: initialSettings }) {
               <li>
                 <Link
                   href="/cart"
-                  className="transition-colors duration-200 hover:text-[#B51F78]"
+                  className="transition-colors duration-200 hover:text-[#43AE55]"
                 >
                   Shopping Cart
                 </Link>
@@ -182,7 +182,7 @@ export default function Footer({ settings: initialSettings }) {
               <li>
                 <Link
                   href="/about"
-                  className="transition-colors duration-200 hover:text-[#B51F78]"
+                  className="transition-colors duration-200 hover:text-[#43AE55]"
                 >
                   About {storeName}
                 </Link>
@@ -193,23 +193,23 @@ export default function Footer({ settings: initialSettings }) {
           {/* Column 4: Contact Us */}
           {hasContactInfo && (
             <div className="text-left">
-              <h3 className="mb-3 text-[19px] font-bold text-[#25202A] lg:mb-4 lg:text-[21px]">
+              <h3 className="mb-3 text-[19px] font-bold text-[#171923] lg:mb-4 lg:text-[21px]">
                 Contact Us
               </h3>
-              <ul className="flex flex-col gap-[17px] text-[15px] text-[#716773] lg:text-[17px]">
+              <ul className="flex flex-col gap-[17px] text-[15px] text-[#62666D] lg:text-[17px]">
                 {settings?.address && (
                   <li className="flex items-start gap-[12px]">
-                    <MapPin className="mt-1 h-[20px] w-[20px] shrink-0 text-[#B51F78]" />
+                    <MapPin className="mt-1 h-[20px] w-[20px] shrink-0 text-[#43AE55]" />
                     <span className="leading-relaxed">{settings.address}</span>
                   </li>
                 )}
 
                 {settings?.phone && (
                   <li className="flex items-center gap-[12px]">
-                    <Phone className="h-[20px] w-[20px] shrink-0 text-[#B51F78]" />
+                    <Phone className="h-[20px] w-[20px] shrink-0 text-[#43AE55]" />
                     <a
                       href={`tel:${settings.phone}`}
-                      className="transition-colors duration-200 hover:text-[#B51F78]"
+                      className="transition-colors duration-200 hover:text-[#43AE55]"
                     >
                       {settings.phone}
                     </a>
@@ -218,10 +218,10 @@ export default function Footer({ settings: initialSettings }) {
 
                 {settings?.email && (
                   <li className="flex items-center gap-[12px]">
-                    <Mail className="h-[20px] w-[20px] shrink-0 text-[#B51F78]" />
+                    <Mail className="h-[20px] w-[20px] shrink-0 text-[#43AE55]" />
                     <a
                       href={`mailto:${settings.email}`}
-                      className="break-all transition-colors duration-200 hover:text-[#B51F78]"
+                      className="break-all transition-colors duration-200 hover:text-[#43AE55]"
                     >
                       {settings.email}
                     </a>
@@ -230,12 +230,12 @@ export default function Footer({ settings: initialSettings }) {
 
                 {whatsappDigits && (
                   <li className="flex items-center gap-[12px]">
-                    <MessageCircle className="h-[20px] w-[20px] shrink-0 text-[#B51F78]" />
+                    <MessageCircle className="h-[20px] w-[20px] shrink-0 text-[#43AE55]" />
                     <a
                       href={`https://wa.me/${whatsappDigits}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="transition-colors duration-200 hover:text-[#B51F78]"
+                      className="transition-colors duration-200 hover:text-[#43AE55]"
                     >
                       WhatsApp: {settings.whatsapp}
                     </a>
@@ -244,7 +244,7 @@ export default function Footer({ settings: initialSettings }) {
 
                 {settings?.deliveryTime && (
                   <li className="flex items-center gap-[12px]">
-                    <Clock className="h-[20px] w-[20px] shrink-0 text-[#B51F78]" />
+                    <Clock className="h-[20px] w-[20px] shrink-0 text-[#43AE55]" />
                     <span>Delivery: {settings.deliveryTime}</span>
                   </li>
                 )}
@@ -255,8 +255,8 @@ export default function Footer({ settings: initialSettings }) {
       </div>
 
       {/* Bottom Copyright & Credit Bar */}
-      <div className="relative z-10 border-t border-[#F0DDE5] bg-[#FCEEF3] px-[20px] py-[20px] md:px-[28px] lg:px-[52px] lg:py-[23px]">
-        <div className="mx-auto flex w-full max-w-[1760px] flex-col items-start justify-between gap-[12px] text-[14px] text-[#716773] sm:flex-row sm:items-center lg:text-[15px]">
+      <div className="relative z-10 border-t border-[#E5E7EB] bg-[#F8F9FB] px-[20px] py-[20px] md:px-[28px] lg:px-[52px] lg:py-[23px]">
+        <div className="mx-auto flex w-full max-w-[1760px] flex-col items-start justify-between gap-[12px] text-[14px] text-[#62666D] sm:flex-row sm:items-center lg:text-[15px]">
           <p>
             © {new Date().getFullYear()} {storeName}. All Rights Reserved.
           </p>
@@ -264,7 +264,7 @@ export default function Footer({ settings: initialSettings }) {
           <p className="flex flex-wrap items-center gap-2">
             <span
               aria-hidden="true"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/80 text-[#B51F78]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#EAF8DD] text-[#217A3A]"
             >
               <Code className="h-3.5 w-3.5" strokeWidth={2.2} />
             </span>
@@ -274,7 +274,7 @@ export default function Footer({ settings: initialSettings }) {
                 href="https://www.nexirasolution.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#B51F78] transition-colors hover:underline"
+                className="font-semibold text-[#217A3A] transition-colors hover:text-[#43AE55] hover:underline"
               >
                 Nexira Solution
               </a>

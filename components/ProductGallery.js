@@ -97,7 +97,7 @@ export default function ProductGallery({ media = [], productName }) {
             type="button"
             onClick={() => scrollThumbs(-1)}
             aria-label="Previous product image"
-            className="mb-2.5 hidden h-8 w-8 items-center justify-center rounded-[8px] border border-[#F2E9EE] bg-white text-[#171717] transition hover:border-[#EC168C] hover:text-[#EC168C] md:flex"
+            className="mb-2.5 hidden h-8 w-8 items-center justify-center rounded-[8px] border border-[#E5E7EB] bg-white text-[#171717] transition hover:border-[#43AE55] hover:text-[#43AE55] md:flex"
           >
             <ChevronUp className="h-4 w-4" strokeWidth={2.2} />
           </button>
@@ -122,7 +122,7 @@ export default function ProductGallery({ media = [], productName }) {
                   className={`relative h-[64px] w-[64px] shrink-0 overflow-hidden rounded-[8px] bg-white p-1 transition duration-200 md:h-[76px] md:w-[76px] ${
                     isActive
                       ? "border-2 border-[#43AE55] shadow-sm"
-                      : "border border-[#F2E9EE] hover:border-[#EC168C]/60"
+                      : "border border-[#E5E7EB] hover:border-[#43AE55]/60"
                   }`}
                 >
                   {itemIsVideo ? (
@@ -153,7 +153,7 @@ export default function ProductGallery({ media = [], productName }) {
             type="button"
             onClick={() => scrollThumbs(1)}
             aria-label="Next product image"
-            className="mt-2.5 hidden h-8 w-8 items-center justify-center rounded-[8px] border border-[#F2E9EE] bg-white text-[#171717] transition hover:border-[#EC168C] hover:text-[#EC168C] md:flex"
+            className="mt-2.5 hidden h-8 w-8 items-center justify-center rounded-[8px] border border-[#E5E7EB] bg-white text-[#171717] transition hover:border-[#43AE55] hover:text-[#43AE55] md:flex"
           >
             <ChevronDown className="h-4 w-4" strokeWidth={2.2} />
           </button>
@@ -165,7 +165,7 @@ export default function ProductGallery({ media = [], productName }) {
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="group relative mx-auto aspect-square w-full max-w-[560px] touch-pan-y select-none overflow-hidden rounded-[12px] border border-[#F2E9EE] bg-white p-[16px] shadow-[0_8px_25px_rgba(236,22,140,0.05)]"
+          className="group relative mx-auto aspect-square w-full max-w-[560px] touch-pan-y select-none overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white p-[16px] shadow-[0_6px_18px_rgba(0,0,0,0.04)]"
         >
           {active && (
             <div

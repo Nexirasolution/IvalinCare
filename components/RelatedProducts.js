@@ -40,7 +40,7 @@ export default function RelatedProducts({ products = [], categoryId }) {
   return (
     <section
       aria-labelledby="related-products-heading"
-      className="w-full border-t border-[#F2E9EE] bg-white"
+      className="w-full border-t border-[#E5E7EB] bg-[#F8F9FB]"
     >
       <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-[4%] lg:py-14">
         {/* Header */}
@@ -55,7 +55,7 @@ export default function RelatedProducts({ products = [], categoryId }) {
           {categoryId && (
             <Link
               href={`/products?category=${categoryId}`}
-              className="group inline-flex shrink-0 items-center gap-2 text-[15px] font-medium text-[#43AE55] transition-colors hover:text-[#EC168C] sm:text-[17px]"
+              className="group inline-flex shrink-0 items-center gap-2 text-[15px] font-medium text-[#43AE55] transition-colors hover:text-[#217A3A] sm:text-[17px]"
             >
               <span>View All</span>
               <ArrowRight

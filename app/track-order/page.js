@@ -46,9 +46,9 @@ function ParcelIllustration() {
       >
         <defs>
           <radialGradient id="parcelAura" cx="50%" cy="55%" r="50%">
-            <stop offset="0%" stopColor="#FCE7F2" stopOpacity="0.95" />
-            <stop offset="65%" stopColor="#FDF2F8" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#FFF9FC" stopOpacity="0" />
+            <stop offset="0%" stopColor="#EAF8DD" stopOpacity="0.95" />
+            <stop offset="65%" stopColor="#F0F8EB" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#F8F9FB" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="boxTop" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#F5D3A9" />
@@ -62,9 +62,9 @@ function ParcelIllustration() {
             <stop offset="0%" stopColor="#D79E65" />
             <stop offset="100%" stopColor="#C1844B" />
           </linearGradient>
-          <linearGradient id="pinPink" x1="20%" y1="0%" x2="80%" y2="100%">
-            <stop offset="0%" stopColor="#FF48A5" />
-            <stop offset="100%" stopColor="#EC168C" />
+          <linearGradient id="pinGreen" x1="20%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stopColor="#58D66C" />
+            <stop offset="100%" stopColor="#249E18" />
           </linearGradient>
           <linearGradient id="leafGreenL" x1="0%" y1="100%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#159B20" />
@@ -77,18 +77,18 @@ function ParcelIllustration() {
             <stop offset="100%" stopColor="#B8F25A" />
           </linearGradient>
           <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
-            <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#EC168C" floodOpacity="0.14" />
+            <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#43AE55" floodOpacity="0.16" />
           </filter>
         </defs>
 
-        {/* Soft Pink Organic Blob Behind Parcel */}
+        {/* Soft Green Organic Blob Behind Parcel */}
         <path
           d="M92,188 C62,138 104,76 176,72 C244,68 332,54 368,108 C406,164 366,246 286,262 C206,278 122,238 92,188 Z"
           fill="url(#parcelAura)"
         />
 
         {/* Ground Shadow Under Parcel */}
-        <ellipse cx="230" cy="264" rx="115" ry="14" fill="#E8C6D8" fillOpacity="0.45" />
+        <ellipse cx="230" cy="264" rx="115" ry="14" fill="#CBE4C6" fillOpacity="0.5" />
 
         {/* Left Botanical Leaves */}
         <g>
@@ -150,15 +150,15 @@ function ParcelIllustration() {
             strokeOpacity="0.6"
           />
 
-          {/* Pink Packing Ribbon Across Top and Front */}
+          {/* Green Packing Ribbon Across Top and Front */}
           <polygon
             points="170,128 196,123 268,149 242,156"
-            fill="#F472B6"
+            fill="#6EE787"
             opacity="0.92"
           />
           <polygon
             points="168,143 196,153 196,184 182,175 168,174"
-            fill="#EC168C"
+            fill="#43AE55"
           />
 
           {/* Barcode Sticker on Front Face */}
@@ -184,23 +184,23 @@ function ParcelIllustration() {
               fontSize="16"
             >
               Ivalin
-              <tspan fill="#EC168C">care</tspan>
+              <tspan fill="#43AE55">care</tspan>
             </text>
           </g>
         </g>
 
-        {/* Pink Sparkle / Motion Lines */}
-        <g stroke="#F472B6" strokeWidth="3" strokeLinecap="round">
+        {/* Green Sparkle / Motion Lines */}
+        <g stroke="#43AE55" strokeWidth="3" strokeLinecap="round">
           <line x1="158" y1="68" x2="144" y2="56" />
           <line x1="176" y1="54" x2="170" y2="38" />
           <line x1="148" y1="88" x2="132" y2="86" />
         </g>
 
-        {/* Pink 3D Location Pin on Top */}
+        {/* Green 3D Location Pin on Top */}
         <g filter="url(#softShadow)">
           <path
             d="M231,26 C206,26 186,46 186,71 C186,102 222,134 228,140 C230,142 232,142 234,140 C240,134 276,102 276,71 C276,46 256,26 231,26 Z"
-            fill="url(#pinPink)"
+            fill="url(#pinGreen)"
           />
           <circle cx="231" cy="70" r="18" fill="#FFFFFF" />
         </g>
@@ -367,7 +367,7 @@ export default function TrackOrderPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#171717]">
+    <div className="flex min-h-screen flex-col bg-[#F8F9FB] text-[#171717]">
       <style>{`
         @keyframes trackFadeUp {
           from { opacity: 0; transform: translateY(12px); }
@@ -384,9 +384,9 @@ export default function TrackOrderPage() {
 
       <Navbar settings={settings} />
 
-      <main className="flex-1 bg-white">
+      <main className="flex-1 bg-[#F8F9FB]">
         {/* Clean White Page Header */}
-        <section className="border-b border-[#F2E9EE] bg-white">
+        <section className="border-b border-[#E5E7EB] bg-white">
           <div className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
             <nav
               aria-label="Breadcrumb"
@@ -394,9 +394,9 @@ export default function TrackOrderPage() {
             >
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 text-[#737373] transition hover:text-[#EC168C]"
+                className="inline-flex items-center gap-1.5 text-[#737373] transition hover:text-[#43AE55]"
               >
-                <Home className="h-3.5 w-3.5 text-[#EC168C]" strokeWidth={2} />
+                <Home className="h-3.5 w-3.5 text-[#43AE55]" strokeWidth={2} />
                 <span>Home</span>
               </Link>
               <ChevronRight className="h-3.5 w-3.5 text-[#9CA3AF]" />
@@ -404,7 +404,7 @@ export default function TrackOrderPage() {
             </nav>
 
             <div className="track-fade-1 mt-3">
-              <span className="inline-flex rounded-[8px] bg-[#FCE7F1] px-3 py-1 text-[11px] font-semibold uppercase tracking-[2px] text-[#EC168C]">
+              <span className="inline-flex rounded-[8px] bg-[#EAF8DD] px-3 py-1 text-[11px] font-semibold uppercase tracking-[2px] text-[#249E18]">
                 Order Status
               </span>
               <h1 className="mt-2.5 text-[28px] font-bold leading-[1.2] tracking-tight text-[#171717] sm:text-[34px] lg:text-[38px]">
@@ -475,7 +475,7 @@ export default function TrackOrderPage() {
             {error && (
               <div
                 role="alert"
-                className="mt-5 flex max-w-2xl items-center gap-2.5 rounded-[12px] border border-[#F5C6DC] bg-[#F8EAF1]/65 px-4 py-3 text-sm font-medium text-[#E83E8C] sm:text-[15px]"
+                className="mt-5 flex max-w-2xl items-center gap-2.5 rounded-[12px] border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#DC2626] sm:text-[15px]"
               >
                 <AlertCircle className="h-5 w-5 shrink-0" />
                 <span>{error}</span>
@@ -485,7 +485,7 @@ export default function TrackOrderPage() {
         </section>
 
         {/* Results or Empty State Area */}
-        <section className="mx-auto max-w-[1360px] bg-white px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
+        <section className="mx-auto max-w-[1360px] bg-[#F8F9FB] px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
           {orders && orders.length > 0 && (
             <div className="space-y-6">
               {orders.map((order) => {
@@ -495,10 +495,10 @@ export default function TrackOrderPage() {
                 return (
                   <article
                     key={order._id}
-                    className="rounded-[12px] border border-[#F2E9EE] bg-white p-5 shadow-[0_8px_25px_rgba(236,22,140,0.05)] sm:p-7"
+                    className="rounded-[12px] border border-[#E5E7EB] bg-white p-5 shadow-[0_6px_18px_rgba(0,0,0,0.04)] sm:p-7"
                   >
                     {/* Order Header Row */}
-                    <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#F3EBF0] pb-5">
+                    <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E7EB] pb-5">
                       <div>
                         <div className="flex flex-wrap items-center gap-2.5">
                           <h2 className="text-xl font-bold text-[#171717] sm:text-2xl">
@@ -507,7 +507,7 @@ export default function TrackOrderPage() {
                           <span
                             className={`inline-flex items-center rounded-[8px] px-3 py-1 text-xs font-semibold ${
                               isCancelled
-                                ? "bg-[#FCE7F1] text-[#EC168C]"
+                                ? "bg-[#FEE2E2] text-[#DC2626]"
                                 : "bg-[#EAF8DD] text-[#249E18]"
                             }`}
                           >
@@ -517,7 +517,7 @@ export default function TrackOrderPage() {
 
                         <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#737373] sm:text-sm">
                           <span className="inline-flex items-center gap-1.5">
-                            <Calendar className="h-4 w-4 text-[#EC168C]" />
+                            <Calendar className="h-4 w-4 text-[#43AE55]" />
                             Placed on{" "}
                             {new Date(order.createdAt).toLocaleDateString("en-IN", {
                               day: "numeric",
@@ -539,7 +539,7 @@ export default function TrackOrderPage() {
                         <span className="text-xs font-medium text-[#737373]">
                           Order Total
                         </span>
-                        <span className="text-2xl font-bold tabular-nums text-[#EC168C]">
+                        <span className="text-2xl font-bold tabular-nums text-[#249E18]">
                           ₹{Number(order.total || 0).toLocaleString("en-IN")}
                         </span>
                         <span className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold">
@@ -552,7 +552,7 @@ export default function TrackOrderPage() {
                               order.paymentStatus === "paid"
                                 ? "text-[#43AE55]"
                                 : order.paymentStatus === "failed"
-                                ? "text-[#E83E8C]"
+                                ? "text-[#DC2626]"
                                 : "text-[#737373]"
                             }
                           >
@@ -606,7 +606,7 @@ export default function TrackOrderPage() {
                                       isCompleted
                                         ? "bg-[#43AE55] text-white"
                                         : isActive
-                                        ? "border-2 border-[#EC168C] bg-[#FCE7F1] text-[#EC168C]"
+                                        ? "border-2 border-[#43AE55] bg-[#EAF8DD] text-[#249E18]"
                                         : "bg-[#EAEAEA] text-[#737373]"
                                     }`}
                                   >
@@ -645,8 +645,8 @@ export default function TrackOrderPage() {
                             })}
                           </div>
                         ) : (
-                          <div className="rounded-[12px] border border-[#F5C6DC] bg-[#F8EAF1]/65 p-4">
-                            <p className="text-sm font-bold text-[#E83E8C]">
+                          <div className="rounded-[12px] border border-[#FECACA] bg-[#FEF2F2] p-4">
+                            <p className="text-sm font-bold text-[#DC2626]">
                               This order was cancelled.
                             </p>
                             {order.cancellation?.reason && (
@@ -730,9 +730,9 @@ export default function TrackOrderPage() {
                         )}
 
                         {/* Order Items */}
-                        <div className="rounded-[12px] border border-[#F2E9EE] bg-white p-5">
+                        <div className="rounded-[12px] border border-[#E5E7EB] bg-white p-5">
                           <h3 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#171717]">
-                            <Package className="h-4 w-4 text-[#EC168C]" />
+                            <Package className="h-4 w-4 text-[#43AE55]" />
                             <span>Order Items</span>
                           </h3>
                           <div className="space-y-3">
@@ -908,7 +908,7 @@ export default function TrackOrderPage() {
                                         <p
                                           className={`text-xs font-medium ${
                                             reviewFeedback.type === "error"
-                                              ? "text-[#E83E8C]"
+                                              ? "text-[#DC2626]"
                                               : "text-[#43AE55]"
                                           }`}
                                         >
@@ -926,7 +926,7 @@ export default function TrackOrderPage() {
                             <p
                               className={`mt-2.5 text-xs font-semibold ${
                                 reviewFeedback.type === "error"
-                                  ? "text-[#E83E8C]"
+                                  ? "text-[#DC2626]"
                                   : "text-[#43AE55]"
                               }`}
                             >
@@ -936,9 +936,9 @@ export default function TrackOrderPage() {
                         </div>
 
                         {/* Shipping Address */}
-                        <div className="rounded-[12px] border border-[#F2E9EE] bg-white p-5">
+                        <div className="rounded-[12px] border border-[#E5E7EB] bg-white p-5">
                           <h3 className="mb-2.5 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#171717]">
-                            <MapPin className="h-4 w-4 text-[#EC168C]" />
+                            <MapPin className="h-4 w-4 text-[#43AE55]" />
                             <span>Shipping Address</span>
                           </h3>
                           <div className="space-y-1 text-sm text-[#737373]">

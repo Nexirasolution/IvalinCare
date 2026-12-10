@@ -123,11 +123,11 @@ export default async function ProductDetailPage({ params }) {
   ];
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-white text-[#171923]">
+    <div className="min-h-screen overflow-x-hidden bg-[#F8F9FB] text-[#171923]">
       <Navbar settings={settings} />
 
       {/* Main Product Showcase Section */}
-      <section className="bg-white">
+      <section className="bg-[#F8F9FB]">
         <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-[4%] lg:py-10">
           {/* Top-Left Back Button */}
           <div className="mb-4 lg:mb-6">
@@ -141,7 +141,7 @@ export default async function ProductDetailPage({ params }) {
               {media.length > 0 ? (
                 <ProductGallery media={media} productName={product.name} />
               ) : (
-                <div className="mx-auto flex aspect-square w-full max-w-[560px] items-center justify-center rounded-[12px] border border-[#F2E9EE] bg-white p-4 text-[#43AE55]/30 shadow-[0_8px_25px_rgba(236,22,140,0.05)]">
+                <div className="mx-auto flex aspect-square w-full max-w-[560px] items-center justify-center rounded-[12px] border border-[#E5E7EB] bg-white p-4 text-[#43AE55]/30 shadow-[0_6px_18px_rgba(0,0,0,0.04)]">
                   <LeafIcon className="h-20 w-20" />
                 </div>
               )}
@@ -152,7 +152,7 @@ export default async function ProductDetailPage({ params }) {
               {/* Category & Availability Badges */}
               <div className="flex flex-wrap items-center gap-2.5">
                 {product.category?.name && (
-                  <span className="inline-flex items-center rounded-[8px] bg-[#FCE7F1] px-3.5 py-1.5 text-xs font-semibold text-[#EC168C] sm:text-sm">
+                  <span className="inline-flex items-center rounded-[8px] border border-[#B8E59D]/60 bg-[#EAF8DD] px-3.5 py-1.5 text-xs font-semibold text-[#249E18] sm:text-sm">
                     {product.category.name}
                   </span>
                 )}
@@ -161,12 +161,12 @@ export default async function ProductDetailPage({ params }) {
                   className={`inline-flex items-center gap-1.5 rounded-[8px] px-3.5 py-1.5 text-xs font-semibold sm:text-sm ${
                     inStock
                       ? "bg-[#EAF8DD] text-[#249E18]"
-                      : "bg-[#FCE7F1] text-[#EC168C]"
+                      : "bg-[#F3F4F6] text-[#60646C]"
                   }`}
                 >
                   <span
                     className={`h-2 w-2 rounded-full ${
-                      inStock ? "bg-[#249E18]" : "bg-[#EC168C]"
+                      inStock ? "bg-[#249E18]" : "bg-[#60646C]"
                     }`}
                   />
                   <span>{inStock ? "In Stock" : "Out of Stock"}</span>

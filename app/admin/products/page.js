@@ -366,12 +366,12 @@ export default function AdminProductsPage() {
 
               <div className="mt-3 flex items-center justify-between border-t border-[#E9E5DB] pt-3 text-sm">
                 <span className="font-semibold text-ink">₹{p.price}</span>
-                <span className={p.stock <= p.lowStockThreshold ? "font-semibold text-[#EC168C]" : "text-ink/70"}>
+                <span className={p.stock <= p.lowStockThreshold ? "font-semibold text-[#DC2626]" : "text-ink/70"}>
                   Stock: {p.stock}
                 </span>
                 <div className="flex gap-3">
                   <button onClick={() => openEdit(p)} className="text-xs font-semibold text-forest hover:underline">Edit</button>
-                  <button onClick={() => handleDelete(p._id)} className="text-xs font-semibold text-[#EC168C] hover:underline">Delete</button>
+                  <button onClick={() => handleDelete(p._id)} className="text-xs font-semibold text-[#DC2626] hover:underline">Delete</button>
                 </div>
               </div>
             </div>
@@ -428,7 +428,7 @@ export default function AdminProductsPage() {
                   <td className="px-4 py-3 text-ink/70">{p.category?.name}</td>
                   <td className="px-4 py-3 text-ink/70">₹{p.price}</td>
                   <td className="px-4 py-3">
-                    <span className={p.stock <= p.lowStockThreshold ? "font-semibold text-[#EC168C]" : "text-ink/70"}>
+                    <span className={p.stock <= p.lowStockThreshold ? "font-semibold text-[#DC2626]" : "text-ink/70"}>
                       {p.stock}
                     </span>
                   </td>
@@ -439,7 +439,7 @@ export default function AdminProductsPage() {
                   </td>
                   <td className="px-4 py-3 text-right">
                     <button onClick={() => openEdit(p)} className="mr-3 text-xs font-semibold text-forest hover:underline">Edit</button>
-                    <button onClick={() => handleDelete(p._id)} className="text-xs font-semibold text-[#EC168C] hover:underline">Delete</button>
+                    <button onClick={() => handleDelete(p._id)} className="text-xs font-semibold text-[#DC2626] hover:underline">Delete</button>
                   </td>
                 </tr>
               ))
@@ -564,7 +564,7 @@ export default function AdminProductsPage() {
             </label>
           </div>
 
-          {error && <p className="text-sm text-[#EC168C]">{error}</p>}
+          {error && <p className="text-sm text-[#DC2626]">{error}</p>}
 
           <button
             type="submit"
@@ -589,7 +589,7 @@ function FormField({ label, value, onChange, required, type = "text", placeholde
   return (
     <label className="block">
       <span className="mb-1 block text-xs font-semibold text-ink/70">
-        {label} {required && <span className="text-[#EC168C]">*</span>}
+        {label} {required && <span className="text-[#43AE55]">*</span>}
       </span>
       <input
         type={type}

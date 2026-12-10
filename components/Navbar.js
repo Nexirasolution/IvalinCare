@@ -132,21 +132,24 @@ export default function Navbar({ settings }) {
     <>
       <header
         ref={headerRef}
-        className="fixed inset-x-0 top-0 z-[1000] w-full border-b border-[#F2E9EE] bg-white shadow-[0_4px_18px_rgba(236,22,140,0.05)]"
+        className="fixed inset-x-0 top-0 z-[1000] w-full border-b border-[#EAECEF] bg-white shadow-[0_4px_18px_rgba(0,0,0,0.04)]"
       >
         {/* Primary Navigation Row */}
         <div className="mx-auto flex h-[68px] w-full items-center justify-between gap-3 px-[18px] md:h-[92px] md:gap-4 md:px-[28px] lg:gap-6 lg:px-[36px] xl:gap-8 xl:px-[50px]">
           {/* Far Left: Brand Logo */}
           <Link
             href="/"
-            onClick={() => setOpen(false)}
-            className="flex shrink-0 items-center"
+            onClick={() => {
+              setOpen(false);
+              setSearchOpen(false);
+            }}
+            className="flex shrink-0 items-center overflow-visible"
             aria-label={`${storeName} Home`}
           >
             <img
               src="/images/logo.png"
               alt={storeName}
-              className="h-[52px] w-auto max-w-[130px] object-contain sm:h-[58px] sm:max-w-[150px] lg:h-[68px] lg:max-w-[170px]"
+              className="-my-6 h-[108px] w-auto object-contain sm:-my-7 sm:h-[124px] lg:-my-9 lg:h-[156px]"
             />
           </Link>
 
@@ -185,7 +188,7 @@ export default function Navbar({ settings }) {
                   className={`whitespace-nowrap text-[14px] font-medium transition-colors duration-200 lg:text-[16px] xl:text-[18px] 2xl:text-[19px] ${
                     active
                       ? "font-semibold text-[#43AE55]"
-                      : "text-[#171717] hover:text-[#EC168C]"
+                      : "text-[#171717] hover:text-[#43AE55]"
                   }`}
                 >
                   {item.label}
@@ -229,7 +232,7 @@ export default function Navbar({ settings }) {
                 className="h-[24px] w-[24px] xl:h-[27px] xl:w-[27px]"
                 strokeWidth={1.7}
               />
-              <span className="absolute -right-2 -top-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#EC168C] px-1 text-[11px] font-bold leading-none text-white">
+              <span className="absolute -right-2 -top-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#43AE55] px-1 text-[11px] font-bold leading-none text-white">
                 {count}
               </span>
             </button>
@@ -302,17 +305,17 @@ export default function Navbar({ settings }) {
           }`}
         >
           {/* Drawer Header: Brand Logo + Close Icon */}
-          <div className="flex items-center justify-between border-b border-[#F2E9EE] px-5 py-4">
+          <div className="flex items-center justify-between border-b border-[#EAECEF] px-5 py-3.5">
             <Link
               href="/"
               onClick={() => setOpen(false)}
-              className="flex items-center"
+              className="flex items-center overflow-visible"
               aria-label={`${storeName} Home`}
             >
               <img
                 src="/images/logo.png"
                 alt={storeName}
-                className="h-[44px] w-auto max-w-[130px] object-contain"
+                className="-my-5 h-[96px] w-auto object-contain"
               />
             </Link>
 
@@ -342,7 +345,7 @@ export default function Navbar({ settings }) {
                   className={`flex items-center gap-3 rounded-[10px] px-3.5 py-3 text-[16px] font-medium transition-colors ${
                     active
                       ? "bg-[#EAF8DD] font-semibold text-[#43AE55]"
-                      : "text-[#171923] hover:bg-[#FCE7F1]/60 hover:text-[#EC168C]"
+                      : "text-[#171923] hover:bg-[#EAF8DD]/60 hover:text-[#43AE55]"
                   }`}
                 >
                   <Icon

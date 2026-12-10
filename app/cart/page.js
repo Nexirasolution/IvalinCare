@@ -230,7 +230,7 @@ export default function CartPage() {
   if (!hydrated) return null;
 
   return (
-    <div className="min-h-screen bg-white text-[#171923]">
+    <div className="min-h-screen bg-[#F8F9FB] text-[#171923]">
       <Navbar settings={settings} />
 
       {/* Page Header */}
@@ -261,12 +261,12 @@ export default function CartPage() {
       </section>
 
       {/* Main Content */}
-      <div className="bg-white">
+      <div className="bg-[#F8F9FB]">
 
       <main className="relative z-10 mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-9 lg:py-10">
         {/* Undo Toast / Banner if item removed */}
         {removedUndo && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F4C9DF] bg-white px-4 py-3 text-sm shadow-sm">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#B8E59D] bg-white px-4 py-3 text-sm shadow-sm">
             <span className="text-[#171717]">
               Removed <span className="font-bold">{removedUndo.name}</span> from your
               cart.
@@ -275,7 +275,7 @@ export default function CartPage() {
               <button
                 type="button"
                 onClick={handleUndoRemove}
-                className="font-bold text-[#EC168C] hover:underline"
+                className="font-bold text-[#43AE55] hover:underline"
               >
                 Undo
               </button>
@@ -293,10 +293,10 @@ export default function CartPage() {
 
         {items.length === 0 ? (
           /* Empty Cart State */
-          <div className="mx-auto my-8 flex max-w-lg flex-col items-center rounded-[26px] border border-[#F3E6EC] bg-white px-6 py-14 text-center shadow-[0_8px_25px_rgba(236,22,140,0.06)]">
-            <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-[#FCE5F0] text-[#EC168C]">
+          <div className="mx-auto my-8 flex max-w-lg flex-col items-center rounded-[26px] border border-[#E5E7EB] bg-white px-6 py-14 text-center shadow-[0_6px_18px_rgba(0,0,0,0.04)]">
+            <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-[#EAF8DD] text-[#249E18]">
               <ShoppingBag className="h-11 w-11" strokeWidth={1.8} />
-              <span className="absolute -right-1 -top-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#EAF8DD] text-[#249E18] shadow-sm">
+              <span className="absolute -right-1 -top-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#43AE55] text-white shadow-sm">
                 <LeafIcon className="h-4 w-4" />
               </span>
             </div>
@@ -322,13 +322,13 @@ export default function CartPage() {
             {/* LEFT: Cart Items Section */}
             <section
               aria-labelledby="cart-items-heading"
-              className="rounded-[26px] border border-[#F3E6EC] bg-white p-4 shadow-[0_8px_25px_rgba(236,22,140,0.06)] sm:p-5"
+              className="rounded-[26px] border border-[#E5E7EB] bg-white p-4 shadow-[0_6px_18px_rgba(0,0,0,0.04)] sm:p-5"
             >
               {/* Cart Items Header */}
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1">
                 <div className="flex items-center gap-2.5">
                   <ShoppingCart
-                    className="h-6 w-6 text-[#EC168C] sm:h-7 sm:w-7"
+                    className="h-6 w-6 text-[#43AE55] sm:h-7 sm:w-7"
                     strokeWidth={2.1}
                   />
                   <h2
@@ -343,18 +343,18 @@ export default function CartPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmClear(true)}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#EC168C] transition hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#62666D] transition hover:text-[#DC2626] hover:underline"
                   >
                     <Trash2 className="h-4 w-4" strokeWidth={2.1} />
                     <span>Clear Cart</span>
                   </button>
                 ) : (
-                  <div className="flex items-center gap-2 rounded-full bg-[#FFF5FA] px-3 py-1 text-xs">
+                  <div className="flex items-center gap-2 rounded-full bg-[#F3F4F6] px-3 py-1 text-xs">
                     <span className="font-semibold text-[#171717]">Clear all?</span>
                     <button
                       type="button"
                       onClick={handleClearCart}
-                      className="font-bold text-[#EC168C] hover:underline"
+                      className="font-bold text-[#DC2626] hover:underline"
                     >
                       Yes
                     </button>
@@ -383,7 +383,7 @@ export default function CartPage() {
                       className={`relative flex items-center gap-3 rounded-[22px] border p-3 transition sm:min-h-[155px] sm:gap-[18px] ${
                         isSelected
                           ? "border-[#EAEAEA] bg-white"
-                          : "border-[#F3EBF0] bg-[#FFFAFC] opacity-75"
+                          : "border-[#E5E7EB] bg-[#F8F9FB] opacity-75"
                       }`}
                     >
                       {/* Mobile Top-Right Delete Button inside card */}
@@ -391,7 +391,7 @@ export default function CartPage() {
                         type="button"
                         onClick={() => handleRemoveItem(item)}
                         aria-label={`Remove ${item.name}`}
-                        className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full text-[#555555] transition hover:bg-[#FCE5F0] hover:text-[#EC168C] sm:hidden"
+                        className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full text-[#555555] transition hover:bg-[#FEE2E2] hover:text-[#DC2626] sm:hidden"
                       >
                         <Trash2 className="h-4 w-4" strokeWidth={1.9} />
                       </button>
@@ -404,7 +404,7 @@ export default function CartPage() {
                         onClick={() => toggleSelectItem(item.productId)}
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition ${
                           isSelected
-                            ? "border-[#EC168C] bg-[#EC168C] text-white"
+                            ? "border-[#43AE55] bg-[#43AE55] text-white"
                             : "border-[#CCCCCC] bg-white"
                         }`}
                       >
@@ -414,7 +414,7 @@ export default function CartPage() {
                       {/* Product Image (full-bleed cover fit, zero inner padding/letterbox) */}
                       <Link
                         href={`/products/${item.slug || item.productId}`}
-                        className="relative flex h-[104px] w-[112px] shrink-0 items-center justify-center overflow-hidden rounded-[18px] bg-[#FCEBF3] p-0 sm:h-[140px] sm:w-[160px]"
+                        className="relative flex h-[104px] w-[112px] shrink-0 items-center justify-center overflow-hidden rounded-[18px] bg-[#F8F9FB] p-0 sm:h-[140px] sm:w-[160px]"
                       >
                         {item.image ? (
                           <Image
@@ -425,7 +425,7 @@ export default function CartPage() {
                             className="block h-full w-full object-cover object-center"
                           />
                         ) : (
-                          <LeafIcon className="h-9 w-9 text-[#EC168C]/35" />
+                          <LeafIcon className="h-9 w-9 text-[#43AE55]/35" />
                         )}
                       </Link>
 
@@ -438,14 +438,14 @@ export default function CartPage() {
                               href={`/products/${item.slug || item.productId}`}
                               className="min-w-0"
                             >
-                              <h3 className="line-clamp-2 text-sm font-extrabold leading-snug text-[#171717] transition-colors hover:text-[#EC168C] sm:text-[19px]">
+                              <h3 className="line-clamp-2 text-sm font-extrabold leading-snug text-[#171717] transition-colors hover:text-[#43AE55] sm:text-[19px]">
                                 {item.name}
                               </h3>
                             </Link>
 
                             {/* Discount pill aligned right of title on desktop */}
                             {item.hasDiscount && item.discountPercent > 0 && (
-                              <span className="hidden shrink-0 rounded-full bg-[#FCE5F0] px-3 py-1 text-xs font-extrabold text-[#EC168C] sm:inline-flex">
+                              <span className="hidden shrink-0 rounded-full bg-[#EAF8DD] px-3 py-1 text-xs font-extrabold text-[#249E18] sm:inline-flex">
                                 {item.discountPercent}% OFF
                               </span>
                             )}
@@ -462,7 +462,7 @@ export default function CartPage() {
                             className={`mt-1 text-[11px] font-medium sm:text-xs ${
                               Number(item.stock) > 0
                                 ? "text-[#249E18]"
-                                : "text-[#EC168C]"
+                                : "text-[#DC2626]"
                             }`}
                           >
                             {Number(item.stock) > 0 ? "In stock" : "Out of stock"}
@@ -479,7 +479,7 @@ export default function CartPage() {
                               </span>
                             )}
                             {item.hasDiscount && item.discountPercent > 0 && (
-                              <span className="inline-flex rounded-full bg-[#FCE5F0] px-2 py-0.5 text-[10px] font-extrabold text-[#EC168C] sm:hidden">
+                              <span className="inline-flex rounded-full bg-[#EAF8DD] px-2 py-0.5 text-[10px] font-extrabold text-[#249E18] sm:hidden">
                                 {item.discountPercent}% OFF
                               </span>
                             )}
@@ -500,7 +500,7 @@ export default function CartPage() {
                               }
                               disabled={item.quantity <= 1}
                               aria-label={`Decrease quantity of ${item.name}`}
-                              className="flex h-7 w-7 items-center justify-center rounded-full text-[#171717] transition hover:bg-[#FCE5F0] hover:text-[#EC168C] disabled:cursor-not-allowed disabled:opacity-35 sm:h-8 sm:w-8"
+                              className="flex h-7 w-7 items-center justify-center rounded-full text-[#171717] transition hover:bg-[#EAF8DD] hover:text-[#43AE55] disabled:cursor-not-allowed disabled:opacity-35 sm:h-8 sm:w-8"
                             >
                               <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.2} />
                             </button>
@@ -516,7 +516,7 @@ export default function CartPage() {
                               }
                               disabled={atMaxStock}
                               aria-label={`Increase quantity of ${item.name}`}
-                              className="flex h-7 w-7 items-center justify-center rounded-full text-[#171717] transition hover:bg-[#FCE5F0] hover:text-[#EC168C] disabled:cursor-not-allowed disabled:opacity-35 sm:h-8 sm:w-8"
+                              className="flex h-7 w-7 items-center justify-center rounded-full text-[#171717] transition hover:bg-[#EAF8DD] hover:text-[#43AE55] disabled:cursor-not-allowed disabled:opacity-35 sm:h-8 sm:w-8"
                             >
                               <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.2} />
                             </button>
@@ -524,7 +524,7 @@ export default function CartPage() {
 
                           {/* Item Total + Trash */}
                           <div className="flex items-center gap-2.5 sm:gap-4">
-                            <span className="text-base font-extrabold tabular-nums text-[#EC168C] sm:min-w-[68px] sm:text-right sm:text-2xl">
+                            <span className="text-base font-extrabold tabular-nums text-[#249E18] sm:min-w-[68px] sm:text-right sm:text-2xl">
                               ₹{itemLineTotal.toLocaleString("en-IN")}
                             </span>
 
@@ -532,7 +532,7 @@ export default function CartPage() {
                               type="button"
                               onClick={() => handleRemoveItem(item)}
                               aria-label={`Remove ${item.name}`}
-                              className="hidden h-8 w-8 items-center justify-center rounded-full text-[#555555] transition hover:bg-[#FCE5F0] hover:text-[#EC168C] sm:flex"
+                              className="hidden h-8 w-8 items-center justify-center rounded-full text-[#555555] transition hover:bg-[#FEE2E2] hover:text-[#DC2626] sm:flex"
                             >
                               <Trash2 className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.9} />
                             </button>
@@ -548,11 +548,11 @@ export default function CartPage() {
             {/* RIGHT: Sticky Order Summary */}
             <aside
               aria-labelledby="cart-summary-heading"
-              className="rounded-[26px] border border-[#F3E6EC] bg-white p-5 shadow-[0_8px_25px_rgba(236,22,140,0.06)] sm:p-6 lg:sticky lg:top-[100px]"
+              className="rounded-[26px] border border-[#E5E7EB] bg-white p-5 shadow-[0_6px_18px_rgba(0,0,0,0.04)] sm:p-6 lg:sticky lg:top-[100px]"
             >
               <div className="flex items-center gap-2.5">
                 <ShoppingBag
-                  className="h-6 w-6 text-[#EC168C] sm:h-7 sm:w-7"
+                  className="h-6 w-6 text-[#43AE55] sm:h-7 sm:w-7"
                   strokeWidth={2.1}
                 />
                 <h2
@@ -564,7 +564,7 @@ export default function CartPage() {
               </div>
 
               {/* Price Breakdown */}
-              <div className="mt-5 space-y-3 border-b border-[#F3EBF0] pb-4 text-base sm:text-[18px]">
+              <div className="mt-5 space-y-3 border-b border-[#E5E7EB] pb-4 text-base sm:text-[18px]">
                 <div className="flex items-center justify-between text-[#171717]">
                   <span>
                     Subtotal ({selectedCount}{" "}
@@ -603,7 +603,7 @@ export default function CartPage() {
               </div>
 
               {/* Total Amount Pill Box */}
-              <div className="mt-4 flex items-center justify-between rounded-[18px] bg-[#FCE8F1] px-4 py-3.5 sm:p-[15px]">
+              <div className="mt-4 flex items-center justify-between rounded-[18px] bg-[#EAF8DD] px-4 py-3.5 sm:p-[15px]">
                 <span className="text-base font-bold text-[#202020] sm:text-[18px]">
                   Total Amount
                 </span>
@@ -615,7 +615,7 @@ export default function CartPage() {
               {/* Coupon Section */}
               <form onSubmit={handleApplyCoupon} className="mt-4">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-[50px] w-11 shrink-0 items-center justify-center text-[#EC168C]">
+                  <span className="flex h-[50px] w-11 shrink-0 items-center justify-center text-[#43AE55]">
                     <Ticket className="h-5 w-5" strokeWidth={2} />
                   </span>
                   <input
@@ -643,7 +643,7 @@ export default function CartPage() {
                   <p
                     className={`mt-2 pl-2 text-xs font-medium ${
                       couponMessage.status === "error"
-                        ? "text-[#EC168C]"
+                        ? "text-[#DC2626]"
                         : "text-[#249E18]"
                     }`}
                   >

@@ -26,7 +26,7 @@ export default function AdminDashboardPage() {
   }, []);
 
   if (loading) return <p className="text-[#666666]">Loading dashboard...</p>;
-  if (!data) return <p className="text-[#EC168C]">Failed to load dashboard.</p>;
+  if (!data) return <p className="text-[#DC2626]">Failed to load dashboard.</p>;
 
   return (
     <div>
@@ -37,7 +37,7 @@ export default function AdminDashboardPage() {
         <StatCard label="Today's Sales" value={`₹${data.todaySales}`} sub={`${data.todayOrderCount} orders`} />
         <StatCard label="Weekly Sales" value={`₹${data.weekSales}`} sub={`${data.weekOrderCount} orders`} />
         <StatCard label="Monthly Sales" value={`₹${data.monthSales}`} sub={`${data.monthOrderCount} orders`} accent="text-[#168B20]" />
-        <StatCard label="Pending Orders" value={data.pendingOrders} sub="Need action" accent="text-[#EC168C]" />
+        <StatCard label="Pending Orders" value={data.pendingOrders} sub="Need action" accent="text-[#D97706]" />
       </div>
 
       <div className="mt-6 rounded-xl2 border border-[#E9E5DB] bg-white p-6 shadow-card">
@@ -52,7 +52,7 @@ export default function AdminDashboardPage() {
                 contentStyle={{ borderRadius: 12, border: "1px solid #E9E5DB", fontSize: 12 }}
                 formatter={(value) => [`₹${value}`, "Sales"]}
               />
-              <Line type="monotone" dataKey="total" stroke="#4CAF50" strokeWidth={2.5} dot={{ r: 3, fill: "#EC168C" }} />
+              <Line type="monotone" dataKey="total" stroke="#4CAF50" strokeWidth={2.5} dot={{ r: 3, fill: "#168B20" }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -79,7 +79,7 @@ export default function AdminDashboardPage() {
             {data.lowStock.map((p) => (
               <div key={p._id} className="flex items-center justify-between text-sm">
                 <span className="text-[#202020]">{p.name}</span>
-                <span className="font-semibold text-[#EC168C]">{p.stock} left</span>
+                <span className="font-semibold text-[#DC2626]">{p.stock} left</span>
               </div>
             ))}
           </div>

@@ -7,10 +7,10 @@ import Modal from "@/components/Modal";
 const STATUSES = ["pending", "confirmed", "packed", "shipped", "delivered", "cancelled"];
 
 const STATUS_COLORS = {
-  pending: "bg-[#FCE8F1] text-[#EC168C]",
+  pending: "bg-[#FEF3C7] text-[#B45309]",
   confirmed: "bg-forest/10 text-forest",
   packed: "bg-forest/10 text-forest",
-  shipped: "bg-[#EC168C]/10 text-[#EC168C]",
+  shipped: "bg-[#EAF8DD] text-[#168B20]",
   delivered: "bg-forest text-ivory",
   cancelled: "bg-muted/10 text-muted",
 };
@@ -43,7 +43,7 @@ function Toast({ toast, onClose }) {
         role="status"
         aria-live="polite"
         className={`pointer-events-auto flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium shadow-lg transition-all ${
-          isError ? "bg-[#EC168C] text-ivory" : "bg-forest text-ivory"
+          isError ? "bg-[#DC2626] text-ivory" : "bg-forest text-ivory"
         }`}
       >
         <span className="text-base leading-none">{isError ? "⚠" : "✓"}</span>
@@ -297,7 +297,7 @@ export default function AdminOrdersPage() {
                     <div className="flex justify-end gap-3">
                       <Link
                         href={`/admin/orders/${o._id}/label`}
-                        className="text-xs font-semibold text-[#EC168C] hover:underline"
+                        className="text-xs font-semibold text-[#168B20] hover:underline"
                       >
                         Print label
                       </Link>
@@ -362,7 +362,7 @@ export default function AdminOrdersPage() {
 
               <Link
                 href={`/admin/orders/${o._id}/label`}
-                className="mt-3 block w-full rounded-full border border-[#EC168C]/40 py-2 text-center text-xs font-semibold text-[#EC168C]"
+                className="mt-3 block w-full rounded-full border border-forest/40 py-2 text-center text-xs font-semibold text-forest"
               >
                 Print shipping label
               </Link>
@@ -443,7 +443,7 @@ export default function AdminOrdersPage() {
               <p className="text-xs font-semibold uppercase text-muted">Update Status</p>
               <Link
                 href={`/admin/orders/${selected._id}/label`}
-                className="rounded-full border border-[#EC168C]/40 px-4 py-1.5 text-xs font-semibold text-[#EC168C]"
+                className="rounded-full border border-forest/40 px-4 py-1.5 text-xs font-semibold text-forest"
               >
                 Print shipping label
               </Link>
@@ -464,8 +464,8 @@ export default function AdminOrdersPage() {
             </div>
 
             {showCancelForm && (
-              <div className="mt-3 rounded-xl2 border border-[#EC168C]/30 bg-[#EC168C]/5 p-4">
-                <label className="text-xs font-semibold text-[#EC168C]">
+              <div className="mt-3 rounded-xl2 border border-[#FECACA] bg-[#FEF2F2] p-4">
+                <label className="text-xs font-semibold text-[#DC2626]">
                   Reason for cancellation (shown to customer)
                 </label>
                 <textarea
@@ -473,13 +473,13 @@ export default function AdminOrdersPage() {
                   value={cancelReason}
                   onChange={(e) => setCancelReason(e.target.value)}
                   placeholder="e.g. Item out of stock, customer requested cancellation..."
-                  className="mt-2 w-full rounded-xl2 border border-[#E9E5DB] bg-white px-4 py-2 text-sm outline-none focus:border-[#EC168C]"
+                  className="mt-2 w-full rounded-xl2 border border-[#E9E5DB] bg-white px-4 py-2 text-sm outline-none focus:border-[#43AE55]"
                 />
                 <div className="mt-3 flex gap-2">
                   <button
                     onClick={confirmCancel}
                     disabled={updating}
-                    className="rounded-full bg-[#EC168C] px-5 py-2 text-xs font-semibold text-ivory disabled:opacity-60"
+                    className="rounded-full bg-[#DC2626] px-5 py-2 text-xs font-semibold text-ivory disabled:opacity-60"
                   >
                     {updating ? "Cancelling..." : "Confirm cancellation"}
                   </button>
@@ -497,8 +497,8 @@ export default function AdminOrdersPage() {
             )}
 
             {selected.status === "cancelled" && selected.cancellation?.reason && (
-              <div className="mt-3 rounded-xl2 border border-[#EC168C]/20 bg-[#EC168C]/5 p-4">
-                <p className="text-xs font-semibold uppercase text-[#EC168C]">Cancellation Reason</p>
+              <div className="mt-3 rounded-xl2 border border-[#FECACA] bg-[#FEF2F2] p-4">
+                <p className="text-xs font-semibold uppercase text-[#DC2626]">Cancellation Reason</p>
                 <p className="mt-1 text-sm text-ink/80">{selected.cancellation.reason}</p>
                 {selected.cancellation.cancelledAt && (
                   <p className="mt-1 text-xs text-muted">
@@ -548,8 +548,8 @@ export default function AdminOrdersPage() {
                 ) : (
                   <div className="mt-2">
                     {selected.refund?.status === "failed" && (
-                      <div className="mb-3 rounded-xl2 border border-[#EC168C]/30 bg-[#EC168C]/5 p-4">
-                        <p className="text-sm font-semibold text-[#EC168C]">Previous refund attempt failed</p>
+                      <div className="mb-3 rounded-xl2 border border-[#FECACA] bg-[#FEF2F2] p-4">
+                        <p className="text-sm font-semibold text-[#DC2626]">Previous refund attempt failed</p>
                         <p className="mt-1 text-xs text-ink/70">{selected.refund.note}</p>
                         <p className="mt-2 text-xs text-muted">Check your Razorpay dashboard, then try again below.</p>
                       </div>
